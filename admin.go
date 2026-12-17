@@ -68,10 +68,14 @@ func (s *Store) adminStatus() (any, error) {
 	if err != nil {
 		return nil, err
 	}
+	track, err := s.Manifest.QueueTrack()
+	if err != nil {
+		return nil, err
+	}
 	byID := map[string]AdminInvitation{}
 	total := 0
 	for _, c := range s.Manifest.Circuits {
-		if c.Spec.Track != Core {
+		if c.Spec.Track != track {
 			continue
 		}
 		total++
@@ -92,7 +96,7 @@ func (s *Store) adminStatus() (any, error) {
 		return nil, err
 	}
 	for _, grant := range stored {
-		if grant.Track == Core {
+		if grant.Track == track {
 			i := byID[grant.ID]
 			i.ID = grant.ID
 			i.Contributor = grant.Contributor
@@ -174,7 +178,12 @@ func (s *Store) AdminHandler(origin, publicURL string) (http.Handler, error) {
 			http.Error(w, "Use a pseudonym and a lifetime of 1–168 hours.", 400)
 			return
 		}
-		i, e := s.InviteQueued(publicURL, input.Name, Core, time.Duration(input.Hours)*time.Hour)
+		track, e := s.Manifest.QueueTrack()
+		if e != nil {
+			http.Error(w, "Campaign track unavailable.", 500)
+			return
+		}
+		i, e := s.InviteQueued(publicURL, input.Name, track, time.Duration(input.Hours)*time.Hour)
 		if e != nil {
 			http.Error(w, "Cannot invite. Use a unique active pseudonym and check the ceremony deadline.", 409)
 			return

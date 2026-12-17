@@ -48,7 +48,7 @@ func (c *Client) Join(ctx context.Context, link string) error {
 	if err != nil {
 		return err
 	}
-	return c.Run(ctx, i, Core)
+	return c.Run(ctx, i, i.Track)
 }
 
 func (c *Client) GitHubLinkFromInvitation(ctx context.Context, link string) (string, error) {
@@ -88,7 +88,7 @@ func (c *Client) invitationFromLink(ctx context.Context, link string) (Invitatio
 		return Invitation{}, fmt.Errorf("invalid invitation response")
 	}
 	clear(body)
-	if invitation.Token != token || invitation.ManifestSHA256 != pin || strings.TrimRight(invitation.URL, "/") != origin || invitation.Mode != "queue" || invitation.Track != Core {
+	if invitation.Token != token || invitation.ManifestSHA256 != pin || strings.TrimRight(invitation.URL, "/") != origin || invitation.Mode != "queue" || !IsQueueTrack(invitation.Track) {
 		return Invitation{}, fmt.Errorf("invitation origin, scope, or manifest pin mismatch")
 	}
 	cancel()

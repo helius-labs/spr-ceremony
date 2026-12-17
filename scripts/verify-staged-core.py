@@ -70,18 +70,20 @@ def verify(args):
         raise ValueError('source revision mismatch')
     if subprocess.check_output(['git', '-C', str(source), 'status', '--porcelain', '--untracked-files=no']):
         raise ValueError('Zolana checkout has tracked changes')
-    catalog = json.loads(subprocess.check_output([str(args.ceremony_bin.resolve()), 'catalog', '--track', 'core']))
+    track = args.track
+    expected_count = release.TRACK_COUNTS[track]
+    catalog = json.loads(subprocess.check_output([str(args.ceremony_bin.resolve()), 'catalog', '--track', track]))
     names = {s['id'] + '.key' for s in catalog}
-    if len(names) != 41 or set(metadata['keys']) != names:
-        raise ValueError('expected exactly 41 core keys')
+    if len(names) != expected_count or set(metadata['keys']) != names:
+        raise ValueError(f'expected exactly {expected_count} {track} keys')
     if set(metadata['raw_vks']) != {n[:-4] + '.vkbin' for n in names}:
-        raise ValueError('raw verifier set differs from core catalog')
+        raise ValueError(f'raw verifier set differs from {track} catalog')
     if {p.stem + '.key' for p in (staged / release.VKEYS).glob('*.rs')} != names:
-        raise ValueError('generated verifier set differs from core catalog')
+        raise ValueError(f'generated verifier set differs from {track} catalog')
     release.check(package / 'ceremony-export.json', metadata['export'])
     exported = json.loads((package / 'ceremony-export.json').read_text())
-    if exported['manifest_sha256'] != metadata['manifest']['sha256'] or exported['insecure_test_setup'] != plan['insecure_test_setup']:
-        raise ValueError('export provenance or setup marker mismatch')
+    if exported['manifest_sha256'] != metadata['manifest']['sha256'] or exported['insecure_test_setup'] != plan['insecure_test_setup'] or exported.get('track') != track:
+        raise ValueError('export provenance, track or setup marker mismatch')
     for name, ref in {**metadata['keys'], **metadata['raw_vks']}.items():
         release.check(package / name, ref)
     previous = json.loads((source / release.LOCK).read_text())
@@ -131,12 +133,13 @@ def verify(args):
         if plan['insecure_test_setup']:
             command += ['--features', 'insecure-test-setup']
         subprocess.run(command + ['--', str(args.vectors.resolve())], env=env, check=True)
-    print(f'Verified 41 emitted verifiers, {len(expected_upload)} uploads, '
+    print(f'Verified {expected_count} emitted {track} verifiers, {len(expected_upload)} uploads, '
           f'{len(expected_copy)} unchanged copies, and all excluded pins.')
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--track', choices=sorted(release.TRACK_COUNTS), default='core')
     for name in ('package', 'staged', 'zolana', 'vectors'):
         parser.add_argument('--' + name, type=Path, required=True)
     parser.add_argument('--ceremony-bin', type=Path, default=ROOT / 'spr-ceremony')

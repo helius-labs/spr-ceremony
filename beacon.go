@@ -162,13 +162,17 @@ func (s *Store) OpenCeremony(plan BeaconPlan) (Artifact, error) {
 		if err = s.RequireSigningKey(); err != nil {
 			return ref, err
 		}
-		core, _ := Select(Core, "")
-		if len(s.Manifest.Circuits) != len(core) {
-			return ref, fmt.Errorf("production core ceremony requires all 41 circuits")
+		track, err := s.Manifest.QueueTrack()
+		if err != nil {
+			return ref, err
+		}
+		expected, err := Select(track, "")
+		if err != nil || len(s.Manifest.Circuits) != len(expected) {
+			return ref, fmt.Errorf("production %s ceremony requires all %d circuits", track, len(expected))
 		}
 		for _, c := range s.Manifest.Circuits {
-			if c.Spec.Track != Core || !IsCatalogSpec(c.Spec) {
-				return ref, fmt.Errorf("production campaign must contain only the agreed core circuits")
+			if c.Spec.Track != track || !IsCatalogSpec(c.Spec) {
+				return ref, fmt.Errorf("production campaign must contain only the agreed %s circuits", track)
 			}
 		}
 	}
@@ -246,8 +250,12 @@ func (s *Store) FinalizeWithOptions(out string, proof BeaconProof, maxDomain uin
 	}
 	// Reuse an export left by a crash before checkpoint publication, but verify
 	// its complete contents and beacon before marking it final.
+	track, err := s.Manifest.QueueTrack()
+	if err != nil {
+		return ref, err
+	}
 	if _, e := os.Stat(out); os.IsNotExist(e) {
-		if err = s.export(Core, out, beacon, maxDomain, &proof, options); err != nil {
+		if err = s.export(track, out, beacon, maxDomain, &proof, options); err != nil {
 			return ref, err
 		}
 	} else {

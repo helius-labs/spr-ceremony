@@ -58,6 +58,9 @@ def write_json(path, value):
     path.write_text(json.dumps(value, indent=2, sort_keys=True) + '\n')
 
 
+TRACK_COUNTS = {'core': 41, 'eddsa': 50}
+
+
 def stage(args):
     package, source, out = args.package.resolve(), args.zolana.resolve(), args.out.resolve()
     if out.exists():
@@ -70,17 +73,21 @@ def stage(args):
         raise ValueError('Zolana source differs from packaged circuit source')
     if subprocess.check_output(['git', '-C', str(source), 'status', '--porcelain', '--untracked-files=no']):
         raise ValueError('Zolana checkout has tracked changes')
-    catalog = json.loads(subprocess.check_output([str(args.ceremony_bin.resolve()), 'catalog', '--track', 'core']))
+    track = args.track
+    if track not in TRACK_COUNTS:
+        raise ValueError(f'unsupported staging track: {track}')
+    expected_count = TRACK_COUNTS[track]
+    catalog = json.loads(subprocess.check_output([str(args.ceremony_bin.resolve()), 'catalog', '--track', track]))
     names = {entry['id'] + '.key' for entry in catalog}
-    if len(names) != 41 or set(metadata['keys']) != names:
-        raise ValueError('package must contain exactly the 41 agreed core keys')
+    if len(names) != expected_count or set(metadata['keys']) != names:
+        raise ValueError(f'package must contain exactly the {expected_count} agreed {track} keys')
     raw_names = {name[:-4] + '.vkbin' for name in names}
     if set(metadata['raw_vks']) != raw_names:
-        raise ValueError('raw verifier set differs from core catalog')
+        raise ValueError(f'raw verifier set differs from {track} catalog')
     check(package / 'ceremony-export.json', metadata['export'])
     exported = json.loads((package / 'ceremony-export.json').read_text())
-    if exported['manifest_sha256'] != metadata['manifest']['sha256']:
-        raise ValueError('package/export manifest mismatch')
+    if exported['manifest_sha256'] != metadata['manifest']['sha256'] or exported.get('track') != track:
+        raise ValueError('package/export manifest or track mismatch')
     if exported['insecure_test_setup'] != args.insecure_test_setup:
         raise ValueError('rehearsal marker mismatch; production never accepts rehearsal keys')
     for name, ref in {**metadata['keys'], **metadata['raw_vks']}.items():
@@ -88,7 +95,7 @@ def stage(args):
     previous = json.loads((source / LOCK).read_text())
     updated = update_lock(previous, metadata['keys'])
     sdk = update_sdk((source / SDK).read_text(), previous, metadata['keys'])
-    plan = {'source_revision': revision, 'package': digest(package / 'package.json'),
+    plan = {'source_revision': revision, 'track': track, 'package': digest(package / 'package.json'),
             'insecure_test_setup': args.insecure_test_setup,
             'old_prefix': previous['prefix'], 'new_prefix': updated['prefix'],
             'upload': [], 'copy_existing': []}
@@ -103,7 +110,7 @@ def stage(args):
                                           'destination': destination, **ref,
                                           'multipart_required': ref['size'] > 5 * 1024**3})
     out.parent.mkdir(parents=True, exist_ok=True)
-    with tempfile.TemporaryDirectory(dir=out.parent, prefix='.core-release-') as temporary:
+    with tempfile.TemporaryDirectory(dir=out.parent, prefix=f'.{track}-release-') as temporary:
         tmp = Path(temporary)
         write_json(tmp / LOCK, updated)
         (tmp / SDK).parent.mkdir(parents=True, exist_ok=True)
@@ -113,16 +120,17 @@ def stage(args):
             command.append('--insecure-test-setup')
         subprocess.run(command, check=True)
         if {p.stem + '.key' for p in (tmp / VKEYS).glob('*.rs')} != names:
-            raise ValueError('generated verifier set differs from core catalog')
+            raise ValueError(f'generated verifier set differs from {track} catalog')
         write_json(tmp / 'publication.json', plan)
         shutil.copyfile(package / 'package.json', tmp / 'package.json')
         tmp.rename(out)
-    print(f'Staged 41 core keys in {out}; publish every planned object before changing Zolana pins.')
+    print(f'Staged {expected_count} {track} keys in {out}; publish every planned object before changing Zolana pins.')
 
 
 def main():
     root = Path(__file__).resolve().parent.parent
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--track', choices=sorted(TRACK_COUNTS), default='core')
     parser.add_argument('--package', type=Path, required=True)
     parser.add_argument('--package-sha256', required=True)
     parser.add_argument('--zolana', type=Path, required=True)

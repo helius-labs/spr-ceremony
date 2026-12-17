@@ -64,6 +64,10 @@ def checked_release(directory, revision):
         raise ValueError('Incomplete checksum manifest')
 
 
+TRACK_COUNTS = {'core': 41, 'eddsa': 50}
+MAX_FINALIZE_WORKERS = 50
+
+
 def check_initial_campaign(manifest, checkpoint, rehearsal, access_mode, background_audit=False):
     circuits = manifest.get('circuits', [])
     marked_test = manifest.get('phase1', {}).get('insecure_test_setup')
@@ -71,13 +75,16 @@ def check_initial_campaign(manifest, checkpoint, rehearsal, access_mode, backgro
     key = manifest.get('coordinator_key', {})
     if not re.fullmatch('[a-f0-9]{64}', key.get('sha256', '')) or not 0 < key.get('size', 0) <= 16384:
         raise ValueError('Initial deployment requires a manifest-bound signing key')
-    if not circuits or any(c.get('spec', {}).get('track') != 'core' for c in circuits):
-        raise ValueError('Initial deployment requires core circuits only')
+    tracks = {c.get('spec', {}).get('track') for c in circuits}
+    if not circuits or len(tracks) != 1 or next(iter(tracks)) not in TRACK_COUNTS:
+        raise ValueError('Initial deployment requires a single queued track (core or eddsa)')
+    track = next(iter(tracks))
+    expected = TRACK_COUNTS[track]
     if rehearsal:
         if access_mode not in ['ssm', 'cloudfront'] or marked_test is not True or phase not in ['prepared', 'open']:
             raise ValueError('Rehearsals require SSM administration and an explicitly marked test campaign')
-    elif marked_test is not False or len(circuits) != 41 or phase != 'prepared':
-        raise ValueError('Initial deployment requires 41 production core circuits in prepared phase')
+    elif marked_test is not False or len(circuits) != expected or phase != 'prepared':
+        raise ValueError(f'Initial deployment requires {expected} production {track} circuits in prepared phase')
     if background_audit and (not rehearsal or marked_test is not True or phase != 'prepared'):
         raise ValueError('Background initialization audit is only allowed for a prepared, explicitly marked rehearsal')
 
@@ -146,8 +153,8 @@ def main():
         if not re.fullmatch(r'arn:aws:secretsmanager:[a-z0-9-]+:[0-9]{12}:secret:[A-Za-z0-9/_+=.@-]+', github_secret):
             parser.error('Invalid GitHub OAuth secret ARN')
         run('git', 'cat-file', '-e', args.source_sha + ':github_oauth.go')
-    if type(finalize_workers) is not int or not 1 <= finalize_workers <= 41:
-        parser.error('finalize_workers must be an integer from 1 to 41')
+    if type(finalize_workers) is not int or not 1 <= finalize_workers <= MAX_FINALIZE_WORKERS:
+        parser.error(f'finalize_workers must be an integer from 1 to {MAX_FINALIZE_WORKERS}')
     if operator_origin:
         # Refuse to configure gateway flags on a release predating IAM support.
         run('git', 'cat-file', '-e', args.source_sha + ':operator_gateway.go')
@@ -273,7 +280,7 @@ origin, access_mode = sys.argv[1:3]
 operator_origin, operator_role = sys.argv[3:5] if len(sys.argv) >= 5 else ('', '')
 finalize_workers = int(sys.argv[5]) if len(sys.argv) >= 6 else 1
 github_secret = sys.argv[6] if len(sys.argv) >= 7 else ''
-assert 1 <= finalize_workers <= 41
+assert 1 <= finalize_workers <= 50
 hostname = urllib.parse.urlsplit(origin).netloc
 for name in ['spr-ceremony', 'spr-admin']:
     path = Path('/etc/systemd/system/' + name + '.service')

@@ -1,4 +1,4 @@
-import { usesPublicPhase1, ENGINE, hex, require, request, deadline } from "./protocol.js";
+import { usesPublicPhase1, ENGINE, MAX_QUEUE_CIRCUITS, hex, require, request, deadline } from "./protocol.js";
 
 const $ = id => document.getElementById(id);
 let build, config, invitationLink, githubTicket, githubConfirmation, ceremonyPhase;
@@ -55,7 +55,7 @@ function commands() {
 function shellQuote(value) { return "'" + value.replaceAll("'", "'\\''") + "'"; }
 async function publicView() {
   const view = await request("/v1/ceremony");
-  require(view.format === "spr-public-ceremony-v1" && hex(view.manifest?.sha256) && hex(view.checkpoint?.sha256) && Array.isArray(view.circuits) && view.circuits.length <= 41, "Invalid public ceremony metadata");
+  require(view.format === "spr-public-ceremony-v1" && hex(view.manifest?.sha256) && hex(view.checkpoint?.sha256) && Array.isArray(view.circuits) && view.circuits.length <= MAX_QUEUE_CIRCUITS, "Invalid public ceremony metadata");
   ceremonyPhase = view.phase;
   const finished = view.phase === "finalized";
   $("native-panel").hidden = !["open", "prepared"].includes(view.phase) || !$("github-panel").hidden;
@@ -102,7 +102,7 @@ async function publicRecords() {
     $("identity-proof-links").replaceChildren();
     $("identity-proofs").hidden = true;
     for (const record of [...view.records].sort((a, b) => a.contributor.localeCompare(b.contributor))) {
-      require(hex(record.invitation_id) && typeof record.contributor === "string" && record.status === "accepted" && Number.isInteger(record.total) && record.total > 0 && record.total <= 41, "Invalid contribution record");
+      require(hex(record.invitation_id) && typeof record.contributor === "string" && record.status === "accepted" && Number.isInteger(record.total) && record.total > 0 && record.total <= MAX_QUEUE_CIRCUITS, "Invalid contribution record");
       const row = document.createElement("div"); row.className = "key-row"; row.setAttribute("role", "listitem");
       const link = document.createElement("a"); link.href = `/v1/records/${record.invitation_id}`;
       link.textContent = record.contributor; link.title = `Signed receipts · ${record.total}/${record.total} accepted`;

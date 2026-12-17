@@ -61,7 +61,7 @@ func TestParallelExportPreservesBytesAndRejectsTampering(t *testing.T) {
 
 func TestFinalKeyWorkerBounds(t *testing.T) {
 	s, _, _ := operatorFixture(t)
-	for _, workers := range []int{-1, 0, 42} {
+	for _, workers := range []int{-1, 0, MaxQueueCircuits + 1} {
 		options := AuditOptions{Workers: workers}
 		if err := s.ExportWithOptions(Core, "", nil, 64, options); err == nil {
 			t.Fatal("export accepted invalid worker count")

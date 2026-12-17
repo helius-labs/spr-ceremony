@@ -311,7 +311,7 @@ func (o *Operator) checkStatus(status OperatorStatus) error {
 		return fmt.Errorf("campaign differs from the pinned operator profile; reconnect explicitly for a new campaign")
 	}
 	for _, i := range status.Invitations {
-		if !validInvitationID(i.ID) || !safeID.MatchString(i.Contributor) || i.Total < 1 || i.Total > 41 || i.Accepted < 0 || i.Accepted > i.Total {
+		if !validInvitationID(i.ID) || !safeID.MatchString(i.Contributor) || i.Total < 1 || i.Total > MaxQueueCircuits || i.Accepted < 0 || i.Accepted > i.Total {
 			return fmt.Errorf("invalid invitation status")
 		}
 	}
@@ -357,20 +357,28 @@ func (o *Operator) manifest(ctx context.Context) (Manifest, []byte, error) {
 	if err = decodeRemoteJSON(bytes.NewReader(b), &manifest); err != nil {
 		return manifest, nil, err
 	}
-	if manifest.Format != Format || manifest.Engine != Engine || manifest.CoordinatorKey == nil || len(manifest.Circuits) == 0 || len(manifest.Circuits) > 41 {
-		return manifest, nil, fmt.Errorf("unsupported or unsigned core campaign")
+	if manifest.Format != Format || manifest.Engine != Engine || manifest.CoordinatorKey == nil || len(manifest.Circuits) == 0 || len(manifest.Circuits) > MaxQueueCircuits {
+		return manifest, nil, fmt.Errorf("unsupported or unsigned campaign")
 	}
 	if err = validatePhase1Policy(manifest.Phase1); err != nil {
 		return manifest, nil, err
 	}
+	track, err := manifest.QueueTrack()
+	if err != nil {
+		return manifest, nil, fmt.Errorf("invalid circuit set: %w", err)
+	}
+	expected := TrackSize(track)
+	if len(manifest.Circuits) > expected {
+		return manifest, nil, fmt.Errorf("invalid %s circuit count", track)
+	}
 	seen := map[string]bool{}
 	for _, circuit := range manifest.Circuits {
-		if circuit.Spec.Track != Core || !safeID.MatchString(circuit.Spec.ID) || seen[circuit.Spec.ID] {
-			return manifest, nil, fmt.Errorf("invalid core circuit set")
+		if circuit.Spec.Track != track || !safeID.MatchString(circuit.Spec.ID) || seen[circuit.Spec.ID] {
+			return manifest, nil, fmt.Errorf("invalid %s circuit set", track)
 		}
 		seen[circuit.Spec.ID] = true
-		if !manifest.Phase1.UsesTestParameters() && (!IsCatalogSpec(circuit.Spec) || len(manifest.Circuits) != 41) {
-			return manifest, nil, fmt.Errorf("production campaign must contain all 41 core circuits")
+		if !manifest.Phase1.UsesTestParameters() && (!IsCatalogSpec(circuit.Spec) || len(manifest.Circuits) != expected) {
+			return manifest, nil, fmt.Errorf("production %s campaign must contain all %d circuits", track, expected)
 		}
 	}
 	return manifest, b, nil
@@ -388,12 +396,16 @@ func (o *Operator) issue(ctx context.Context, endpoint string, input any, name, 
 		return Invitation{}, err
 	}
 	i := result.Invitation
-	if i.Format != Format || i.Mode != "queue" || i.Track != Core || i.ManifestSHA256 != o.Config.Manifest.SHA256 || strings.TrimRight(i.URL, "/") != strings.TrimRight(o.Config.URL, "/") || !validInvitationID(i.ID) || !validInvitationID(i.Token) || !safeID.MatchString(i.Contributor) || !time.Now().Before(i.Expires) || name != "" && i.Contributor != name || id != "" && i.ID != id {
+	if i.Format != Format || i.Mode != "queue" || !IsQueueTrack(i.Track) || i.ManifestSHA256 != o.Config.Manifest.SHA256 || strings.TrimRight(i.URL, "/") != strings.TrimRight(o.Config.URL, "/") || !validInvitationID(i.ID) || !validInvitationID(i.Token) || !safeID.MatchString(i.Contributor) || !time.Now().Before(i.Expires) || name != "" && i.Contributor != name || id != "" && i.ID != id {
 		return Invitation{}, fmt.Errorf("invitation does not match the requested campaign and identity")
 	}
 	m, _, err := o.manifest(ctx)
 	if err != nil {
 		return Invitation{}, err
+	}
+	track, err := m.QueueTrack()
+	if err != nil || i.Track != track {
+		return Invitation{}, fmt.Errorf("invitation track mismatch")
 	}
 	if i.InsecureTestSetup != m.Phase1.InsecureTestSetup || len(i.Jobs) != len(m.Circuits) {
 		return Invitation{}, fmt.Errorf("invitation scope mismatch")
@@ -458,17 +470,21 @@ func (o *Operator) Audit(ctx context.Context, work string, maxDomain uint64, pro
 }
 
 func (o *Operator) AuditWithOptions(ctx context.Context, work string, maxDomain uint64, options AuditOptions) (RecoveryPoint, string, error) {
-	if options.Workers < 1 || options.Workers > 41 {
-		return RecoveryPoint{}, "", fmt.Errorf("audit workers must be 1–41")
+	if options.Workers < 1 || options.Workers > MaxQueueCircuits {
+		return RecoveryPoint{}, "", fmt.Errorf("audit workers must be 1–%d", MaxQueueCircuits)
 	}
 	progress := options.Progress
 	if progress == nil {
 		progress = io.Discard
 	}
 	return o.withSnapshot(ctx, work, progress, func(s *Store) error {
+		track, err := s.Manifest.QueueTrack()
+		if err != nil {
+			return err
+		}
 		fmt.Fprintf(progress, "Verifying %d circuits, signatures and checkpoint history…\n", len(s.Manifest.Circuits))
 		options.Progress = progress
-		return s.AuditWithOptions(Core, maxDomain, options)
+		return s.AuditWithOptions(track, maxDomain, options)
 	})
 }
 

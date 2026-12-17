@@ -62,7 +62,7 @@ func runOperator(args []string) error {
 	case "audit", "export":
 		work = f.String("work", "audit", "reusable public audit workspace")
 		maxDomain = f.Uint64("max-domain", 1<<22, "maximum in-memory SRS domain")
-		workers = f.Int("workers", 1, "parallel circuit rebuilds, 1–41; allow RAM for each worker")
+		workers = f.Int("workers", 1, "parallel circuit rebuilds, 1–50; allow RAM for each worker")
 		if command == "export" {
 			out = f.String("out", "final-keys", "final key directory; existing keys are verified, never replaced")
 		}
@@ -242,7 +242,13 @@ func runOperator(args []string) error {
 		if command == "export" {
 			fmt.Fprintln(os.Stdout, "Final keys verified:", *out)
 		} else {
-			fmt.Fprintln(os.Stdout, "Transcript verified: core")
+			verifiedTrack := ceremony.Core
+			if s, openErr := ceremony.Open(directory); openErr == nil {
+				if qt, qErr := s.Manifest.QueueTrack(); qErr == nil {
+					verifiedTrack = qt
+				}
+			}
+			fmt.Fprintln(os.Stdout, "Transcript verified:", verifiedTrack)
 		}
 		fmt.Fprintln(os.Stdout, "Manifest:", point.Manifest.SHA256)
 		fmt.Fprintln(os.Stdout, "Checkpoint:", point.Checkpoint.SHA256)

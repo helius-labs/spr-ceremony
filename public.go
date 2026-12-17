@@ -32,6 +32,10 @@ func (s *Store) PublicView() (PublicCeremony, error) {
 	if err != nil {
 		return view, err
 	}
+	track, err := s.Manifest.QueueTrack()
+	if err != nil {
+		return view, err
+	}
 	view = PublicCeremony{Format: "spr-public-ceremony-v1", Manifest: cp.Manifest, Checkpoint: ref, Phase: cp.Lifecycle.Phase, InsecureTestSetup: s.Manifest.Phase1.UsesTestParameters(), Phase1: s.Manifest.Phase1.Artifact, CoordinatorKey: s.Manifest.CoordinatorKey, Circuits: []PublicCircuit{}}
 	keys := map[string]ExportedCircuit{}
 	if cp.Lifecycle.Phase == "finalized" {
@@ -46,7 +50,7 @@ func (s *Store) PublicView() (PublicCeremony, error) {
 		if err = ReadJSON(s.Object(*view.FinalExport), &metadata); err != nil {
 			return view, err
 		}
-		if metadata.ManifestSHA256 != cp.Manifest.SHA256 || metadata.InsecureTestSetup != view.InsecureTestSetup || metadata.Track != Core {
+		if metadata.ManifestSHA256 != cp.Manifest.SHA256 || metadata.InsecureTestSetup != view.InsecureTestSetup || metadata.Track != track {
 			return view, fmt.Errorf("final export mismatch")
 		}
 		for _, c := range metadata.Circuits {
@@ -55,7 +59,7 @@ func (s *Store) PublicView() (PublicCeremony, error) {
 	}
 	names := map[string]bool{}
 	for _, c := range s.Manifest.Circuits {
-		if c.Spec.Track != Core {
+		if c.Spec.Track != track {
 			continue
 		}
 		stateRef := cp.States[c.Spec.ID]

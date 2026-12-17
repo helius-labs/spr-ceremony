@@ -431,8 +431,8 @@ type AuditOptions struct {
 }
 
 func (options AuditOptions) validate() error {
-	if options.Workers < 1 || options.Workers > 41 {
-		return fmt.Errorf("circuit workers must be 1–41")
+	if options.Workers < 1 || options.Workers > MaxQueueCircuits {
+		return fmt.Errorf("circuit workers must be 1–%d", MaxQueueCircuits)
 	}
 	return nil
 }

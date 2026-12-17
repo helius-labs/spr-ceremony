@@ -38,15 +38,31 @@ func testClient(t *testing.T) *Client { c := NewClient(t.TempDir()); c.Progress 
 func TestCatalogScope(t *testing.T) {
 	core, e := Select(Core, "")
 	must(t, e)
+	eddsa, e := Select(Eddsa, "")
+	must(t, e)
 	large, e := Select(Large, "")
 	must(t, e)
-	if len(core) != 41 || len(large) != 1 || len(Catalog()) != 42 {
+	if len(core) != 41 || len(eddsa) != 50 || len(large) != 1 || len(Catalog()) != 92 {
 		t.Fatal("wrong ceremony scope")
 	}
 	for _, s := range core {
 		if s.Family != "transfer-confidential" && s.Family != "merge" {
 			t.Fatalf("excluded circuit in core: %s", s.ID)
 		}
+	}
+	var confEddsa, ringEddsa int
+	for _, s := range eddsa {
+		switch s.Family {
+		case "transfer-confidential-eddsa":
+			confEddsa++
+		case "transfer-eddsa-ring":
+			ringEddsa++
+		default:
+			t.Fatalf("unexpected circuit in eddsa: %s", s.ID)
+		}
+	}
+	if confEddsa != 12 || ringEddsa != 38 {
+		t.Fatalf("unexpected eddsa split: conf=%d ring=%d", confEddsa, ringEddsa)
 	}
 	if large[0].Batch != 4999 || large[0].Height != 40 {
 		t.Fatal("wrong large circuit")

@@ -72,7 +72,7 @@ ${domain} {
   @private path /admin /admin/* /admin.js
   respond @private 404
   request_body {
-    max_size 128MB
+    max_size 256MB
   }
   reverse_proxy 127.0.0.1:8080 {
     transport http {
