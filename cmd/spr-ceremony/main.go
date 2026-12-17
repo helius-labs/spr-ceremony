@@ -38,7 +38,7 @@ func run(args []string) error {
 	}
 	f := flag.NewFlagSet(args[0], flag.ContinueOnError)
 	dir := f.String("dir", "ceremony-data", "coordinator ceremony directory")
-	track := f.String("track", ceremony.Core, "core, eddsa or batch-4999; large track is always opt-in")
+	track := f.String("track", ceremony.Core, "core, eddsa-rings or batch-4999; large track is always opt-in")
 	out := f.String("out", "", "output path (must be new for prepare/demo/export)")
 	maxDomain := f.Uint64("max-domain", 1<<22, "maximum in-memory SRS domain; does not establish hardware suitability")
 	signingKey := f.String("signing-key", "", "private coordinator OpenPGP key file (0600)")
@@ -367,7 +367,7 @@ func run(args []string) error {
 		input := f.String("input", "", "optional local copy of the fixed public power-21 PTAU; downloaded otherwise")
 		action = func() error {
 			if !ceremony.IsQueueTrack(*track) {
-				return fmt.Errorf("phase1 supports only the core and eddsa power-21 parameters")
+				return fmt.Errorf("phase1 supports only the core and eddsa-rings power-21 parameters")
 			}
 			if *maxDomain < 1<<21 {
 				return fmt.Errorf("phase1 requires --max-domain of at least 2097152")
@@ -554,7 +554,7 @@ func run(args []string) error {
 			}
 			selectedTrack := resolveQueueTrack(s)
 			if *linkOut != "" && !ceremony.IsQueueTrack(selectedTrack) {
-				return fmt.Errorf("invitation links support queued tracks (core, eddsa) only")
+				return fmt.Errorf("invitation links support queued tracks (core, eddsa-rings) only")
 			}
 			var i ceremony.Invitation
 			if *resumeID != "" {
@@ -616,7 +616,7 @@ func run(args []string) error {
 		work := f.String("work", "work", "reusable public participant workspace")
 		action = func() error {
 			if !ceremony.IsQueueTrack(*track) {
-				return fmt.Errorf("join supports queued tracks (core, eddsa) only")
+				return fmt.Errorf("join supports queued tracks (core, eddsa-rings) only")
 			}
 			ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 			defer stop()
@@ -708,7 +708,7 @@ func run(args []string) error {
 			}{life, ref, states})
 		}
 	case "audit", "verify-attestation":
-		workers := f.Int("workers", 1, "parallel circuit audits, 1–50; requires RAM for each worker")
+		workers := f.Int("workers", 1, "parallel circuit audits, 1–93; requires RAM for each worker")
 		attestation := f.String("attestation", "", "participant attestation JSON for inclusion verification")
 		digest := f.String("manifest-sha256", "", "out-of-band authenticated manifest digest")
 		checkpoint := f.String("checkpoint-sha256", "", "authenticated checkpoint digest (required for production)")
@@ -720,7 +720,7 @@ func run(args []string) error {
 		action = func() error {
 			if publicURL != "" {
 				if !ceremony.IsQueueTrack(*track) {
-					return fmt.Errorf("public audit supports queued tracks (core, eddsa) only")
+					return fmt.Errorf("public audit supports queued tracks (core, eddsa-rings) only")
 				}
 				privateOptions := *signingKey != "" || *remoteConfig != ""
 				f.Visit(func(flag *flag.Flag) { privateOptions = privateOptions || flag.Name == "dir" })
@@ -788,7 +788,7 @@ func run(args []string) error {
 			return nil
 		}
 	case "export":
-		workers := f.Int("workers", 1, "parallel circuit rebuilds, 1–50; allow RAM for each worker")
+		workers := f.Int("workers", 1, "parallel circuit rebuilds, 1–93; allow RAM for each worker")
 		beacon := f.String("beacon", "", "at least 32 bytes of hex public beacon material")
 		action = func() error {
 			if e := requireOut(); e != nil {
@@ -806,7 +806,7 @@ func run(args []string) error {
 			return s.ExportWithOptions(selectedTrack, *out, b, *maxDomain, ceremony.AuditOptions{Workers: *workers, Progress: os.Stderr})
 		}
 	case "verify-export":
-		workers := f.Int("workers", 1, "parallel circuit rebuilds, 1–50; allow RAM for each worker")
+		workers := f.Int("workers", 1, "parallel circuit rebuilds, 1–93; allow RAM for each worker")
 		keys := f.String("export", "", "export directory")
 		digest := f.String("manifest-sha256", "", "out-of-band authenticated manifest digest")
 		checkpoint := f.String("checkpoint-sha256", "", "authenticated checkpoint digest (required for production)")

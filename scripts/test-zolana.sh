@@ -41,16 +41,19 @@ if track == 'core':
         target = out / f'fixture-{i}_test.go'
         target.write_text(text)
         replacements[str(path)] = str(target)
-elif track == 'eddsa':
-    path = base / 'spp_transaction/shared/aeglos_fixture_test.go'
-    text = path.read_text()
+elif track == 'eddsa-rings':
+    tx_path = base / 'spp_transaction/shared/aeglos_fixture_test.go'
+    tx_text = tx_path.read_text()
     old_shapes = 'for _, shape := range protocol.SupportedShapes {'
     old_fams = 'for _, family := range []string{"transfer_ring", "transfer_confidential", "transfer_eddsa_ring", "transfer_ring_authority"} {'
-    if text.count(old_shapes) != 1 or text.count(old_fams) != 1:
-        raise SystemExit(f'fixture exporter changed: {path}')
+    if tx_text.count(old_shapes) != 1 or tx_text.count(old_fams) != 1:
+        raise SystemExit(f'fixture exporter changed: {tx_path}')
     if os.getenv('SPR_CORE_ALL') != '1':
-        text = text.replace(old_shapes, old_shapes + '\nif shape.NInputs != 1 || shape.NOutputs != 2 { continue }')
-    text = text.replace(old_fams, 'for _, family := range []string{"transfer_eddsa_ring"} {')
+        tx_text = tx_text.replace(
+            old_shapes,
+            old_shapes + '\nif !((shape.NInputs == 1 && shape.NOutputs == 2) || (shape.NInputs == 2 && shape.NOutputs == 2)) { continue }',
+        )
+    tx_text = tx_text.replace(old_fams, 'for _, family := range []string{"transfer_ring", "transfer_eddsa_ring", "transfer_ring_authority"} {')
     conf_filter = '' if os.getenv('SPR_CORE_ALL') == '1' else '\n\t\tif shape.NInputs != 2 || shape.NOutputs != 8 { continue }'
     conf_loop = f'''
 	for _, shape := range protocol.ConfidentialEddsaShapes {{{conf_filter}
@@ -71,29 +74,34 @@ elif track == 'eddsa':
 	}}
 }}
 '''
-    idx = text.rfind('}')
+    idx = tx_text.rfind('}')
     if idx < 0:
         raise SystemExit('unexpected fixture file layout')
-    text = text[:idx] + conf_loop
-    target = out / 'fixture-eddsa_test.go'
-    target.write_text(text)
-    replacements = {str(path): str(target)}
+    tx_text = tx_text[:idx] + conf_loop
+    tx_target = out / 'fixture-eddsa-rings-tx_test.go'
+    tx_target.write_text(tx_text)
+
+    merge_path = base / 'spp_merge/aeglos_fixture_test.go'
+    merge_text = merge_path.read_text()
+    old_merge = 'for _, inputs := range mergeshared.SupportedInputCounts {'
+    if merge_text.count(old_merge) != 1:
+        raise SystemExit(f'fixture exporter changed: {merge_path}')
+    if os.getenv('SPR_CORE_ALL') != '1':
+        merge_text = merge_text.replace(old_merge, old_merge + '\nif inputs != 8 { continue }')
+    merge_text = merge_text.replace('for _, ring := range []bool{false, true} {', 'for _, ring := range []bool{true} {')
+    merge_target = out / 'fixture-eddsa-rings-merge_test.go'
+    merge_target.write_text(merge_text)
+
+    replacements = {str(tx_path): str(tx_target), str(merge_path): str(merge_target)}
 else:
     raise SystemExit(f'unsupported SPR_TRACK: {track}')
 (out / 'overlay.json').write_text(json.dumps({'Replace': replacements}))
 PY
 
-if [[ "$track" == "eddsa" ]]; then
-    AEGLOS_FIXTURES="$tmp_dir/witnesses" go -C "$zolana_dir/prover/server" test \
-        -overlay "$tmp_dir/overlay.json" \
-        ./circuits/spp_transaction/shared \
-        -run '^TestExportAeglosTransferFixtures$' -count=1
-else
-    AEGLOS_FIXTURES="$tmp_dir/witnesses" go -C "$zolana_dir/prover/server" test \
-        -overlay "$tmp_dir/overlay.json" \
-        ./circuits/spp_transaction/shared ./circuits/spp_merge \
-        -run '^TestExportAeglos(Transfer|Merge)Fixtures$' -count=1
-fi
+AEGLOS_FIXTURES="$tmp_dir/witnesses" go -C "$zolana_dir/prover/server" test \
+    -overlay "$tmp_dir/overlay.json" \
+    ./circuits/spp_transaction/shared ./circuits/spp_merge \
+    -run '^TestExportAeglos(Transfer|Merge)Fixtures$' -count=1
 
 cd "$repo_dir"
 go build -o spr-ceremony ./cmd/spr-ceremony

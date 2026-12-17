@@ -95,17 +95,17 @@ class DeploymentTests(unittest.TestCase):
         prepared, opened = {'lifecycle': {'phase': 'prepared'}}, {'lifecycle': {'phase': 'open'}}
         deploy.check_initial_campaign(manifest(True, 2), opened, True, 'ssm')
         deploy.check_initial_campaign(manifest(True, 41), prepared, True, 'cloudfront')
-        deploy.check_initial_campaign(manifest(True, 50, 'eddsa'), prepared, True, 'cloudfront')
+        deploy.check_initial_campaign(manifest(True, 93, 'eddsa-rings'), prepared, True, 'cloudfront')
         deploy.check_initial_campaign(manifest(True, 41), prepared, True, 'cloudfront', background_audit=True)
         for m, cp, rehearsal in [(manifest(False, 41), prepared, False), (manifest(True, 41), opened, True)]:
             with self.assertRaises(ValueError):
                 deploy.check_initial_campaign(m, cp, rehearsal, 'cloudfront', background_audit=True)
         deploy.check_initial_campaign(manifest(False, 41), prepared, False, 'public')
         deploy.check_initial_campaign(manifest(False, 41), prepared, False, 'ssm')
-        deploy.check_initial_campaign(manifest(False, 50, 'eddsa'), prepared, False, 'public')
-        deploy.check_initial_campaign(manifest(False, 50, 'eddsa'), prepared, False, 'ssm')
+        deploy.check_initial_campaign(manifest(False, 93, 'eddsa-rings'), prepared, False, 'public')
+        deploy.check_initial_campaign(manifest(False, 93, 'eddsa-rings'), prepared, False, 'ssm')
         mixed = manifest(False, 41, 'core')
-        mixed['circuits'].append({'spec': {'track': 'eddsa'}})
+        mixed['circuits'].append({'spec': {'track': 'eddsa-rings'}})
         for m, cp, rehearsal, mode in [
             (manifest(True, 2), opened, True, 'public'),
             (manifest(True, 41), prepared, False, 'public'),
@@ -113,8 +113,8 @@ class DeploymentTests(unittest.TestCase):
             (manifest(False, 41), prepared, True, 'ssm'),
             (manifest(False, 41), opened, False, 'public'),
             (manifest(False, 2), prepared, False, 'public'),
-            (manifest(False, 41, 'eddsa'), prepared, False, 'public'),
-            (manifest(False, 50, 'core'), prepared, False, 'public'),
+            (manifest(False, 41, 'eddsa-rings'), prepared, False, 'public'),
+            (manifest(False, 93, 'core'), prepared, False, 'public'),
             (mixed, prepared, False, 'public'),
             (manifest(None, 41), prepared, False, 'public'),
             ({'phase1': {'insecure_test_setup': True}, 'circuits': [{'spec': {'track': 'large'}}]}, opened, True, 'ssm'),

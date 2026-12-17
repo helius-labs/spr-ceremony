@@ -86,7 +86,7 @@ class PublicationTests(unittest.TestCase):
             publisher.publish(source, root)
             self.assertEqual((root / 'contributions/README.md').read_text(), index)
 
-    def test_publishes_50_circuit_eddsa_records(self):
+    def test_publishes_93_circuit_eddsa_rings_records(self):
         with tempfile.TemporaryDirectory() as temp:
             source, root = Path(temp) / 'source', Path(temp) / 'repo'
             manifest_sha = 'e' * 64
@@ -99,16 +99,16 @@ class PublicationTests(unittest.TestCase):
                 'coordinator_key': {'sha256': 'd' * 64, 'size': 477},
                 'invitation_id': inv_id,
                 'contributor': 'alice',
-                'track': 'eddsa',
-                'total': 50,
-                'receipts': [{'circuit': f'c_{i}'} for i in range(50)],
+                'track': 'eddsa-rings',
+                'total': 93,
+                'receipts': [{'circuit': f'c_{i}'} for i in range(93)],
             }
             dest = source / 'records' / manifest_sha / f'{inv_id}.json'
             dest.parent.mkdir(parents=True)
             dest.write_text(json.dumps(record))
             publisher.publish(source, root)
             index = (root / 'contributions/README.md').read_text()
-            self.assertIn('| alice | 50/50 |', index)
+            self.assertIn('| alice | 93/93 |', index)
             record['total'] = 41
             record['receipts'] = record['receipts'][:41]
             bad_id = '2' * 64

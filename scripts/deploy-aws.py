@@ -64,8 +64,8 @@ def checked_release(directory, revision):
         raise ValueError('Incomplete checksum manifest')
 
 
-TRACK_COUNTS = {'core': 41, 'eddsa': 50}
-MAX_FINALIZE_WORKERS = 50
+TRACK_COUNTS = {'core': 41, 'eddsa-rings': 93}
+MAX_FINALIZE_WORKERS = 93
 
 
 def check_initial_campaign(manifest, checkpoint, rehearsal, access_mode, background_audit=False):
@@ -77,7 +77,7 @@ def check_initial_campaign(manifest, checkpoint, rehearsal, access_mode, backgro
         raise ValueError('Initial deployment requires a manifest-bound signing key')
     tracks = {c.get('spec', {}).get('track') for c in circuits}
     if not circuits or len(tracks) != 1 or next(iter(tracks)) not in TRACK_COUNTS:
-        raise ValueError('Initial deployment requires a single queued track (core or eddsa)')
+        raise ValueError('Initial deployment requires a single queued track (core or eddsa-rings)')
     track = next(iter(tracks))
     expected = TRACK_COUNTS[track]
     if rehearsal:
@@ -280,7 +280,7 @@ origin, access_mode = sys.argv[1:3]
 operator_origin, operator_role = sys.argv[3:5] if len(sys.argv) >= 5 else ('', '')
 finalize_workers = int(sys.argv[5]) if len(sys.argv) >= 6 else 1
 github_secret = sys.argv[6] if len(sys.argv) >= 7 else ''
-assert 1 <= finalize_workers <= 50
+assert 1 <= finalize_workers <= 93
 hostname = urllib.parse.urlsplit(origin).netloc
 for name in ['spr-ceremony', 'spr-admin']:
     path = Path('/etc/systemd/system/' + name + '.service')

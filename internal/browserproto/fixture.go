@@ -30,11 +30,11 @@ type Fixture struct {
 	InsecureTestSetup bool               `json:"insecure_test_setup"`
 }
 
-func isQueueTrack(track string) bool { return track == "core" || track == "eddsa" }
+func isQueueTrack(track string) bool { return track == "core" || track == "eddsa-rings" }
 
 func (f Fixture) Validate() error {
 	if f.Format != Format || f.Engine != Engine || !isQueueTrack(f.Track) || !f.InsecureTestSetup {
-		return fmt.Errorf("browser prototype accepts marked core or eddsa rehearsals only")
+		return fmt.Errorf("browser prototype accepts marked core or eddsa-rings rehearsals only")
 	}
 	return f.validateBounds()
 }
@@ -44,7 +44,7 @@ func (f Fixture) Validate() error {
 // manifest and queue reservation before handing it to the isolated engine.
 func (f Fixture) ValidateContribution() error {
 	if f.Format != ContributionFormat || f.Engine != Engine || !isQueueTrack(f.Track) {
-		return fmt.Errorf("browser contributions require a pinned core or eddsa engine")
+		return fmt.Errorf("browser contributions require a pinned core or eddsa-rings engine")
 	}
 	return f.validateBounds()
 }

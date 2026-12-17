@@ -10,7 +10,7 @@ import re
 from pathlib import Path
 
 
-TRACK_TOTALS = {'core': 41, 'eddsa': 50}
+TRACK_TOTALS = {'core': 41, 'eddsa-rings': 93}
 
 
 def publish(source, root):

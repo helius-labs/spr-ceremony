@@ -56,8 +56,14 @@ func TestZolanaRoundTrip(t *testing.T) {
 		check(t, e)
 	} else {
 		smoke := []string{"transfer_confidential_1_2", "merge_8_1"}
-		if track == ceremony.Eddsa {
-			smoke = []string{"transfer_confidential_eddsa_2_8", "transfer_eddsa_ring_1_2"}
+		if track == ceremony.EddsaRings {
+			smoke = []string{
+				"transfer_confidential_eddsa_2_8",
+				"transfer_eddsa_ring_1_2",
+				"transfer_ring_1_2",
+				"transfer_ring_authority_2_2",
+				"merge_ring_8_1",
+			}
 		}
 		for _, id := range smoke {
 			selected, e := ceremony.Select(track, id)
@@ -151,7 +157,7 @@ func TestZolanaRoundTrip(t *testing.T) {
 			if !ok {
 				t.Fatal("unexpected packaged proving system")
 			}
-			wantHasCommitment := spec.Family == "merge" || spec.Family == "transfer-confidential-eddsa" || spec.Family == "transfer-eddsa-ring"
+			wantHasCommitment := spec.Family == "merge" || spec.Family == "merge-ring" || spec.Family == "transfer-confidential-eddsa" || spec.Family == "transfer-eddsa-ring"
 			if ps.NInputs != spec.Inputs || ps.NOutputs != spec.Outputs || ps.HasCommitment != wantHasCommitment {
 				t.Fatal("packaged header mismatch")
 			}

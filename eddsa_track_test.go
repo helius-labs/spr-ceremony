@@ -20,16 +20,22 @@ func TestEddsaTrackEndToEndLifecycle(t *testing.T) {
 	var info SRSInfo
 	must(t, ReadJSON(srs+".json", &info))
 
-	ccs, err := frontend.Compile(ecc.BN254.ScalarField(), r1cs.NewBuilder, &DemoCircuit{WithCommitment: true})
+	ccsCommit, err := frontend.Compile(ecc.BN254.ScalarField(), r1cs.NewBuilder, &DemoCircuit{WithCommitment: true})
+	must(t, err)
+	ccsPlain, err := frontend.Compile(ecc.BN254.ScalarField(), r1cs.NewBuilder, &DemoCircuit{WithCommitment: false})
 	must(t, err)
 	r1 := filepath.Join(root, "transfer_confidential_eddsa_2_8.r1cs")
-	r2 := filepath.Join(root, "transfer_eddsa_ring_1_2.r1cs")
-	must(t, WriteBinary(r1, ccs))
-	must(t, WriteBinary(r2, ccs))
+	r2 := filepath.Join(root, "transfer_ring_1_2.r1cs")
+	r3 := filepath.Join(root, "merge_ring_8_1.r1cs")
+	must(t, WriteBinary(r1, ccsCommit))
+	must(t, WriteBinary(r2, ccsPlain))
+	must(t, WriteBinary(r3, ccsPlain))
 
-	spec1, err := Select(Eddsa, "transfer_confidential_eddsa_2_8")
+	spec1, err := Select(EddsaRings, "transfer_confidential_eddsa_2_8")
 	must(t, err)
-	spec2, err := Select(Eddsa, "transfer_eddsa_ring_1_2")
+	spec2, err := Select(EddsaRings, "transfer_ring_1_2")
+	must(t, err)
+	spec3, err := Select(EddsaRings, "merge_ring_8_1")
 	must(t, err)
 
 	priv := filepath.Join(root, "coord.private.asc")
@@ -38,10 +44,11 @@ func TestEddsaTrackEndToEndLifecycle(t *testing.T) {
 	pubBytes, err := os.ReadFile(pub)
 	must(t, err)
 
-	dir := filepath.Join(root, "eddsa-ceremony")
+	dir := filepath.Join(root, "eddsa-rings-ceremony")
 	must(t, Prepare(dir, "0000000000000000000000000000000000000000", srs, info, []Input{
 		{Spec: spec1[0], R1CS: r1},
 		{Spec: spec2[0], R1CS: r2},
+		{Spec: spec3[0], R1CS: r3},
 	}, 64, pubBytes))
 
 	s, err := Open(dir)
@@ -49,8 +56,8 @@ func TestEddsaTrackEndToEndLifecycle(t *testing.T) {
 	must(t, s.LoadSigningKey(priv))
 	track, err := s.Manifest.QueueTrack()
 	must(t, err)
-	if track != Eddsa {
-		t.Fatalf("QueueTrack() = %q, want %q", track, Eddsa)
+	if track != EddsaRings {
+		t.Fatalf("QueueTrack() = %q, want %q", track, EddsaRings)
 	}
 
 	cp, _, err := s.checkpoint()
@@ -79,7 +86,7 @@ func TestEddsaTrackEndToEndLifecycle(t *testing.T) {
 	_ = status
 
 	for _, contributor := range []string{"alice", "bob"} {
-		inv, err := s.InviteQueued(server.URL, contributor, Eddsa, 24*time.Hour)
+		inv, err := s.InviteQueued(server.URL, contributor, EddsaRings, 24*time.Hour)
 		must(t, err)
 		link, err := InvitationLink(inv)
 		must(t, err)
@@ -90,12 +97,12 @@ func TestEddsaTrackEndToEndLifecycle(t *testing.T) {
 
 	view, err := s.PublicView()
 	must(t, err)
-	if len(view.Circuits) != 2 || view.Participants != 2 {
+	if len(view.Circuits) != 3 || view.Participants != 2 {
 		t.Fatalf("unexpected public view: circuits=%d participants=%d", len(view.Circuits), view.Participants)
 	}
 	records, err := s.ContributionRecords()
 	must(t, err)
-	if len(records) != 2 || records[0].Track != Eddsa || records[0].Total != 2 {
+	if len(records) != 2 || records[0].Track != EddsaRings || records[0].Total != 3 {
 		t.Fatalf("unexpected contribution records: %+v", records)
 	}
 	must(t, SaveContributionRecords(t.TempDir(), records))

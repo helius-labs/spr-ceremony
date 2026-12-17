@@ -38,11 +38,11 @@ func testClient(t *testing.T) *Client { c := NewClient(t.TempDir()); c.Progress 
 func TestCatalogScope(t *testing.T) {
 	core, e := Select(Core, "")
 	must(t, e)
-	eddsa, e := Select(Eddsa, "")
+	eddsaRings, e := Select(EddsaRings, "")
 	must(t, e)
 	large, e := Select(Large, "")
 	must(t, e)
-	if len(core) != 41 || len(eddsa) != 50 || len(large) != 1 || len(Catalog()) != 92 {
+	if len(core) != 41 || len(eddsaRings) != 93 || len(large) != 1 || len(Catalog()) != 135 {
 		t.Fatal("wrong ceremony scope")
 	}
 	for _, s := range core {
@@ -50,19 +50,24 @@ func TestCatalogScope(t *testing.T) {
 			t.Fatalf("excluded circuit in core: %s", s.ID)
 		}
 	}
-	var confEddsa, ringEddsa int
-	for _, s := range eddsa {
-		switch s.Family {
-		case "transfer-confidential-eddsa":
-			confEddsa++
-		case "transfer-eddsa-ring":
-			ringEddsa++
-		default:
-			t.Fatalf("unexpected circuit in eddsa: %s", s.ID)
-		}
+	counts := map[string]int{}
+	for _, s := range eddsaRings {
+		counts[s.Family]++
 	}
-	if confEddsa != 12 || ringEddsa != 38 {
-		t.Fatalf("unexpected eddsa split: conf=%d ring=%d", confEddsa, ringEddsa)
+	want := map[string]int{
+		"transfer-confidential-eddsa": 12,
+		"transfer-eddsa-ring":         38,
+		"transfer-ring":               38,
+		"transfer-ring-authority":     2,
+		"merge-ring":                  3,
+	}
+	if len(counts) != len(want) {
+		t.Fatalf("unexpected eddsa-rings families: %v", counts)
+	}
+	for fam, n := range want {
+		if counts[fam] != n {
+			t.Fatalf("eddsa-rings family %s = %d, want %d", fam, counts[fam], n)
+		}
 	}
 	if large[0].Batch != 4999 || large[0].Height != 40 {
 		t.Fatal("wrong large circuit")

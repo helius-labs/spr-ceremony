@@ -91,12 +91,12 @@ export async function publicJSON(ref, signal) {
   metadata.set(ref.sha256, { size: ref.size, value }); metadataBytes += ref.size;
   return value;
 }
-export const TRACK_LIMITS = { core: 41, eddsa: 50 };
-export const MAX_QUEUE_CIRCUITS = 50;
-export const isQueueTrack = track => track === "core" || track === "eddsa";
+export const TRACK_LIMITS = { core: 41, "eddsa-rings": 93 };
+export const MAX_QUEUE_CIRCUITS = 93;
+export const isQueueTrack = track => track === "core" || track === "eddsa-rings";
 
 export async function authenticate(invitation, pin, signal) {
-  require(invitation?.format === FORMAT && invitation.mode === "queue" && isQueueTrack(invitation.track), "A queued core or eddsa invitation is required");
+  require(invitation?.format === FORMAT && invitation.mode === "queue" && isQueueTrack(invitation.track), "A queued core or eddsa-rings invitation is required");
   require(hex(invitation.id) && hex(invitation.token) && hex(pin) && invitation.manifest_sha256 === pin && id(invitation.contributor), "Invitation identity or manifest pin is invalid");
   require(typeof invitation.insecure_test_setup === "boolean" && Date.parse(invitation.expires) > Date.now(), "Invitation expired; request a reissued link for this invitation");
   const origin = new URL(invitation.url);
@@ -121,7 +121,11 @@ export async function authenticate(invitation, pin, signal) {
       const s = c.spec;
       const validFamily = track === "core"
         ? (s.family === "transfer-confidential" && s.id === `transfer_confidential_${s.inputs}_${s.outputs}`) || (s.family === "merge" && [8, 24, 52].includes(s.inputs) && s.outputs === 1 && s.id === `merge_${s.inputs}_1`)
-        : (s.family === "transfer-confidential-eddsa" && s.id === `transfer_confidential_eddsa_${s.inputs}_${s.outputs}`) || (s.family === "transfer-eddsa-ring" && s.id === `transfer_eddsa_ring_${s.inputs}_${s.outputs}`);
+        : (s.family === "transfer-confidential-eddsa" && s.id === `transfer_confidential_eddsa_${s.inputs}_${s.outputs}`)
+          || (s.family === "transfer-eddsa-ring" && s.id === `transfer_eddsa_ring_${s.inputs}_${s.outputs}`)
+          || (s.family === "transfer-ring" && s.id === `transfer_ring_${s.inputs}_${s.outputs}`)
+          || (s.family === "transfer-ring-authority" && s.id === `transfer_ring_authority_${s.inputs}_${s.outputs}`)
+          || (s.family === "merge-ring" && [8, 24, 52].includes(s.inputs) && s.outputs === 1 && s.id === `merge_ring_${s.inputs}_1`);
       require(validFamily, "Unsupported circuit family");
     }
     checkJob(job, invitation); seen.add(c.spec.id);

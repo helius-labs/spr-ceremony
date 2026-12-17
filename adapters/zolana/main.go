@@ -31,8 +31,14 @@ func compile(spec ceremony.Spec) (constraint.ConstraintSystem, error) {
 		return transfer.R1CSConfidentialEddsaTransfer(spec.Inputs, spec.Outputs)
 	case "transfer-eddsa-ring":
 		return transfer.R1CSAnonymousEddsaTransfer(spec.Inputs, spec.Outputs)
+	case "transfer-ring":
+		return transfer.R1CSTransfer(spec.Inputs, spec.Outputs, transfer.RingVariant)
+	case "transfer-ring-authority":
+		return transfer.R1CSTransfer(spec.Inputs, spec.Outputs, transfer.RingAuthorityVariant)
 	case "merge":
 		return merge.R1CSMerge(int(spec.Inputs))
+	case "merge-ring":
+		return merge.R1CSMergeRing(int(spec.Inputs))
 	case "address-append":
 		return nullifier.R1CSBatchAddressAppend(spec.Height, spec.Batch)
 	default:
@@ -50,7 +56,7 @@ func run(args []string) error {
 		return fmt.Errorf("usage: spr-zolana <compile|package> [flags]")
 	}
 	f := flag.NewFlagSet(args[0], flag.ContinueOnError)
-	track := f.String("track", ceremony.Core, "core, eddsa or batch-4999")
+	track := f.String("track", ceremony.Core, "core, eddsa-rings or batch-4999")
 	id := f.String("circuit", "", "single circuit ID")
 	out := f.String("out", "", "new output directory")
 	exported := f.String("export", "", "directory containing exported ceremony pk/vk files")
@@ -227,8 +233,14 @@ func wrapSystem(spec ceremony.Spec, pk groth16.ProvingKey, vk groth16.VerifyingK
 		return &common.TransferProofSystem{CircuitType: common.TransferConfidentialEddsaCircuitType, NInputs: spec.Inputs, NOutputs: spec.Outputs, HasCommitment: true, Confidential: true, ProvingKey: pk, VerifyingKey: vk, ConstraintSystem: ccs}, nil
 	case "transfer-eddsa-ring":
 		return &common.TransferProofSystem{CircuitType: common.TransferAnonymousRingEddsaCircuitType, NInputs: spec.Inputs, NOutputs: spec.Outputs, HasCommitment: true, Confidential: true, ProvingKey: pk, VerifyingKey: vk, ConstraintSystem: ccs}, nil
+	case "transfer-ring":
+		return &common.TransferProofSystem{CircuitType: common.TransferRingCircuitType, NInputs: spec.Inputs, NOutputs: spec.Outputs, Confidential: true, ProvingKey: pk, VerifyingKey: vk, ConstraintSystem: ccs}, nil
+	case "transfer-ring-authority":
+		return &common.TransferProofSystem{CircuitType: common.TransferRingAuthorityCircuitType, NInputs: spec.Inputs, NOutputs: spec.Outputs, ProvingKey: pk, VerifyingKey: vk, ConstraintSystem: ccs}, nil
 	case "merge":
 		return &common.TransferProofSystem{CircuitType: common.MergeCircuitType, NInputs: spec.Inputs, NOutputs: 1, HasCommitment: true, ProvingKey: pk, VerifyingKey: vk, ConstraintSystem: ccs}, nil
+	case "merge-ring":
+		return &common.TransferProofSystem{CircuitType: common.MergeRingCircuitType, NInputs: spec.Inputs, NOutputs: 1, HasCommitment: true, ProvingKey: pk, VerifyingKey: vk, ConstraintSystem: ccs}, nil
 	case "address-append":
 		return &common.BatchProofSystem{CircuitType: common.BatchAddressAppendCircuitType, TreeHeight: spec.Height, BatchSize: spec.Batch, ProvingKey: pk, VerifyingKey: vk, ConstraintSystem: ccs}, nil
 	default:

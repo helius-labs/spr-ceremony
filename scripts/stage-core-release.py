@@ -58,7 +58,7 @@ def write_json(path, value):
     path.write_text(json.dumps(value, indent=2, sort_keys=True) + '\n')
 
 
-TRACK_COUNTS = {'core': 41, 'eddsa': 50}
+TRACK_COUNTS = {'core': 41, 'eddsa-rings': 93}
 
 
 def stage(args):

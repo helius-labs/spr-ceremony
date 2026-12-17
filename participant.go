@@ -15,7 +15,7 @@ func InvitationLink(i Invitation) (string, error) {
 	}
 	if i.Mode != "queue" || !IsQueueTrack(i.Track) || (Artifact{SHA256: i.Token, Size: 1}).Validate() != nil ||
 		(Artifact{SHA256: i.ManifestSHA256, Size: 1}).Validate() != nil {
-		return "", fmt.Errorf("browser links require a queued core or eddsa invitation")
+		return "", fmt.Errorf("browser links require a queued core or eddsa-rings invitation")
 	}
 	fragment := url.Values{"token": {i.Token}, "manifest": {i.ManifestSHA256}}
 	return strings.TrimRight(i.URL, "/") + "/#" + fragment.Encode(), nil
