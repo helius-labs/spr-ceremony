@@ -167,3 +167,13 @@ class DeploymentTests(unittest.TestCase):
             (root / 'join.sh').write_bytes(b'checked')
             (root / 'SHA256SUMS').write_text(''.join(lines[:-1]))
             with self.assertRaises(ValueError): deploy.checked_release(root, revision)
+
+    def test_cloudfront_caddy_permissions_survive_restrictive_umask(self):
+        source = Path(deploy.__file__).read_text()
+        self.assertIn('mkdir -m 0755 -p /etc/caddy', source)
+        self.assertIn('chmod 0755 /etc/caddy', source)
+        self.assertIn('chmod 0644 /etc/caddy/Caddyfile', source)
+        bootstrap = (Path(deploy.__file__).resolve().parents[1] / 'infra/aws/bootstrap.sh.tftpl').read_text()
+        self.assertIn('mkdir -m 0755 -p /etc/caddy', bootstrap)
+        self.assertIn('chmod 0755 /etc/caddy', bootstrap)
+

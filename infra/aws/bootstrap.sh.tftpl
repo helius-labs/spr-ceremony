@@ -86,6 +86,9 @@ CADDY
 chmod 644 /etc/caddy/Caddyfile
 %{ endif ~}
 %{ if cloudfront ~}
+apt-get install -y caddy
+mkdir -m 0755 -p /etc/caddy
+chmod 0755 /etc/caddy
 cat > /etc/caddy/Caddyfile <<'CADDY'
 {
   auto_https off
