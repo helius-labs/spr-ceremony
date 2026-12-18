@@ -118,8 +118,8 @@ func (g *githubOAuth) cleanLocked() {
 
 func (g *githubOAuth) link(w http.ResponseWriter, r *http.Request) {
 	i, err := g.store.invitation(strings.TrimPrefix(r.Header.Get("Authorization"), "Bearer "))
-	if err != nil || i.Track != Core || strings.TrimRight(i.URL, "/") != g.origin {
-		http.Error(w, "valid core invitation required", 401)
+	if err != nil || !IsQueueTrack(i.Track) || strings.TrimRight(i.URL, "/") != g.origin {
+		http.Error(w, "valid queued invitation required", 401)
 		return
 	}
 	record, err := g.store.completedRecord(i.ID)

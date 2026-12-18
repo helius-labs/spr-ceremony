@@ -45,16 +45,31 @@ func TestZolanaRoundTrip(t *testing.T) {
 	if !info.InsecureTestSetup {
 		t.Fatal("integration test requires rehearsal SRS")
 	}
-	var specs []ceremony.Spec
-	for _, id := range []string{"transfer_confidential_1_2", "merge_8_1"} {
-		selected, e := ceremony.Select(ceremony.Core, id)
-		check(t, e)
-		specs = append(specs, selected[0])
+	track := os.Getenv("SPR_TRACK")
+	if track == "" {
+		track = ceremony.Core
 	}
+	var specs []ceremony.Spec
 	if os.Getenv("SPR_CORE_ALL") == "1" {
 		var e error
-		specs, e = ceremony.Select(ceremony.Core, "")
+		specs, e = ceremony.Select(track, "")
 		check(t, e)
+	} else {
+		smoke := []string{"transfer_confidential_1_2", "merge_8_1"}
+		if track == ceremony.EddsaRings {
+			smoke = []string{
+				"transfer_confidential_eddsa_2_8",
+				"transfer_eddsa_ring_1_2",
+				"transfer_ring_1_2",
+				"transfer_ring_authority_2_2",
+				"merge_ring_8_1",
+			}
+		}
+		for _, id := range smoke {
+			selected, e := ceremony.Select(track, id)
+			check(t, e)
+			specs = append(specs, selected[0])
+		}
 	}
 	for _, spec := range specs {
 		t.Run(spec.ID, func(t *testing.T) {
@@ -108,16 +123,16 @@ func TestZolanaRoundTrip(t *testing.T) {
 			defer server.Close()
 			for _, name := range []string{"alice", "bob"} {
 				t.Log("contributing:", name)
-				i, e := s.InviteQueued(server.URL, name, ceremony.Core, 24*time.Hour)
+				i, e := s.InviteQueued(server.URL, name, track, 24*time.Hour)
 				check(t, e)
 				c := ceremony.NewClient(filepath.Join(root, name))
 				c.Progress = io.Discard
-				check(t, c.Run(context.Background(), i, ceremony.Core))
+				check(t, c.Run(context.Background(), i, track))
 			}
 			out := filepath.Join(root, "export")
 			t.Log("auditing transcript and exporting keys (replays initialization)")
 			if _, e = os.Stat(out); os.IsNotExist(e) {
-				check(t, s.Export(ceremony.Core, out, bytes.Repeat([]byte{0x42}, 32), 1<<21))
+				check(t, s.Export(track, out, bytes.Repeat([]byte{0x42}, 32), 1<<21))
 			}
 			var exported ceremony.ExportManifest
 			check(t, ceremony.ReadJSON(filepath.Join(out, "export.json"), &exported))
@@ -142,7 +157,8 @@ func TestZolanaRoundTrip(t *testing.T) {
 			if !ok {
 				t.Fatal("unexpected packaged proving system")
 			}
-			if ps.NInputs != spec.Inputs || ps.NOutputs != spec.Outputs || ps.HasCommitment != (spec.Family == "merge") {
+			wantHasCommitment := spec.Family == "merge" || spec.Family == "merge-ring" || spec.Family == "transfer-confidential-eddsa" || spec.Family == "transfer-eddsa-ring"
+			if ps.NInputs != spec.Inputs || ps.NOutputs != spec.Outputs || ps.HasCommitment != wantHasCommitment {
 				t.Fatal("packaged header mismatch")
 			}
 			pk, vk, ccs = ps.ProvingKey, ps.VerifyingKey, ps.ConstraintSystem

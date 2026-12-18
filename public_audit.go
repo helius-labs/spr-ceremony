@@ -47,9 +47,13 @@ func AuditPublic(ctx context.Context, origin, work, manifestSHA, checkpointSHA s
 		progress = io.Discard
 	}
 	return withPublicSnapshot(ctx, client, origin, work, point, progress, func(s *Store) error {
+		track, err := s.Manifest.QueueTrack()
+		if err != nil {
+			return err
+		}
 		fmt.Fprintf(progress, "Verifying %d circuits, signatures and checkpoint history…\n", len(s.Manifest.Circuits))
 		options.Progress = progress
-		return s.AuditWithOptions(Core, maxDomain, options)
+		return s.AuditWithOptions(track, maxDomain, options)
 	})
 }
 

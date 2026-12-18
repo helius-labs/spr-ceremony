@@ -14,7 +14,7 @@ func TestParallelAuditPreservesChecksAndReportsCompletion(t *testing.T) {
 	if !strings.Contains(progress.String(), "Audit verified: 2/2") {
 		t.Fatal("audit completion missing")
 	}
-	for _, workers := range []int{0, -1, 42} {
+	for _, workers := range []int{0, -1, MaxQueueCircuits + 1} {
 		if s.AuditWithOptions(Core, 64, AuditOptions{Workers: workers}) == nil {
 			t.Fatal("unbounded worker count accepted")
 		}

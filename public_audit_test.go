@@ -139,7 +139,7 @@ func TestPublicAuditRejectsMissingPinsAndModifiedMetadata(t *testing.T) {
 	for _, args := range []struct {
 		manifest, checkpoint string
 		workers              int
-	}{{"", pin, 1}, {pin, "", 1}, {"not-a-hash", pin, 1}, {pin, pin, 0}, {pin, pin, 42}} {
+	}{{"", pin, 1}, {pin, "", 1}, {"not-a-hash", pin, 1}, {pin, pin, 0}, {pin, pin, MaxQueueCircuits + 1}} {
 		if _, _, err := AuditPublic(context.Background(), server.URL, t.TempDir(), args.manifest, args.checkpoint, 64, AuditOptions{Workers: args.workers}); err == nil {
 			t.Fatal("invalid pins or workers accepted")
 		}

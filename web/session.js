@@ -138,7 +138,7 @@ export class Session {
         if (estimate?.quota) require(estimate.quota - estimate.usage >= 3 * job.input.size + (16 << 20), "Insufficient browser storage. Free storage or use the native client.");
         this.event("download");
         const input = await download(job.input, this.cache, this.config, signal, (done, total) => this.event("download", { done, total }));
-        const fixtureText = JSON.stringify({ format: "spr-browser-contribution-v1", engine: ENGINE, track: "core", circuit: job.circuit.spec.id, manifest: this.manifestRef, input: job.input, shape: job.circuit.shape, insecure_test_setup: this.invitation.insecure_test_setup });
+        const fixtureText = JSON.stringify({ format: "spr-browser-contribution-v1", engine: ENGINE, track: this.invitation.track, circuit: job.circuit.spec.id, manifest: this.manifestRef, input: job.input, shape: job.circuit.shape, insecure_test_setup: this.invitation.insecure_test_setup });
         const result = await this.compute(fixtureText, input, signal);
         require(result.report.local_verification_passed && sameArtifact(result.report.input, job.input) && result.report.circuit === job.circuit.spec.id && result.report.output.size === result.output.byteLength, "Contribution engine returned an inconsistent result");
         pending = { job, report: result.report, output: result.output };
@@ -182,6 +182,6 @@ export class Session {
   }
   pause() { this.controller.abort(new DOMException("Paused", "AbortError")); }
   attestation() {
-    return { format: FORMAT, engine: ENGINE, manifest_sha256: this.invitation.manifest_sha256, invitation_id: this.invitation.id, contributor: this.invitation.contributor, track: "core", insecure_test_setup: this.invitation.insecure_test_setup, receipts: this.view?.receipts || [] };
+    return { format: FORMAT, engine: ENGINE, manifest_sha256: this.invitation.manifest_sha256, invitation_id: this.invitation.id, contributor: this.invitation.contributor, track: this.invitation.track, insecure_test_setup: this.invitation.insecure_test_setup, receipts: this.view?.receipts || [] };
   }
 }

@@ -253,7 +253,11 @@ func (j *operatorJobs) execute(input OperatorJobRequest) (Artifact, error) {
 		if err != nil {
 			return Artifact{}, err
 		}
-		return s.FinalizeWithOptions(filepath.Join(s.Dir, "export", "core"), proof, 1<<22, j.auditOptions)
+		track, err := s.Manifest.QueueTrack()
+		if err != nil {
+			return Artifact{}, err
+		}
+		return s.FinalizeWithOptions(filepath.Join(s.Dir, "export", track), proof, 1<<22, j.auditOptions)
 	}
 	return Artifact{}, fmt.Errorf("unsupported coordinator operation")
 }

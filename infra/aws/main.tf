@@ -53,12 +53,12 @@ variable "github_oauth_secret_arn" {
   }
 }
 variable "finalize_workers" {
-  description = "Parallel core finalization circuits; reserve four vCPUs and four GiB RAM per worker, with a 12 GiB minimum memory budget."
+  description = "Parallel finalization circuits (1–93); reserve four vCPUs and four GiB RAM per worker, with a 12 GiB minimum memory budget."
   type        = number
   default     = 1
   validation {
-    condition     = var.finalize_workers >= 1 && var.finalize_workers <= 41 && floor(var.finalize_workers) == var.finalize_workers
-    error_message = "Choose an integer from 1 to 41 and size the instance for its CPU and memory budget."
+    condition     = var.finalize_workers >= 1 && var.finalize_workers <= 93 && floor(var.finalize_workers) == var.finalize_workers
+    error_message = "Choose an integer from 1 to 93 and size the instance for its CPU and memory budget."
   }
 }
 variable "operator_role_arn" {

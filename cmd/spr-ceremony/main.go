@@ -38,11 +38,29 @@ func run(args []string) error {
 	}
 	f := flag.NewFlagSet(args[0], flag.ContinueOnError)
 	dir := f.String("dir", "ceremony-data", "coordinator ceremony directory")
-	track := f.String("track", ceremony.Core, "core or batch-4999; large track is always opt-in")
+	track := f.String("track", ceremony.Core, "core, eddsa-rings or batch-4999; large track is always opt-in")
 	out := f.String("out", "", "output path (must be new for prepare/demo/export)")
 	maxDomain := f.Uint64("max-domain", 1<<22, "maximum in-memory SRS domain; does not establish hardware suitability")
 	signingKey := f.String("signing-key", "", "private coordinator OpenPGP key file (0600)")
 	remoteConfig := f.String("s3-config", "", "S3 configuration JSON (credentials use the AWS default chain)")
+	trackExplicit := func() bool {
+		set := false
+		f.Visit(func(fl *flag.Flag) {
+			if fl.Name == "track" {
+				set = true
+			}
+		})
+		return set
+	}
+	resolveQueueTrack := func(s *ceremony.Store) string {
+		if trackExplicit() {
+			return *track
+		}
+		if t, err := s.Manifest.QueueTrack(); err == nil {
+			return t
+		}
+		return *track
+	}
 	var action func() error
 	open := func() (*ceremony.Store, error) {
 		s, e := ceremony.Open(*dir)
@@ -348,8 +366,8 @@ func run(args []string) error {
 	case "phase1":
 		input := f.String("input", "", "optional local copy of the fixed public power-21 PTAU; downloaded otherwise")
 		action = func() error {
-			if *track != ceremony.Core {
-				return fmt.Errorf("phase1 supports only the core power-21 parameters")
+			if !ceremony.IsQueueTrack(*track) {
+				return fmt.Errorf("phase1 supports only the core and eddsa-rings power-21 parameters")
 			}
 			if *maxDomain < 1<<21 {
 				return fmt.Errorf("phase1 requires --max-domain of at least 2097152")
@@ -530,18 +548,19 @@ func run(args []string) error {
 			if e := ceremony.ValidateURL(*base); e != nil {
 				return e
 			}
-			if *linkOut != "" && *track != ceremony.Core {
-				return fmt.Errorf("invitation links support core only")
-			}
 			s, e := open()
 			if e != nil {
 				return e
+			}
+			selectedTrack := resolveQueueTrack(s)
+			if *linkOut != "" && !ceremony.IsQueueTrack(selectedTrack) {
+				return fmt.Errorf("invitation links support queued tracks (core, eddsa-rings) only")
 			}
 			var i ceremony.Invitation
 			if *resumeID != "" {
 				i, e = s.ReissueInvitation(*base, *resumeID, *ttl)
 			} else {
-				i, e = s.InviteQueued(*base, *name, *track, *ttl)
+				i, e = s.InviteQueued(*base, *name, selectedTrack, *ttl)
 			}
 			if e != nil {
 				return e
@@ -596,8 +615,8 @@ func run(args []string) error {
 	case "join":
 		work := f.String("work", "work", "reusable public participant workspace")
 		action = func() error {
-			if *track != ceremony.Core {
-				return fmt.Errorf("join supports core only")
+			if !ceremony.IsQueueTrack(*track) {
+				return fmt.Errorf("join supports queued tracks (core, eddsa-rings) only")
 			}
 			ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 			defer stop()
@@ -618,9 +637,13 @@ func run(args []string) error {
 			if e := ceremony.ReadJSON(*invite, &i); e != nil {
 				return e
 			}
+			selectedTrack := *track
+			if !trackExplicit() && ceremony.IsQueueTrack(i.Track) {
+				selectedTrack = i.Track
+			}
 			c := ceremony.NewClient(*work)
 			c.MaxFileBytes = *maxBytes
-			return c.Run(context.Background(), i, *track)
+			return c.Run(context.Background(), i, selectedTrack)
 		}
 	case "verify-contribution":
 		invite := f.String("invitation", "", "authenticated invitation JSON; may be expired")
@@ -633,7 +656,11 @@ func run(args []string) error {
 			if e := ceremony.ReadJSON(*invite, &i); e != nil {
 				return e
 			}
-			if i.Track != *track {
+			selectedTrack := *track
+			if !trackExplicit() && ceremony.IsQueueTrack(i.Track) {
+				selectedTrack = i.Track
+			}
+			if i.Track != selectedTrack {
 				return fmt.Errorf("invitation track differs from --track")
 			}
 			a, e := ceremony.VerifyLocalContributions(*work, i)
@@ -656,9 +683,10 @@ func run(args []string) error {
 			if e != nil {
 				return e
 			}
+			selectedTrack := resolveQueueTrack(s)
 			var states []ceremony.State
 			for _, c := range s.Manifest.Circuits {
-				if c.Spec.Track == *track {
+				if c.Spec.Track == selectedTrack {
 					st, e := s.State(c.Spec.ID)
 					if e != nil {
 						return e
@@ -680,7 +708,7 @@ func run(args []string) error {
 			}{life, ref, states})
 		}
 	case "audit", "verify-attestation":
-		workers := f.Int("workers", 1, "parallel circuit audits, 1–41; requires RAM for each worker")
+		workers := f.Int("workers", 1, "parallel circuit audits, 1–93; requires RAM for each worker")
 		attestation := f.String("attestation", "", "participant attestation JSON for inclusion verification")
 		digest := f.String("manifest-sha256", "", "out-of-band authenticated manifest digest")
 		checkpoint := f.String("checkpoint-sha256", "", "authenticated checkpoint digest (required for production)")
@@ -691,8 +719,8 @@ func run(args []string) error {
 		}
 		action = func() error {
 			if publicURL != "" {
-				if *track != ceremony.Core {
-					return fmt.Errorf("public audit supports core only")
+				if !ceremony.IsQueueTrack(*track) {
+					return fmt.Errorf("public audit supports queued tracks (core, eddsa-rings) only")
 				}
 				privateOptions := *signingKey != "" || *remoteConfig != ""
 				f.Visit(func(flag *flag.Flag) { privateOptions = privateOptions || flag.Name == "dir" })
@@ -703,7 +731,13 @@ func run(args []string) error {
 				if err != nil {
 					return err
 				}
-				fmt.Fprintln(os.Stdout, "Transcript verified:", ceremony.Core)
+				verifiedTrack := *track
+				if s, openErr := ceremony.Open(directory); openErr == nil {
+					if qt, qErr := s.Manifest.QueueTrack(); qErr == nil {
+						verifiedTrack = qt
+					}
+				}
+				fmt.Fprintln(os.Stdout, "Transcript verified:", verifiedTrack)
 				fmt.Fprintln(os.Stdout, "Checkpoint:", point.Checkpoint.SHA256)
 				fmt.Fprintln(os.Stdout, "Public snapshot:", directory)
 				return nil
@@ -712,6 +746,7 @@ func run(args []string) error {
 			if e != nil {
 				return e
 			}
+			selectedTrack := resolveQueueTrack(s)
 			if *digest != s.ManifestArtifact.SHA256 {
 				return fmt.Errorf("--manifest-sha256 must match authenticated manifest")
 			}
@@ -737,7 +772,7 @@ func run(args []string) error {
 				if e = ceremony.ReadJSON(*attestation, &a); e != nil {
 					return e
 				}
-				if a.Track != *track {
+				if a.Track != selectedTrack {
 					return fmt.Errorf("attestation track mismatch")
 				}
 				if e = s.VerifyAttestation(a); e != nil {
@@ -746,14 +781,14 @@ func run(args []string) error {
 				fmt.Fprintln(os.Stdout, "All attested receipts are included in checkpoint:", pinnedRef.SHA256)
 				return nil
 			}
-			if e = s.AuditWithOptions(*track, *maxDomain, ceremony.AuditOptions{Workers: *workers, Progress: os.Stderr}); e != nil {
+			if e = s.AuditWithOptions(selectedTrack, *maxDomain, ceremony.AuditOptions{Workers: *workers, Progress: os.Stderr}); e != nil {
 				return e
 			}
-			fmt.Fprintln(os.Stdout, "Transcript verified:", *track)
+			fmt.Fprintln(os.Stdout, "Transcript verified:", selectedTrack)
 			return nil
 		}
 	case "export":
-		workers := f.Int("workers", 1, "parallel circuit rebuilds, 1–41; allow RAM for each worker")
+		workers := f.Int("workers", 1, "parallel circuit rebuilds, 1–93; allow RAM for each worker")
 		beacon := f.String("beacon", "", "at least 32 bytes of hex public beacon material")
 		action = func() error {
 			if e := requireOut(); e != nil {
@@ -767,10 +802,11 @@ func run(args []string) error {
 			if e != nil {
 				return e
 			}
-			return s.ExportWithOptions(*track, *out, b, *maxDomain, ceremony.AuditOptions{Workers: *workers, Progress: os.Stderr})
+			selectedTrack := resolveQueueTrack(s)
+			return s.ExportWithOptions(selectedTrack, *out, b, *maxDomain, ceremony.AuditOptions{Workers: *workers, Progress: os.Stderr})
 		}
 	case "verify-export":
-		workers := f.Int("workers", 1, "parallel circuit rebuilds, 1–41; allow RAM for each worker")
+		workers := f.Int("workers", 1, "parallel circuit rebuilds, 1–93; allow RAM for each worker")
 		keys := f.String("export", "", "export directory")
 		digest := f.String("manifest-sha256", "", "out-of-band authenticated manifest digest")
 		checkpoint := f.String("checkpoint-sha256", "", "authenticated checkpoint digest (required for production)")
@@ -779,6 +815,7 @@ func run(args []string) error {
 			if e != nil {
 				return e
 			}
+			selectedTrack := resolveQueueTrack(s)
 			if *digest != s.ManifestArtifact.SHA256 {
 				return fmt.Errorf("manifest digest mismatch")
 			}
@@ -803,7 +840,7 @@ func run(args []string) error {
 			if e = ceremony.ReadJSON(filepath.Join(*keys, "export.json"), &metadata); e != nil {
 				return e
 			}
-			if metadata.Track != *track {
+			if metadata.Track != selectedTrack {
 				return fmt.Errorf("export track does not match --track; batch-4999 requires explicit selection")
 			}
 			if e = s.VerifyExportWithOptions(*keys, *maxDomain, ceremony.AuditOptions{Workers: *workers, Progress: os.Stderr}); e != nil {

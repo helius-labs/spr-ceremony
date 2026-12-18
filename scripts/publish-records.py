@@ -10,6 +10,9 @@ import re
 from pathlib import Path
 
 
+TRACK_TOTALS = {'core': 41, 'eddsa-rings': 93}
+
+
 def publish(source, root):
     for path in sorted(source.rglob('*')):
         if path.is_symlink():
@@ -26,7 +29,9 @@ def publish(source, root):
         if record['manifest']['sha256'] != relative.parts[1] or record['invitation_id'] + '.json' != relative.name:
             raise ValueError('Record path differs from identity')
         if relative.parts[0] == 'records':
-            if record['format'] != 'spr-contribution-record-v1' or record['status'] != 'accepted' or record['total'] != 41 or len(record['receipts']) != 41:
+            track = record.get('track', 'core')
+            expected = TRACK_TOTALS.get(track)
+            if record['format'] != 'spr-contribution-record-v1' or record['status'] != 'accepted' or expected is None or record['total'] != expected or len(record['receipts']) != expected:
                 raise ValueError('Incomplete contribution record')
         elif record['format'] != 'spr-github-identity-v1' or type(record['github_id']) is not int or record['github_id'] <= 0 or not re.fullmatch(r'[a-zA-Z0-9-]{1,39}', record['github_login']) or not record['signature']:
             raise ValueError('Invalid GitHub identity')
@@ -62,7 +67,8 @@ def publish(source, root):
             login = identity['github_login']
             profile = f"[@{login}](https://github.com/{login}) · ID {identity['github_id']}"
             proof = f'[Account proof](github/{manifest}/{invitation}.json)'
-        row = f"| {name} | {record['total']}/41 | {profile} | [Receipts](records/{manifest}/{invitation}.json) | {proof} |"
+        expected = TRACK_TOTALS.get(record.get('track', 'core'), record['total'])
+        row = f"| {name} | {record['total']}/{expected} | {profile} | [Receipts](records/{manifest}/{invitation}.json) | {proof} |"
         campaigns.setdefault(manifest, []).append((record['contributor'].lower(), invitation, row))
     text = '# Contributors\n\nCompleted contributions, with or without a GitHub account link. One row per\ninvitation; separate invitations remain separate contributions.\n\n'
     for manifest, rows in sorted(campaigns.items()):

@@ -127,7 +127,7 @@ func (s *Store) invite(url, name, track string, ttl time.Duration, mode, resumeI
 			return Invitation{}, err
 		}
 	}
-	if !safeID.MatchString(name) || (track != Core && track != Large) {
+	if !safeID.MatchString(name) || !IsValidTrack(track) {
 		return Invitation{}, fmt.Errorf("invalid contributor or track")
 	}
 	for _, old := range stored {

@@ -14,8 +14,8 @@ import (
 // LinkGitHub creates a short-lived, single-use browser link. The invitation
 // bearer stays in an Authorization header and never appears in the link.
 func (c *Client) LinkGitHub(ctx context.Context, i Invitation) (string, error) {
-	if ValidateURL(i.URL) != nil || !validInvitationID(i.Token) || !validInvitationID(i.ManifestSHA256) || i.Track != Core {
-		return "", fmt.Errorf("valid core invitation required")
+	if ValidateURL(i.URL) != nil || !validInvitationID(i.Token) || !validInvitationID(i.ManifestSHA256) || !IsQueueTrack(i.Track) {
+		return "", fmt.Errorf("valid queued invitation required")
 	}
 	ctx, cancel := context.WithTimeout(ctx, 15*time.Second)
 	defer cancel()
@@ -82,7 +82,7 @@ func (c *Client) githubPublicGet(ctx context.Context, address string, limit int6
 }
 
 func (c *Client) offerGitHubLink(ctx context.Context, i Invitation) {
-	if i.Track != Core || ctx.Err() != nil {
+	if !IsQueueTrack(i.Track) || ctx.Err() != nil {
 		return
 	}
 	link, err := c.LinkGitHub(ctx, i)

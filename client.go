@@ -43,7 +43,7 @@ func (c *Client) Run(ctx context.Context, i Invitation, track string) error {
 	if i.Format != Format || i.Track != track || len(i.Jobs) == 0 || len(i.Token) != 64 || !safeID.MatchString(i.Contributor) || !validInvitationID(i.ID) {
 		return fmt.Errorf("invalid invitation or track; batch-4999 requires explicit --track batch-4999")
 	}
-	if track != Core && track != Large {
+	if !IsValidTrack(track) {
 		return fmt.Errorf("invalid track")
 	}
 	if time.Now().After(i.Expires) {

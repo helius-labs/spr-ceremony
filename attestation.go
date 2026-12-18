@@ -27,7 +27,7 @@ func VerifyLocalContributions(work string, i Invitation) (Attestation, error) {
 	a := Attestation{Format: Format, Engine: Engine, ManifestSHA256: i.ManifestSHA256,
 		InvitationID: i.ID, Contributor: i.Contributor, Track: i.Track, InsecureTestSetup: i.InsecureTestSetup}
 	if i.Format != Format || !safeID.MatchString(i.Contributor) || !validInvitationID(i.ID) || len(i.Jobs) == 0 ||
-		(Artifact{SHA256: i.ManifestSHA256, Size: 1}).Validate() != nil || (i.Track != Core && i.Track != Large) {
+		(Artifact{SHA256: i.ManifestSHA256, Size: 1}).Validate() != nil || !IsValidTrack(i.Track) {
 		return a, fmt.Errorf("invalid invitation for offline verification")
 	}
 	verify, err := offlineReceiptVerifier(work, i)
@@ -94,7 +94,7 @@ func (s *Store) VerifyAttestation(a Attestation) error {
 	}
 	if a.Format != Format || a.Engine != Engine || a.ManifestSHA256 != view.ManifestArtifact.SHA256 ||
 		a.InsecureTestSetup != view.Manifest.Phase1.InsecureTestSetup || !safeID.MatchString(a.Contributor) || !validInvitationID(a.InvitationID) ||
-		(a.Track != Core && a.Track != Large) || len(a.Receipts) == 0 {
+		!IsValidTrack(a.Track) || len(a.Receipts) == 0 {
 		return fmt.Errorf("attestation provenance mismatch")
 	}
 	covered := map[string]bool{}

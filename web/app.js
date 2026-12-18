@@ -34,8 +34,8 @@ async function initialize() {
   fixtureText = new TextDecoder("utf-8", { fatal: true }).decode(await sprFetch("fixture.json", 64 << 10));
   fixture = JSON.parse(fixtureText);
   build = JSON.parse(new TextDecoder().decode(await sprFetch("build.json", 64 << 10)));
-  if (fixture.format !== "spr-browser-rehearsal-v1" || !fixture.insecure_test_setup || fixture.track !== "core") {
-    throw new Error("This prototype accepts marked core rehearsal parameters only");
+  if (fixture.format !== "spr-browser-rehearsal-v1" || !fixture.insecure_test_setup || (fixture.track !== "core" && fixture.track !== "eddsa-rings")) {
+    throw new Error("This prototype accepts marked core or eddsa-rings rehearsal parameters only");
   }
   if (!Number.isSafeInteger(fixture.input.size) || fixture.input.size <= 0 || fixture.input.size > maxInput) {
     throw new Error("Input exceeds the browser prototype limit");

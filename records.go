@@ -109,10 +109,14 @@ func (s *Store) ContributionRecords() ([]ContributionRecord, error) {
 	if _, err = view.PublicSigningKey(); err != nil {
 		return nil, err
 	}
+	track, err := view.Manifest.QueueTrack()
+	if err != nil {
+		return nil, err
+	}
 	groups := map[string]*ContributionRecord{}
 	total := 0
 	for _, c := range view.Manifest.Circuits {
-		if c.Spec.Track != Core {
+		if c.Spec.Track != track {
 			continue
 		}
 		total++
@@ -131,7 +135,7 @@ func (s *Store) ContributionRecords() ([]ContributionRecord, error) {
 			seen[receipt.InvitationID], parent = true, receipt.Output
 			record := groups[receipt.InvitationID]
 			if record == nil {
-				record = &ContributionRecord{Format: "spr-contribution-record-v1", Status: "accepted", Manifest: view.ManifestArtifact, Checkpoint: *view.checkpointRef, CoordinatorKey: *view.Manifest.CoordinatorKey, InvitationID: receipt.InvitationID, Contributor: receipt.Contributor, Track: Core}
+				record = &ContributionRecord{Format: "spr-contribution-record-v1", Status: "accepted", Manifest: view.ManifestArtifact, Checkpoint: *view.checkpointRef, CoordinatorKey: *view.Manifest.CoordinatorKey, InvitationID: receipt.InvitationID, Contributor: receipt.Contributor, Track: track}
 				groups[receipt.InvitationID] = record
 			}
 			if record.Contributor != receipt.Contributor {
@@ -238,7 +242,7 @@ func SaveContributionRecords(dir string, records []ContributionRecord) error {
 		return fmt.Errorf("record output directory required")
 	}
 	for _, record := range records {
-		if record.Manifest.Validate() != nil || !validInvitationID(record.InvitationID) || record.Format != "spr-contribution-record-v1" || record.Status != "accepted" || record.Total < 1 || record.Total > 41 || len(record.Receipts) != record.Total {
+		if record.Manifest.Validate() != nil || !validInvitationID(record.InvitationID) || record.Format != "spr-contribution-record-v1" || record.Status != "accepted" || !IsQueueTrack(record.Track) || record.Total < 1 || record.Total > TrackSize(record.Track) || len(record.Receipts) != record.Total {
 			return fmt.Errorf("invalid complete contribution record")
 		}
 		parent := filepath.Join(dir, record.Manifest.SHA256)

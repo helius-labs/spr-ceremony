@@ -85,3 +85,34 @@ class PublicationTests(unittest.TestCase):
             self.assertEqual(old_index.read_text(), 'Historical exports. See ../contributions/.')
             publisher.publish(source, root)
             self.assertEqual((root / 'contributions/README.md').read_text(), index)
+
+    def test_publishes_93_circuit_eddsa_rings_records(self):
+        with tempfile.TemporaryDirectory() as temp:
+            source, root = Path(temp) / 'source', Path(temp) / 'repo'
+            manifest_sha = 'e' * 64
+            inv_id = '1' * 64
+            record = {
+                'format': 'spr-contribution-record-v1',
+                'status': 'accepted',
+                'manifest': {'sha256': manifest_sha, 'size': 1024},
+                'checkpoint': {'sha256': 'c' * 64, 'size': 512},
+                'coordinator_key': {'sha256': 'd' * 64, 'size': 477},
+                'invitation_id': inv_id,
+                'contributor': 'alice',
+                'track': 'eddsa-rings',
+                'total': 93,
+                'receipts': [{'circuit': f'c_{i}'} for i in range(93)],
+            }
+            dest = source / 'records' / manifest_sha / f'{inv_id}.json'
+            dest.parent.mkdir(parents=True)
+            dest.write_text(json.dumps(record))
+            publisher.publish(source, root)
+            index = (root / 'contributions/README.md').read_text()
+            self.assertIn('| alice | 93/93 |', index)
+            record['total'] = 41
+            record['receipts'] = record['receipts'][:41]
+            bad_id = '2' * 64
+            record['invitation_id'] = bad_id
+            (source / 'records' / manifest_sha / f'{bad_id}.json').write_text(json.dumps(record))
+            with self.assertRaises(ValueError):
+                publisher.publish(source, root)
