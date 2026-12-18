@@ -1,0 +1,18 @@
+{
+  "format": "spr-github-identity-v1",
+  "manifest": {
+    "sha256": "83b2afe71c7b9d76cc73a4465d8e8fef7ff7bc05b8902c31d1bed50925a5293a",
+    "size": 72212
+  },
+  "coordinator_key": {
+    "sha256": "a0b7c43bb0e7d5cd91dea6d7d893a67651a87a235c85adabf9d745f6ee931761",
+    "size": 477
+  },
+  "invitation_id": "9fc2d06a811d4e08b8e68233df6281d34e64cb08088c7a1794cb4504688e2985",
+  "contributor": "sergey",
+  "receipts_sha256": "8570149ee36b71a9034bfbe0e64ba602ef631db323c924803abb26f685f83d37",
+  "github_id": 123843,
+  "github_login": "sergeytimoshin",
+  "linked_at": "2026-12-18T16:33:14.110075133Z",
+  "signature": "-----BEGIN PGP SIGNATURE-----\n\nwqsEABYIAF0FgmslYEoJEHeqn0F+W4epNRQAAAAAABwAEHNhbHRAbm90YXRpb25z\nLm9wZW5wZ3Bqcy5vcmeOxT5DOFfYHj1KvzxQaoyKFiEEYFUa8frxtpmR41rYd6qf\nQX5bh6kAAFOIAQD91vqSqYeBY9S2C6fv2GjX2k6Jz5McaXyLSlcKBukQiQEA/Lzs\n2uYIASJebq6WI2Z0wfi8Www39lcOv1NLXf8kBQ0=\n-----END PGP SIGNATURE-----"
+}

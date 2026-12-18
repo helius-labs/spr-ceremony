@@ -23,6 +23,12 @@ invitation; separate invitations remain separate contributions.
 | tilo | 41/41 | Not linked | [Receipts](records/4b2b4465b79b5670d896e18dfb6fb86d02023033e9aeeb43e7a14911cb402079/5c77c3e8f0b29cc9d10c18083dd5e3f06dc2f2c30a79d8218860382c07984551.json) | — |
 | valardragon | 41/41 | [@ValarDragon](https://github.com/ValarDragon) · ID 6440154 | [Receipts](records/4b2b4465b79b5670d896e18dfb6fb86d02023033e9aeeb43e7a14911cb402079/fc1444333a3d625512b8bc918220895b47cdb8cee9c28e545b68769441c3ac77.json) | [Account proof](github/4b2b4465b79b5670d896e18dfb6fb86d02023033e9aeeb43e7a14911cb402079/fc1444333a3d625512b8bc918220895b47cdb8cee9c28e545b68769441c3ac77.json) |
 
+## Manifest `83b2afe71c7b9d76cc73a4465d8e8fef7ff7bc05b8902c31d1bed50925a5293a`
+
+| Contributor | Circuits | GitHub | Contribution | Account link |
+| --- | --- | --- | --- | --- |
+| sergey | 93/93 | [@sergeytimoshin](https://github.com/sergeytimoshin) · ID 123843 | [Receipts](records/83b2afe71c7b9d76cc73a4465d8e8fef7ff7bc05b8902c31d1bed50925a5293a/9fc2d06a811d4e08b8e68233df6281d34e64cb08088c7a1794cb4504688e2985.json) | [Account proof](github/83b2afe71c7b9d76cc73a4465d8e8fef7ff7bc05b8902c31d1bed50925a5293a/9fc2d06a811d4e08b8e68233df6281d34e64cb08088c7a1794cb4504688e2985.json) |
+
 Receipts and account proofs are signed by the coordinator. GitHub linking is
 optional and proves account control, not a personal signature. Recorded profile
 names can change; numeric account IDs identify the accounts.
