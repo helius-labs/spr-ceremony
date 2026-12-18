@@ -34,6 +34,10 @@ jobs:
             --url https://d3gz3drevfa8mb.cloudfront.net \
             --manifest-sha256 4b2b4465b79b5670d896e18dfb6fb86d02023033e9aeeb43e7a14911cb402079 \
             --out "$RUNNER_TEMP/verified-public-records/records" --github-out "$RUNNER_TEMP/verified-public-records/github"
+          "$RUNNER_TEMP/spr-ceremony" records \
+            --url https://d3i08n89yrm69v.cloudfront.net \
+            --manifest-sha256 83b2afe71c7b9d76cc73a4465d8e8fef7ff7bc05b8902c31d1bed50925a5293a \
+            --out "$RUNNER_TEMP/verified-public-records/records" --github-out "$RUNNER_TEMP/verified-public-records/github"
           python3 - <<'PYCODE'
           import os
           from pathlib import Path

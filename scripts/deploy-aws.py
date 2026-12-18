@@ -222,8 +222,8 @@ def main():
             # recovery pin separate from any earlier deployment of that release.
             release_dir += '-' + recovery['manifest']['sha256']
         q = shlex.quote
-        proxy_prepare = 'mkdir -p /etc/caddy\nif ! command -v caddy >/dev/null; then DEBIAN_FRONTEND=noninteractive apt-get install -y caddy; fi' if access_mode == 'cloudfront' else ''
-        proxy_start = 'caddy validate --config /etc/caddy/Caddyfile\nsystemctl enable --now caddy\nsystemctl reload caddy' if access_mode == 'cloudfront' else ''
+        proxy_prepare = 'mkdir -m 0755 -p /etc/caddy\nchmod 0755 /etc/caddy\nif ! command -v caddy >/dev/null; then DEBIAN_FRONTEND=noninteractive apt-get install -y caddy; fi' if access_mode == 'cloudfront' else ''
+        proxy_start = 'chmod 0755 /etc/caddy\nchmod 0644 /etc/caddy/Caddyfile\ncaddy validate --config /etc/caddy/Caddyfile\nsystemctl enable --now caddy\nsystemctl reload caddy' if access_mode == 'cloudfront' else ''
         commands = f'''#!/usr/bin/env bash
 set -euo pipefail
 umask 077
