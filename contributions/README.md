@@ -28,6 +28,7 @@ invitation; separate invitations remain separate contributions.
 | Contributor | Circuits | GitHub | Contribution | Account link |
 | --- | --- | --- | --- | --- |
 | alex | 93/93 | Not linked | [Receipts](records/83b2afe71c7b9d76cc73a4465d8e8fef7ff7bc05b8902c31d1bed50925a5293a/ca90d7dea93d0f012d47eb857dd7706b7f7037f101372e7ce6214b260e0ab679.json) | — |
+| cat | 93/93 | Not linked | [Receipts](records/83b2afe71c7b9d76cc73a4465d8e8fef7ff7bc05b8902c31d1bed50925a5293a/309ea7a6134305fa5a7d39d441787c6a1dc223224d2d55b8f63401d9882ea39a.json) | — |
 | jorrit | 93/93 | Not linked | [Receipts](records/83b2afe71c7b9d76cc73a4465d8e8fef7ff7bc05b8902c31d1bed50925a5293a/c264dc787036897379624f24cdf7c66674c27630312292431cb801a9fce48eeb.json) | — |
 | sergey | 93/93 | [@sergeytimoshin](https://github.com/sergeytimoshin) · ID 123843 | [Receipts](records/83b2afe71c7b9d76cc73a4465d8e8fef7ff7bc05b8902c31d1bed50925a5293a/9fc2d06a811d4e08b8e68233df6281d34e64cb08088c7a1794cb4504688e2985.json) | [Account proof](github/83b2afe71c7b9d76cc73a4465d8e8fef7ff7bc05b8902c31d1bed50925a5293a/9fc2d06a811d4e08b8e68233df6281d34e64cb08088c7a1794cb4504688e2985.json) |
 | tilo | 93/93 | [@tilo-14](https://github.com/tilo-14) · ID 169537807 | [Receipts](records/83b2afe71c7b9d76cc73a4465d8e8fef7ff7bc05b8902c31d1bed50925a5293a/11b0f1ef03f1336bf60e3e6e3a57a97669003ff5a0678bd83c3a6171aad7d23c.json) | [Account proof](github/83b2afe71c7b9d76cc73a4465d8e8fef7ff7bc05b8902c31d1bed50925a5293a/11b0f1ef03f1336bf60e3e6e3a57a97669003ff5a0678bd83c3a6171aad7d23c.json) |
