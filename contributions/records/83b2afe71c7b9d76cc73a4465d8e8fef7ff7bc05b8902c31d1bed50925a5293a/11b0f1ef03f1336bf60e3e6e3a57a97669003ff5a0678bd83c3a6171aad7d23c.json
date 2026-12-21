@@ -1,0 +1,1510 @@
+{
+  "format": "spr-contribution-record-v1",
+  "status": "accepted",
+  "manifest": {
+    "sha256": "83b2afe71c7b9d76cc73a4465d8e8fef7ff7bc05b8902c31d1bed50925a5293a",
+    "size": 72212
+  },
+  "checkpoint": {
+    "sha256": "ba5c56e662c5de825ac9d76e738fbd8378c58acd41e140e07682d4af275768c0",
+    "size": 16290
+  },
+  "coordinator_key": {
+    "sha256": "a0b7c43bb0e7d5cd91dea6d7d893a67651a87a235c85adabf9d745f6ee931761",
+    "size": 477
+  },
+  "invitation_id": "11b0f1ef03f1336bf60e3e6e3a57a97669003ff5a0678bd83c3a6171aad7d23c",
+  "contributor": "tilo",
+  "track": "eddsa-rings",
+  "total": 93,
+  "receipts": [
+    {
+      "invitation_id": "11b0f1ef03f1336bf60e3e6e3a57a97669003ff5a0678bd83c3a6171aad7d23c",
+      "signature": "-----BEGIN PGP SIGNATURE-----\n\nwqsEABYIAF0Fgmso9+gJEHeqn0F+W4epNRQAAAAAABwAEHNhbHRAbm90YXRpb25z\nLm9wZW5wZ3Bqcy5vcmeSr0Q4nviKSEjQ+X4NFEeTFiEEYFUa8frxtpmR41rYd6qf\nQX5bh6kAAFZcAP9NgpZtiqSmNyUCCTodqyStvhZoaR0BtuvfqWiTKvCDrAEAvB7q\nZpWBBRf3BoAjin64dNu6MZbFlbeDVPVa2HSoVQQ=\n-----END PGP SIGNATURE-----",
+      "circuit": "merge_ring_24_1",
+      "sequence": 3,
+      "contributor": "tilo",
+      "parent": {
+        "sha256": "6fc141c7257ffa126108094c683373e1aad65e826bf8d4bd8eef591f83cf5936",
+        "size": 50082507
+      },
+      "output": {
+        "sha256": "ae7ac4e37a31629cad1a43ed9beb5472b9cc75193a4f5bf915fdc45d90d10ea4",
+        "size": 50082507
+      },
+      "accepted_at": "2026-12-21T09:56:56.48848047Z"
+    },
+    {
+      "invitation_id": "11b0f1ef03f1336bf60e3e6e3a57a97669003ff5a0678bd83c3a6171aad7d23c",
+      "signature": "-----BEGIN PGP SIGNATURE-----\n\nwqoEABYIAF0Fgmso+CwJEHeqn0F+W4epNRQAAAAAABwAEHNhbHRAbm90YXRpb25z\nLm9wZW5wZ3Bqcy5vcmfqIvGt4wFKsZAtrc3cydlfFiEEYFUa8frxtpmR41rYd6qf\nQX5bh6kAAOJoAQCDd792CzZ936S/G9aI+lbdwX6ob9nm7u5YuOjHgI5hlAD3adhz\n7493EmOpzWyCp8+Keac6gY00TC5yMOnU76+4AQ==\n-----END PGP SIGNATURE-----",
+      "circuit": "merge_ring_52_1",
+      "sequence": 3,
+      "contributor": "tilo",
+      "parent": {
+        "sha256": "b724cd1c20e3a7da85adb8a3e5b1eddf229fb570ad6101772a55c699df7e43ac",
+        "size": 102762571
+      },
+      "output": {
+        "sha256": "e53f5f329b32127616fa3827e0769745d83fe809b8e3bb0c9045ceb9f94f550a",
+        "size": 102762571
+      },
+      "accepted_at": "2026-12-21T09:58:04.675276754Z"
+    },
+    {
+      "invitation_id": "11b0f1ef03f1336bf60e3e6e3a57a97669003ff5a0678bd83c3a6171aad7d23c",
+      "signature": "-----BEGIN PGP SIGNATURE-----\n\nwqsEABYIAF0Fgmso98UJEHeqn0F+W4epNRQAAAAAABwAEHNhbHRAbm90YXRpb25z\nLm9wZW5wZ3Bqcy5vcmeGUGOEU/3Pnluuo9UDl5mzFiEEYFUa8frxtpmR41rYd6qf\nQX5bh6kAALNDAQCjZCYfPzddPVRpSIXTXJlufqwhZ/N/PREpusj5Wg6fTwD/dyn1\nyo1XycnNKEKx6iaZIF3yNgNRc2QXt/Hws8lrEgs=\n-----END PGP SIGNATURE-----",
+      "circuit": "merge_ring_8_1",
+      "sequence": 3,
+      "contributor": "tilo",
+      "parent": {
+        "sha256": "7cd04bdb6fae029891973ed81919de5149650b8fe161c7aed5536de9b7ab5888",
+        "size": 14011595
+      },
+      "output": {
+        "sha256": "4a5e7bc2ef56a2c664fa20cf6c0f8c08c2e3f1397796f116541bd4c36a3a04a6",
+        "size": 14011595
+      },
+      "accepted_at": "2026-12-21T09:56:21.885429016Z"
+    },
+    {
+      "invitation_id": "11b0f1ef03f1336bf60e3e6e3a57a97669003ff5a0678bd83c3a6171aad7d23c",
+      "signature": "-----BEGIN PGP SIGNATURE-----\n\nwqsEABYIAF0Fgmso79oJEHeqn0F+W4epNRQAAAAAABwAEHNhbHRAbm90YXRpb25z\nLm9wZW5wZ3Bqcy5vcmeZAapY90q+h4QuLH0f+iEOFiEEYFUa8frxtpmR41rYd6qf\nQX5bh6kAAEUOAQCIGHYmUv+H3Jr03cuM11rZtrX7lbcLOhCP5mORwjsmdgD/aANg\nmKaemjwoKcOfepcwTu5SzniEkbhdZZSwnSXCvQU=\n-----END PGP SIGNATURE-----",
+      "circuit": "transfer_confidential_eddsa_16_16",
+      "sequence": 3,
+      "contributor": "tilo",
+      "parent": {
+        "sha256": "7cb0512ffca8f2d72c79a239869499f839f32bb090ce3ca6545cfffa8b460f4b",
+        "size": 32618703
+      },
+      "output": {
+        "sha256": "362c9109171f5723749f703e053d3b0a6eecbdc12fc54118bea08300c27591d4",
+        "size": 32618703
+      },
+      "accepted_at": "2026-12-21T09:22:34.201341659Z"
+    },
+    {
+      "invitation_id": "11b0f1ef03f1336bf60e3e6e3a57a97669003ff5a0678bd83c3a6171aad7d23c",
+      "signature": "-----BEGIN PGP SIGNATURE-----\n\nwqsEABYIAF0Fgmso78MJEHeqn0F+W4epNRQAAAAAABwAEHNhbHRAbm90YXRpb25z\nLm9wZW5wZ3Bqcy5vcmcY37u8Sy7P63aj8ZvV4S+4FiEEYFUa8frxtpmR41rYd6qf\nQX5bh6kAANsjAP0RwVElFHoC0o6CCQmB9qsDcSyhECC6rs/eaY2BlzWiOgEApMVu\nOlHXDN4Ple5Myh1srrOlTspaF8Ji4mv6W22SHQM=\n-----END PGP SIGNATURE-----",
+      "circuit": "transfer_confidential_eddsa_16_8",
+      "sequence": 3,
+      "contributor": "tilo",
+      "parent": {
+        "sha256": "8965bc4482adca2a34981d13cba233300455d3f54405d86c5951ccb710b2eaab",
+        "size": 32063951
+      },
+      "output": {
+        "sha256": "cfe6277b5e0c6002e951dbe26c88ba507fb680dfffd504f6b71eb6c434746b7d",
+        "size": 32063951
+      },
+      "accepted_at": "2026-12-21T09:22:11.804200608Z"
+    },
+    {
+      "invitation_id": "11b0f1ef03f1336bf60e3e6e3a57a97669003ff5a0678bd83c3a6171aad7d23c",
+      "signature": "-----BEGIN PGP SIGNATURE-----\n\nwqsEABYIAF0Fgmso8CwJEHeqn0F+W4epNRQAAAAAABwAEHNhbHRAbm90YXRpb25z\nLm9wZW5wZ3Bqcy5vcmfQUzeVgWVYjNxkZGbbZ4y5FiEEYFUa8frxtpmR41rYd6qf\nQX5bh6kAAIjDAP9mOKazUtY6nLZurg+ppdSQuoGoS4tjs9Z9qZoUlQVKdwD+NDJd\nu8GtAmwfVEHgalxEe4sbyxTwTKy2mCsQHS3LgwI=\n-----END PGP SIGNATURE-----",
+      "circuit": "transfer_confidential_eddsa_24_16",
+      "sequence": 3,
+      "contributor": "tilo",
+      "parent": {
+        "sha256": "085581935b15a3c135523932f531abbc5e40540b00fd19348c1093728d653ab2",
+        "size": 55179471
+      },
+      "output": {
+        "sha256": "4404394960c049d48b633a7d2d06305458895298df96e85a861f4bc85372c401",
+        "size": 55179471
+      },
+      "accepted_at": "2026-12-21T09:23:56.973635051Z"
+    },
+    {
+      "invitation_id": "11b0f1ef03f1336bf60e3e6e3a57a97669003ff5a0678bd83c3a6171aad7d23c",
+      "signature": "-----BEGIN PGP SIGNATURE-----\n\nwqsEABYIAF0Fgmso8AgJEHeqn0F+W4epNRQAAAAAABwAEHNhbHRAbm90YXRpb25z\nLm9wZW5wZ3Bqcy5vcmehR0tyvChOgZliS7+P+TrvFiEEYFUa8frxtpmR41rYd6qf\nQX5bh6kAAOfUAQDM9D4h7vu0Xcm90A61Gm5hDmdYSrh1trD1RvmhKwqqtwD+Ll84\neqM7shajPKn579seYBD3uQ1kWcnFkmH2qA2nPAM=\n-----END PGP SIGNATURE-----",
+      "circuit": "transfer_confidential_eddsa_24_8",
+      "sequence": 3,
+      "contributor": "tilo",
+      "parent": {
+        "sha256": "34b06b5ef86d22ee31874d34614e01a4da583a076bfdcaa41cc28acc9dac2e84",
+        "size": 54608335
+      },
+      "output": {
+        "sha256": "101f1b7067963e1eb59ec86f14902ecba20c9f641fbbddfe485261ccbfa7661c",
+        "size": 54608335
+      },
+      "accepted_at": "2026-12-21T09:23:20.457893184Z"
+    },
+    {
+      "invitation_id": "11b0f1ef03f1336bf60e3e6e3a57a97669003ff5a0678bd83c3a6171aad7d23c",
+      "signature": "-----BEGIN PGP SIGNATURE-----\n\nwqsEABYIAF0Fgmso72IJEHeqn0F+W4epNRQAAAAAABwAEHNhbHRAbm90YXRpb25z\nLm9wZW5wZ3Bqcy5vcmcmozx2tGbO0xMLsR1F9iRrFiEEYFUa8frxtpmR41rYd6qf\nQX5bh6kAAOSTAP9nTKKmyF9dt32nRsmQH4CZfro8rvSxPUqjZHBxDFVtEAEA3MXD\nau50upawLoouVKM9yYmvoeH17aSh91Wt3Zilig0=\n-----END PGP SIGNATURE-----",
+      "circuit": "transfer_confidential_eddsa_2_16",
+      "sequence": 3,
+      "contributor": "tilo",
+      "parent": {
+        "sha256": "31ad2c4334d3b67f838aeb92c6fe557f6df58c7a9b004c4991d3351a6be1e5af",
+        "size": 14210767
+      },
+      "output": {
+        "sha256": "d0e6ef0544d16e443e069e2c23c0fbc3d80307c81e422a38534de4d9fbc65310",
+        "size": 14210767
+      },
+      "accepted_at": "2026-12-21T09:20:34.264919046Z"
+    },
+    {
+      "invitation_id": "11b0f1ef03f1336bf60e3e6e3a57a97669003ff5a0678bd83c3a6171aad7d23c",
+      "signature": "-----BEGIN PGP SIGNATURE-----\n\nwqsEABYIAF0Fgmso71QJEHeqn0F+W4epNRQAAAAAABwAEHNhbHRAbm90YXRpb25z\nLm9wZW5wZ3Bqcy5vcmd8WX6WUJVLBZt0qYrtM0oxFiEEYFUa8frxtpmR41rYd6qf\nQX5bh6kAABFvAP9ptyBqhur2D70QXYN699+ytNb939zHYu5ssv1+Vjb+LAD/XjUD\n3Cd3i4sKzb5SbztrCOsel68AJvMnWMoB5N7giQA=\n-----END PGP SIGNATURE-----",
+      "circuit": "transfer_confidential_eddsa_2_8",
+      "sequence": 3,
+      "contributor": "tilo",
+      "parent": {
+        "sha256": "a8bba810ac863937f611ea7175197cb6838acc52feb92807e6e91afbee82a5fd",
+        "size": 9490383
+      },
+      "output": {
+        "sha256": "a9c7010050c8ba17cb5e6bd53285e914302dc670a2afe5324ca06c645c8f0f7c",
+        "size": 9490383
+      },
+      "accepted_at": "2026-12-21T09:20:20.718851424Z"
+    },
+    {
+      "invitation_id": "11b0f1ef03f1336bf60e3e6e3a57a97669003ff5a0678bd83c3a6171aad7d23c",
+      "signature": "-----BEGIN PGP SIGNATURE-----\n\nwqsEABYIAF0Fgmso8PsJEHeqn0F+W4epNRQAAAAAABwAEHNhbHRAbm90YXRpb25z\nLm9wZW5wZ3Bqcy5vcmcHcDvOHLYz7OIovrPN8eRjFiEEYFUa8frxtpmR41rYd6qf\nQX5bh6kAAP7xAP4uBWenap/Db0LSgKlP7V3w6X8Hj0GTVMmbVwf4rX/DxAD9E6lv\nZJh2AbeZfmR28FSdoU3ea9feVoQapqpCpHlV1Q0=\n-----END PGP SIGNATURE-----",
+      "circuit": "transfer_confidential_eddsa_48_16",
+      "sequence": 3,
+      "contributor": "tilo",
+      "parent": {
+        "sha256": "3bd6d200e6fd2f46947de7f2f5c7614eff14ce5e2f5098f185e1b72627f0ea72",
+        "size": 105892943
+      },
+      "output": {
+        "sha256": "75ee3d65078144bc02d723cef923704b468fa6c00abaf6e073444dd479f49fe7",
+        "size": 105892943
+      },
+      "accepted_at": "2026-12-21T09:27:23.195581362Z"
+    },
+    {
+      "invitation_id": "11b0f1ef03f1336bf60e3e6e3a57a97669003ff5a0678bd83c3a6171aad7d23c",
+      "signature": "-----BEGIN PGP SIGNATURE-----\n\nwqsEABYIAF0Fgmso8IcJEHeqn0F+W4epNRQAAAAAABwAEHNhbHRAbm90YXRpb25z\nLm9wZW5wZ3Bqcy5vcmdb05kjRpq4P1hxXZZx04CBFiEEYFUa8frxtpmR41rYd6qf\nQX5bh6kAAH8/APsGvHyFHiZsYgMjDwmvOU7rP4qYYKtVVOpqZNSVDLJqCQD+MUs7\nDk9VqpOeRegTYx+EPNLj0kZwO8aR6qEScIR5hgs=\n-----END PGP SIGNATURE-----",
+      "circuit": "transfer_confidential_eddsa_48_8",
+      "sequence": 3,
+      "contributor": "tilo",
+      "parent": {
+        "sha256": "4888ef155c32fb195e9bc3460a53b5315fc27c5b04ac7c7b8d5760fb105ae6f2",
+        "size": 105291087
+      },
+      "output": {
+        "sha256": "e856654f28c06e2fb88c9755c0b3ebcae6d3b682a4b54a2e21d434c0e0af047d",
+        "size": 105291087
+      },
+      "accepted_at": "2026-12-21T09:25:27.880134078Z"
+    },
+    {
+      "invitation_id": "11b0f1ef03f1336bf60e3e6e3a57a97669003ff5a0678bd83c3a6171aad7d23c",
+      "signature": "-----BEGIN PGP SIGNATURE-----\n\nwqsEABYIAF0Fgmso738JEHeqn0F+W4epNRQAAAAAABwAEHNhbHRAbm90YXRpb25z\nLm9wZW5wZ3Bqcy5vcmea+FTKGyW6ZcpXOaw1er+6FiEEYFUa8frxtpmR41rYd6qf\nQX5bh6kAAMjaAQDswqrw9daDTbt53efN05xRLVCiCbkr+kt7ltoxTzZMYgEAutQH\nkbH6xT6j7/oLF8jI6UjeJgLHMGjCv/EsmqZ6wgo=\n-----END PGP SIGNATURE-----",
+      "circuit": "transfer_confidential_eddsa_4_16",
+      "sequence": 3,
+      "contributor": "tilo",
+      "parent": {
+        "sha256": "7326a81d6c8ac72a91110dc6f5c302ea29d8c52c2a1259e471100a29eb42ca2f",
+        "size": 15625423
+      },
+      "output": {
+        "sha256": "a33f487a02b3270ae7d0a38bf2d291267fade2e0ca359f5197303fc7ca571292",
+        "size": 15625423
+      },
+      "accepted_at": "2026-12-21T09:21:03.849663703Z"
+    },
+    {
+      "invitation_id": "11b0f1ef03f1336bf60e3e6e3a57a97669003ff5a0678bd83c3a6171aad7d23c",
+      "signature": "-----BEGIN PGP SIGNATURE-----\n\nwqsEABYIAF0Fgmso73AJEHeqn0F+W4epNRQAAAAAABwAEHNhbHRAbm90YXRpb25z\nLm9wZW5wZ3Bqcy5vcmeCWN8CX0Lk/kwf/eGHZWdvFiEEYFUa8frxtpmR41rYd6qf\nQX5bh6kAAMaBAP4sRtE55+jxxHndk1RAWUbMQmQtiQIapiVbm44OTeRw4gD/RIoC\np7284SbkzjSOEsXkIwqQHoLjAyZjGfzL3qTaKAU=\n-----END PGP SIGNATURE-----",
+      "circuit": "transfer_confidential_eddsa_4_8",
+      "sequence": 3,
+      "contributor": "tilo",
+      "parent": {
+        "sha256": "cc52012656ccfd9fdd0a8ea3b815210a4a6b4c1cf3807ec52de11de390cb2fbc",
+        "size": 15095247
+      },
+      "output": {
+        "sha256": "056dfb293f6c94ff56b24621d65b98b5f2404c2f7227a63986fcb18a75e309a6",
+        "size": 15095247
+      },
+      "accepted_at": "2026-12-21T09:20:48.575280853Z"
+    },
+    {
+      "invitation_id": "11b0f1ef03f1336bf60e3e6e3a57a97669003ff5a0678bd83c3a6171aad7d23c",
+      "signature": "-----BEGIN PGP SIGNATURE-----\n\nwqsEABYIAF0Fgmso76UJEHeqn0F+W4epNRQAAAAAABwAEHNhbHRAbm90YXRpb25z\nLm9wZW5wZ3Bqcy5vcmcYUfMlSaRpFqobHgvFnt6OFiEEYFUa8frxtpmR41rYd6qf\nQX5bh6kAAGSwAP9efGDnJ9PvvVONij6qu7xOKClgllFZLC+runGeEDxKNwD/fqTP\nmJ+1oKi/0TwISitklqb/JISN+JbWKqRh1g7lmwo=\n-----END PGP SIGNATURE-----",
+      "circuit": "transfer_confidential_eddsa_8_16",
+      "sequence": 3,
+      "contributor": "tilo",
+      "parent": {
+        "sha256": "0da96dcf2634fbe0434fa9d1c573ca53b10757878a8201f6b0971b2fcdc3083a",
+        "size": 26886351
+      },
+      "output": {
+        "sha256": "bdc3f60042a1ca284cc2598324e38b90d3e7890574d742382904ff41e9ec6a01",
+        "size": 26886351
+      },
+      "accepted_at": "2026-12-21T09:21:41.943395611Z"
+    },
+    {
+      "invitation_id": "11b0f1ef03f1336bf60e3e6e3a57a97669003ff5a0678bd83c3a6171aad7d23c",
+      "signature": "-----BEGIN PGP SIGNATURE-----\n\nwqsEABYIAF0Fgmso740JEHeqn0F+W4epNRQAAAAAABwAEHNhbHRAbm90YXRpb25z\nLm9wZW5wZ3Bqcy5vcmeYQFGS0p6UBChPpRTWxvzIFiEEYFUa8frxtpmR41rYd6qf\nQX5bh6kAAALWAQCelzSXBwb71MDU7B+iQ+Wrs1hSMbpu0vBQ+VyvfUGd+wEA0Wee\n9DHZquVKn9aHvxb8IAB+2zYJuGWXgKU5PzrcoAk=\n-----END PGP SIGNATURE-----",
+      "circuit": "transfer_confidential_eddsa_8_8",
+      "sequence": 3,
+      "contributor": "tilo",
+      "parent": {
+        "sha256": "998cba3ea82bd7799d134df240b709d6727b0882f568693fe939e9e43e3f7013",
+        "size": 17959375
+      },
+      "output": {
+        "sha256": "ecd9b8dea05bf0e3a232e26c861dd7c19a8d8321683a9b1d1964ab411979812f",
+        "size": 17959375
+      },
+      "accepted_at": "2026-12-21T09:21:17.647865185Z"
+    },
+    {
+      "invitation_id": "11b0f1ef03f1336bf60e3e6e3a57a97669003ff5a0678bd83c3a6171aad7d23c",
+      "signature": "-----BEGIN PGP SIGNATURE-----\n\nwqsEABYIAF0Fgmso8msJEHeqn0F+W4epNRQAAAAAABwAEHNhbHRAbm90YXRpb25z\nLm9wZW5wZ3Bqcy5vcmegijGbx0GjqfnJMDc1WImGFiEEYFUa8frxtpmR41rYd6qf\nQX5bh6kAABQjAQC8qd3qpaXP/hTEjyafvc2Z4UDjM/8QZ3lQybtqAsVvZwD/cBVD\ntcbia8l8ETjpw+5Tn439LQ8nUQlI3hXmpdcIQA8=\n-----END PGP SIGNATURE-----",
+      "circuit": "transfer_eddsa_ring_12_2",
+      "sequence": 3,
+      "contributor": "tilo",
+      "parent": {
+        "sha256": "a95997aef348c1e3c24488c78bfdd158614163f6f1c8ba19185c55b90566ebbf",
+        "size": 28805199
+      },
+      "output": {
+        "sha256": "e9485089bcf57cdf9e477558db5cce2d84f9827456a1e9bb9051eed088b32e13",
+        "size": 28805199
+      },
+      "accepted_at": "2026-12-21T09:33:31.202536887Z"
+    },
+    {
+      "invitation_id": "11b0f1ef03f1336bf60e3e6e3a57a97669003ff5a0678bd83c3a6171aad7d23c",
+      "signature": "-----BEGIN PGP SIGNATURE-----\n\nwqsEABYIAF0Fgmso8ogJEHeqn0F+W4epNRQAAAAAABwAEHNhbHRAbm90YXRpb25z\nLm9wZW5wZ3Bqcy5vcmdUgLxmvhp7xcmy+hvRQBIrFiEEYFUa8frxtpmR41rYd6qf\nQX5bh6kAAPW5AQDywZ4bLIjE+ouom/aRUP28FLHZCa5SXEXROfVvYRci8wEA3rJz\nvOvXm5LCGRCTnHTD7mUn9GFCzK5rqZtB/y1YJwk=\n-----END PGP SIGNATURE-----",
+      "circuit": "transfer_eddsa_ring_12_4",
+      "sequence": 3,
+      "contributor": "tilo",
+      "parent": {
+        "sha256": "c86e09f63a02bde46424057106411f255c98fa66c335ca9305446b4084489e6f",
+        "size": 28929679
+      },
+      "output": {
+        "sha256": "7c258c40dca8ccc60162f3fc3f11e3ebcf3dadd098f2e175741924bfb7de4d8f",
+        "size": 28929679
+      },
+      "accepted_at": "2026-12-21T09:34:00.091774361Z"
+    },
+    {
+      "invitation_id": "11b0f1ef03f1336bf60e3e6e3a57a97669003ff5a0678bd83c3a6171aad7d23c",
+      "signature": "-----BEGIN PGP SIGNATURE-----\n\nwqsEABYIAF0Fgmso8qAJEHeqn0F+W4epNRQAAAAAABwAEHNhbHRAbm90YXRpb25z\nLm9wZW5wZ3Bqcy5vcmdNvMHS3HOPKFIkmqWYEwRlFiEEYFUa8frxtpmR41rYd6qf\nQX5bh6kAAJuxAQDXRRKrz3vN0aY5XHgex2Q5cH6mSv3aDUn26xMJjhY5owD8DJ25\nyFRP0NlKjhflcmw28N99sDPvTXxPqEPbRpaE1As=\n-----END PGP SIGNATURE-----",
+      "circuit": "transfer_eddsa_ring_12_8",
+      "sequence": 3,
+      "contributor": "tilo",
+      "parent": {
+        "sha256": "532df1214917c6fac85ac68054745b713983c4f3a3d3b029a97d3bc29c3a0337",
+        "size": 29218575
+      },
+      "output": {
+        "sha256": "e4da43c23e4428b54f27b6eb908672356df50c143a0e62f3b67160fe2a50f521",
+        "size": 29218575
+      },
+      "accepted_at": "2026-12-21T09:34:24.145496463Z"
+    },
+    {
+      "invitation_id": "11b0f1ef03f1336bf60e3e6e3a57a97669003ff5a0678bd83c3a6171aad7d23c",
+      "signature": "-----BEGIN PGP SIGNATURE-----\n\nwqsEABYIAF0Fgmso8rkJEHeqn0F+W4epNRQAAAAAABwAEHNhbHRAbm90YXRpb25z\nLm9wZW5wZ3Bqcy5vcmdmtsoH4yxYcfIaaz5AsroqFiEEYFUa8frxtpmR41rYd6qf\nQX5bh6kAAKtsAPwMBAiHFYyssDkUWnottVRtyQzryY4g+5odkLBF2pJADQEAs/rg\n9qzwxBT1YJ/SSINIimuk7CtL/QaovfogdHCrYgk=\n-----END PGP SIGNATURE-----",
+      "circuit": "transfer_eddsa_ring_16_2",
+      "sequence": 3,
+      "contributor": "tilo",
+      "parent": {
+        "sha256": "e896a25d55c79773b7ffe982ec82e4284b09fd7e5093ad07ed0a1dbbb87537c9",
+        "size": 31664335
+      },
+      "output": {
+        "sha256": "8b8add97f030d9e88169020ae908552d4e8a7183b3b9bd7d9842ea3b7e165f85",
+        "size": 31664335
+      },
+      "accepted_at": "2026-12-21T09:34:49.371847811Z"
+    },
+    {
+      "invitation_id": "11b0f1ef03f1336bf60e3e6e3a57a97669003ff5a0678bd83c3a6171aad7d23c",
+      "signature": "-----BEGIN PGP SIGNATURE-----\n\nwqsEABYIAF0Fgmso8tIJEHeqn0F+W4epNRQAAAAAABwAEHNhbHRAbm90YXRpb25z\nLm9wZW5wZ3Bqcy5vcmeg6LSAcl8WRaPFtWzk5ZafFiEEYFUa8frxtpmR41rYd6qf\nQX5bh6kAAKz7AP4jARReLYuxAylZDDzuEQj6R+2k9ZZ3G9B5GIpGRP7khQEAsNfQ\nVpYywLDykwPJZMDIiQWjPz/TFGh2UEqj08KFbgI=\n-----END PGP SIGNATURE-----",
+      "circuit": "transfer_eddsa_ring_16_4",
+      "sequence": 3,
+      "contributor": "tilo",
+      "parent": {
+        "sha256": "cdb2b67f8f35779556f3531ef5ceb34067433b85a04d7150bc139fd88ae57a9a",
+        "size": 31790863
+      },
+      "output": {
+        "sha256": "3ecdebbeb864dbfccb58ee1330b4208d7ce71dc2d0437d26d9e491d2bb880752",
+        "size": 31790863
+      },
+      "accepted_at": "2026-12-21T09:35:14.574037461Z"
+    },
+    {
+      "invitation_id": "11b0f1ef03f1336bf60e3e6e3a57a97669003ff5a0678bd83c3a6171aad7d23c",
+      "signature": "-----BEGIN PGP SIGNATURE-----\n\nwqsEABYIAF0Fgmso8usJEHeqn0F+W4epNRQAAAAAABwAEHNhbHRAbm90YXRpb25z\nLm9wZW5wZ3Bqcy5vcmfyM173VEDrcfpSjX6QWj6zFiEEYFUa8frxtpmR41rYd6qf\nQX5bh6kAAMyVAQDZ6SlUcgHUG5e/ZnjTbWJXx0qK9PAiQ8MrVfDBctpOowEAxXbL\nEakI2eJML1g1jH1D6ZUto00K9uaODSoVos+kCQs=\n-----END PGP SIGNATURE-----",
+      "circuit": "transfer_eddsa_ring_16_8",
+      "sequence": 3,
+      "contributor": "tilo",
+      "parent": {
+        "sha256": "ba36881dce90f70dcd8b886f1fca12d1bd2c0a67187797e229bec3227be510d2",
+        "size": 32083855
+      },
+      "output": {
+        "sha256": "c1246091cc8eefc76f73709950cfb66e8e259d89bd865aa2597787800ff74da9",
+        "size": 32083855
+      },
+      "accepted_at": "2026-12-21T09:35:39.800882086Z"
+    },
+    {
+      "invitation_id": "11b0f1ef03f1336bf60e3e6e3a57a97669003ff5a0678bd83c3a6171aad7d23c",
+      "signature": "-----BEGIN PGP SIGNATURE-----\n\nwqsEABYIAF0Fgmso8TgJEHeqn0F+W4epNRQAAAAAABwAEHNhbHRAbm90YXRpb25z\nLm9wZW5wZ3Bqcy5vcmc6NOXvKybDpYaXYe78pk0wFiEEYFUa8frxtpmR41rYd6qf\nQX5bh6kAAGgVAQDsJljJyHoLIV7A0KpMliDHQjEWHxG97vkaftOpekoTYgD/b5Sw\nscD8TNnmKSgM1kSeDmywOzyKd1WuFNVn5rmvVwo=\n-----END PGP SIGNATURE-----",
+      "circuit": "transfer_eddsa_ring_1_16",
+      "sequence": 3,
+      "contributor": "tilo",
+      "parent": {
+        "sha256": "d8b630c563d10e15b61f1a35f22e59d0a47967613e57a2a740d0ea995c925fb8",
+        "size": 9306031
+      },
+      "output": {
+        "sha256": "780864978e17f1a4ea291b03be169282ea2e49d87005f7418983d3de89404e36",
+        "size": 9306031
+      },
+      "accepted_at": "2026-12-21T09:28:24.612422611Z"
+    },
+    {
+      "invitation_id": "11b0f1ef03f1336bf60e3e6e3a57a97669003ff5a0678bd83c3a6171aad7d23c",
+      "signature": "-----BEGIN PGP SIGNATURE-----\n\nwqsEABYIAF0Fgmso8QcJEHeqn0F+W4epNRQAAAAAABwAEHNhbHRAbm90YXRpb25z\nLm9wZW5wZ3Bqcy5vcmdZxaL/qhIHsxSPbygB3m7FFiEEYFUa8frxtpmR41rYd6qf\nQX5bh6kAACSEAP42qfM9sbK3crF6FQnVgDLnK7fDk6F/+A6XBAZ+c9vOcwEAyHXK\nXrzsHsM4WQjU9iZUiKxM+UgYb+CYY6Yk2/gXiAk=\n-----END PGP SIGNATURE-----",
+      "circuit": "transfer_eddsa_ring_1_2",
+      "sequence": 3,
+      "contributor": "tilo",
+      "parent": {
+        "sha256": "b223461e5f72611ceaae0e553603adc2e60fee00b282caf8c4e98994e2a6d20c",
+        "size": 8378863
+      },
+      "output": {
+        "sha256": "6bd0e8804fd723d65321cf24b20fe0858b49dae236a23bb71b47eb8a7459959a",
+        "size": 8378863
+      },
+      "accepted_at": "2026-12-21T09:27:35.175366503Z"
+    },
+    {
+      "invitation_id": "11b0f1ef03f1336bf60e3e6e3a57a97669003ff5a0678bd83c3a6171aad7d23c",
+      "signature": "-----BEGIN PGP SIGNATURE-----\n\nwqsEABYIAF0Fgmso8RIJEHeqn0F+W4epNRQAAAAAABwAEHNhbHRAbm90YXRpb25z\nLm9wZW5wZ3Bqcy5vcme6yZqDN2rSws+BegBS7+w5FiEEYFUa8frxtpmR41rYd6qf\nQX5bh6kAANXjAQCwW6UL4VHj00ugTiq2fTuB2bjIosRS856It5oCj1Ti1AD/fqPh\nQ53IrcJFS90/wlanDcYO/hC3AOS5fvbjXmY9dQw=\n-----END PGP SIGNATURE-----",
+      "circuit": "transfer_eddsa_ring_1_4",
+      "sequence": 3,
+      "contributor": "tilo",
+      "parent": {
+        "sha256": "70abe65662eb78750ac51fa2d65e5a035a29167781821703605b2f209df3526d",
+        "size": 8497711
+      },
+      "output": {
+        "sha256": "d2409d306ce0b9f9bdfe711d6b4f3ddf76fdb8309217877fbc0d94c54dc08f73",
+        "size": 8497711
+      },
+      "accepted_at": "2026-12-21T09:27:46.302646593Z"
+    },
+    {
+      "invitation_id": "11b0f1ef03f1336bf60e3e6e3a57a97669003ff5a0678bd83c3a6171aad7d23c",
+      "signature": "-----BEGIN PGP SIGNATURE-----\n\nwqsEABYIAF0Fgmso8RsJEHeqn0F+W4epNRQAAAAAABwAEHNhbHRAbm90YXRpb25z\nLm9wZW5wZ3Bqcy5vcmd9vQHLQb+oYGzvHgr3W8YLFiEEYFUa8frxtpmR41rYd6qf\nQX5bh6kAAI0tAQCoj0IcXul26QfLz+HU/K+NW9/JhxAaYgUG7ZQoYa4B0QD+PRGJ\nFhU4bhpXuAn3bjVQWW06uJFKuzDmT5V+e8aE1Q4=\n-----END PGP SIGNATURE-----",
+      "circuit": "transfer_eddsa_ring_1_8",
+      "sequence": 3,
+      "contributor": "tilo",
+      "parent": {
+        "sha256": "dd8f78a9336d53c5462e4300120b4207a669a58ed38f2c4c027adafeabc51141",
+        "size": 8775343
+      },
+      "output": {
+        "sha256": "8583c2279204cfa231b2135ede42276841760e3dd3e95c7c0e2eaa399918df9c",
+        "size": 8775343
+      },
+      "accepted_at": "2026-12-21T09:27:55.743279638Z"
+    },
+    {
+      "invitation_id": "11b0f1ef03f1336bf60e3e6e3a57a97669003ff5a0678bd83c3a6171aad7d23c",
+      "signature": "-----BEGIN PGP SIGNATURE-----\n\nwqsEABYIAF0Fgmso8w8JEHeqn0F+W4epNRQAAAAAABwAEHNhbHRAbm90YXRpb25z\nLm9wZW5wZ3Bqcy5vcmfCeZ5cllM5idpoqnGnDB8fFiEEYFUa8frxtpmR41rYd6qf\nQX5bh6kAAOuDAP4/5Z2Dtl9/cEHm1huFEr2HAP90uqaJPzHaIUT7FSK+5QEA3xL9\n+sYUXH339GHtk1Q1Ootau+6aP3sm+5ZoomI7+wo=\n-----END PGP SIGNATURE-----",
+      "circuit": "transfer_eddsa_ring_24_2",
+      "sequence": 3,
+      "contributor": "tilo",
+      "parent": {
+        "sha256": "fe6ebe5655f3065b9d2e0225ebfb0ea83bff6cf7143fefd401ea03b668a4aeb1",
+        "size": 54202831
+      },
+      "output": {
+        "sha256": "cb9c935c33aeb4f6a83876d2bad576b811cefc29d1d1292e903e1c908a8c35a9",
+        "size": 54202831
+      },
+      "accepted_at": "2026-12-21T09:36:15.231178005Z"
+    },
+    {
+      "invitation_id": "11b0f1ef03f1336bf60e3e6e3a57a97669003ff5a0678bd83c3a6171aad7d23c",
+      "signature": "-----BEGIN PGP SIGNATURE-----\n\nwqsEABYIAF0Fgmso8zkJEHeqn0F+W4epNRQAAAAAABwAEHNhbHRAbm90YXRpb25z\nLm9wZW5wZ3Bqcy5vcmc+Q7qDdksiHyb8/lX6tWqlFiEEYFUa8frxtpmR41rYd6qf\nQX5bh6kAAHrJAQCuC9y48WumnJZ/lQLfjtW4cDJZN1WcoDm/aUSQ1r2yawD+LEfu\nUULaW7qrkRZ8v1JH5vHYMZOIfzcq5BDWr33dVwQ=\n-----END PGP SIGNATURE-----",
+      "circuit": "transfer_eddsa_ring_24_4",
+      "sequence": 3,
+      "contributor": "tilo",
+      "parent": {
+        "sha256": "e403f7d7e912ae68868c7438a14b7dee641667c13753db027b776424f351851e",
+        "size": 54333455
+      },
+      "output": {
+        "sha256": "73fcc5577f76ff0273a5bd28885b227f7c4c7afce355ed4d9a7d8cfecee6249a",
+        "size": 54333455
+      },
+      "accepted_at": "2026-12-21T09:36:57.332849821Z"
+    },
+    {
+      "invitation_id": "11b0f1ef03f1336bf60e3e6e3a57a97669003ff5a0678bd83c3a6171aad7d23c",
+      "signature": "-----BEGIN PGP SIGNATURE-----\n\nwqsEABYIAF0Fgmso8WgJEHeqn0F+W4epNRQAAAAAABwAEHNhbHRAbm90YXRpb25z\nLm9wZW5wZ3Bqcy5vcmf9jZTexW47gwA1/QYJKGTQFiEEYFUa8frxtpmR41rYd6qf\nQX5bh6kAAFFaAP9MZSdIaMMdpqwShEdZQ9twbsXeHpxAruTVAewu6GzgxQEAklQP\nNwfdHvPtf5X94Wlu9xHOboHiXXFI7yXCzBq8JgY=\n-----END PGP SIGNATURE-----",
+      "circuit": "transfer_eddsa_ring_2_16",
+      "sequence": 3,
+      "contributor": "tilo",
+      "parent": {
+        "sha256": "19780637ab034610c668f6e4e2172c29538f0a77d0452c61c1886dbe7d329afb",
+        "size": 14226127
+      },
+      "output": {
+        "sha256": "7025d090e9c30216db9dd7df65621110c993f88d7e148e9d474b7b9f9fa2494e",
+        "size": 14226127
+      },
+      "accepted_at": "2026-12-21T09:29:12.505828418Z"
+    },
+    {
+      "invitation_id": "11b0f1ef03f1336bf60e3e6e3a57a97669003ff5a0678bd83c3a6171aad7d23c",
+      "signature": "-----BEGIN PGP SIGNATURE-----\n\nwqsEABYIAF0Fgmso8SUJEHeqn0F+W4epNRQAAAAAABwAEHNhbHRAbm90YXRpb25z\nLm9wZW5wZ3Bqcy5vcmebXaqnwWCglxg8abmrCEXXFiEEYFUa8frxtpmR41rYd6qf\nQX5bh6kAAMVcAP9GxshYDIvJbU51UFWabyFxBKfLsVFSfpkp5WIo6GKRuQD/Ywc3\nlQJJlvgWoTyASrnhRZK/WOlVqpr4CFCreuyKPQo=\n-----END PGP SIGNATURE-----",
+      "circuit": "transfer_eddsa_ring_2_2",
+      "sequence": 3,
+      "contributor": "tilo",
+      "parent": {
+        "sha256": "e21616e34818e898725dca6b5d89950487dc4425d24c9bb5496b86eca63b3d40",
+        "size": 9101071
+      },
+      "output": {
+        "sha256": "10848329b664700dd88e4ac1d336f3b26e155d8fc55a130e8c6d21951f2ef2d9",
+        "size": 9101071
+      },
+      "accepted_at": "2026-12-21T09:28:05.249385788Z"
+    },
+    {
+      "invitation_id": "11b0f1ef03f1336bf60e3e6e3a57a97669003ff5a0678bd83c3a6171aad7d23c",
+      "signature": "-----BEGIN PGP SIGNATURE-----\n\nwqsEABYIAF0Fgmso8S4JEHeqn0F+W4epNRQAAAAAABwAEHNhbHRAbm90YXRpb25z\nLm9wZW5wZ3Bqcy5vcmdxRqkBZaTehlkEwlhZDR/2FiEEYFUa8frxtpmR41rYd6qf\nQX5bh6kAAGKeAP4gfhOvmHcibKwXrHa18sY9ROtGkvbUNTIO9SrqoB56UgD/Qp3H\nvGXUIVzCCIc7Nkr9LaxRrNNMPYZ/81Zq9a8skQE=\n-----END PGP SIGNATURE-----",
+      "circuit": "transfer_eddsa_ring_2_4",
+      "sequence": 3,
+      "contributor": "tilo",
+      "parent": {
+        "sha256": "b848a5e621baef468de76d9b0683ed3b1b00575aff1935f052813c7512a6f4dc",
+        "size": 9220431
+      },
+      "output": {
+        "sha256": "c75c8870d51da7dc8e6ce13f938886c3280fa6682f60324b7193c6b44adbf0a7",
+        "size": 9220431
+      },
+      "accepted_at": "2026-12-21T09:28:14.937228584Z"
+    },
+    {
+      "invitation_id": "11b0f1ef03f1336bf60e3e6e3a57a97669003ff5a0678bd83c3a6171aad7d23c",
+      "signature": "-----BEGIN PGP SIGNATURE-----\n\nwqsEABYIAF0Fgmso8UIJEHeqn0F+W4epNRQAAAAAABwAEHNhbHRAbm90YXRpb25z\nLm9wZW5wZ3Bqcy5vcmeSMd80vh8+JnPVb7ZQbK9MFiEEYFUa8frxtpmR41rYd6qf\nQX5bh6kAALK2AP9H+bfz9hvw9x5N3D/kYS1Qhx+iEj7lCQyv7UrYLWRJ/gEAgUT6\nyl5FaNmmFVUOQl9ZJmIxwxQEHnK3FfhVCVuUsQg=\n-----END PGP SIGNATURE-----",
+      "circuit": "transfer_eddsa_ring_2_8",
+      "sequence": 3,
+      "contributor": "tilo",
+      "parent": {
+        "sha256": "ecbc2c0c0d4980bbdce840efb4e064ac929d2d950d34705d95394e8707a69bd2",
+        "size": 9499087
+      },
+      "output": {
+        "sha256": "f3f493c87cfa31268b9f2bb81e13319e6030003aa8d6bea324394481984713ff",
+        "size": 9499087
+      },
+      "accepted_at": "2026-12-21T09:28:34.454057855Z"
+    },
+    {
+      "invitation_id": "11b0f1ef03f1336bf60e3e6e3a57a97669003ff5a0678bd83c3a6171aad7d23c",
+      "signature": "-----BEGIN PGP SIGNATURE-----\n\nwqsEABYIAF0Fgmso81wJEHeqn0F+W4epNRQAAAAAABwAEHNhbHRAbm90YXRpb25z\nLm9wZW5wZ3Bqcy5vcmfWkJ2qZMzg0dy5Cg+MAC40FiEEYFUa8frxtpmR41rYd6qf\nQX5bh6kAAM3NAP4wdDFD+nV46n+rDNOdTIqyFcaDDlA8hDgxnZYQzlvaVwD+Ki0Q\nFZAoSGuF36HrvFt3CxMtDWZ6+VLKjNGPzH8XygE=\n-----END PGP SIGNATURE-----",
+      "circuit": "transfer_eddsa_ring_32_2",
+      "sequence": 3,
+      "contributor": "tilo",
+      "parent": {
+        "sha256": "f6766ddc02bf5ce4ddb4b5cb2dade9a8d632f1c2680d324a17c26576141f8fa8",
+        "size": 59961295
+      },
+      "output": {
+        "sha256": "85dfb7e0c55efab27d24de36d253e042019d72fa7404ba25164139f0e9bb42fb",
+        "size": 59961295
+      },
+      "accepted_at": "2026-12-21T09:37:32.830050426Z"
+    },
+    {
+      "invitation_id": "11b0f1ef03f1336bf60e3e6e3a57a97669003ff5a0678bd83c3a6171aad7d23c",
+      "signature": "-----BEGIN PGP SIGNATURE-----\n\nwqsEABYIAF0Fgmso8UwJEHeqn0F+W4epNRQAAAAAABwAEHNhbHRAbm90YXRpb25z\nLm9wZW5wZ3Bqcy5vcmcceH60xCOO5jIsyAL/4mPEFiEEYFUa8frxtpmR41rYd6qf\nQX5bh6kAACZuAP4kvJcRDpj5uJJyZX+zuiI6uun7TUFwvS5QVNYg3WyQ0wD/bHdY\nArQEdDWwfE6yaIlB2J1OEHTEmhXsXr+muwvdLgM=\n-----END PGP SIGNATURE-----",
+      "circuit": "transfer_eddsa_ring_3_2",
+      "sequence": 3,
+      "contributor": "tilo",
+      "parent": {
+        "sha256": "ba23e9cc490a5c0cc99735f25dab745c3789117004948a9f75da44ee83552606",
+        "size": 9805359
+      },
+      "output": {
+        "sha256": "404293370a44405ce3184f48bcaef7ceec83550be928351542adc1f54439f2bd",
+        "size": 9805359
+      },
+      "accepted_at": "2026-12-21T09:28:44.71706646Z"
+    },
+    {
+      "invitation_id": "11b0f1ef03f1336bf60e3e6e3a57a97669003ff5a0678bd83c3a6171aad7d23c",
+      "signature": "-----BEGIN PGP SIGNATURE-----\n\nwqsEABYIAF0Fgmso8VoJEHeqn0F+W4epNRQAAAAAABwAEHNhbHRAbm90YXRpb25z\nLm9wZW5wZ3Bqcy5vcmdps/fQwTisa+fDAkclDnLrFiEEYFUa8frxtpmR41rYd6qf\nQX5bh6kAAOurAP45aiYOS13uIft+5Du1mzuu/pGrVuCByzB4sh3Dc2mGkwEAuRpn\ngprsMEzko7qqw/0NZzpsX1wRoR6u16asMnJ7awg=\n-----END PGP SIGNATURE-----",
+      "circuit": "transfer_eddsa_ring_3_4",
+      "sequence": 3,
+      "contributor": "tilo",
+      "parent": {
+        "sha256": "fae89c8947f994e473e50578129dc39f1cccea46827578b9733daeb697524fdf",
+        "size": 14119535
+      },
+      "output": {
+        "sha256": "cb41bde6c74cdebf9a2a972202232f6e6908af8ac356b1760cbe6780301f7a16",
+        "size": 14119535
+      },
+      "accepted_at": "2026-12-21T09:28:58.608098363Z"
+    },
+    {
+      "invitation_id": "11b0f1ef03f1336bf60e3e6e3a57a97669003ff5a0678bd83c3a6171aad7d23c",
+      "signature": "-----BEGIN PGP SIGNATURE-----\n\nwqsEABYIAF0Fgmso8XYJEHeqn0F+W4epNRQAAAAAABwAEHNhbHRAbm90YXRpb25z\nLm9wZW5wZ3Bqcy5vcmcdvS5xY704FaIaOWhtsg+nFiEEYFUa8frxtpmR41rYd6qf\nQX5bh6kAAIp/AP9CqAFL+dL31bttB4xh6rKw53yGtjPYpnrZhp+mCCsRaQD+KZLP\n4bbeciwQ3eU8YuvnGE4T1+ccLtczspQqy2oh3Q4=\n-----END PGP SIGNATURE-----",
+      "circuit": "transfer_eddsa_ring_3_8",
+      "sequence": 3,
+      "contributor": "tilo",
+      "parent": {
+        "sha256": "ab2575ebb52677c729c3683697190e7704d1ece51b89c387c79e0cd9c0898b32",
+        "size": 14399215
+      },
+      "output": {
+        "sha256": "bd8bb3706707499bbda9b070a17febe1bd12701733f39d81b09a052dd4958f96",
+        "size": 14399215
+      },
+      "accepted_at": "2026-12-21T09:29:26.613196303Z"
+    },
+    {
+      "invitation_id": "11b0f1ef03f1336bf60e3e6e3a57a97669003ff5a0678bd83c3a6171aad7d23c",
+      "signature": "-----BEGIN PGP SIGNATURE-----\n\nwqsEABYIAF0Fgmso85UJEHeqn0F+W4epNRQAAAAAABwAEHNhbHRAbm90YXRpb25z\nLm9wZW5wZ3Bqcy5vcmcmd2L+R5IjDCKLIqN4op7bFiEEYFUa8frxtpmR41rYd6qf\nQX5bh6kAAK/SAP9MMwBrnY0ZDt4WXdSk1mszPb3DdizQdVKyqn4VzOW1OQEAlUE2\nSaX4aI96vH+AwosW0/neQs/PYfhMAqUwh6/vJw8=\n-----END PGP SIGNATURE-----",
+      "circuit": "transfer_eddsa_ring_40_2",
+      "sequence": 3,
+      "contributor": "tilo",
+      "parent": {
+        "sha256": "282806e95d658a30ec1abcfae0adb5f61d15ea8dbe336c49dd1a5f43b5a9c5f2",
+        "size": 65622223
+      },
+      "output": {
+        "sha256": "08b6984b51f44566b59053f27799ab5ce1023bb9f12b71b4efd11fe3545ba083",
+        "size": 65622223
+      },
+      "accepted_at": "2026-12-21T09:38:29.14470739Z"
+    },
+    {
+      "invitation_id": "11b0f1ef03f1336bf60e3e6e3a57a97669003ff5a0678bd83c3a6171aad7d23c",
+      "signature": "-----BEGIN PGP SIGNATURE-----\n\nwqsEABYIAF0Fgmso8+sJEHeqn0F+W4epNRQAAAAAABwAEHNhbHRAbm90YXRpb25z\nLm9wZW5wZ3Bqcy5vcmd7as5lAqJuUConvezb4KQAFiEEYFUa8frxtpmR41rYd6qf\nQX5bh6kAADqMAQCetFXiQKrUtVhREv8ZMBltAYklFvBReYomE+/HLxxCkwEAzKuh\nb5tarIOGeV7YLby3mJ6hx3qatKJwdtVWZDIZ6Ak=\n-----END PGP SIGNATURE-----",
+      "circuit": "transfer_eddsa_ring_48_2",
+      "sequence": 3,
+      "contributor": "tilo",
+      "parent": {
+        "sha256": "cea09979c5073fe3703ebd165767fa823a524c6528e79080ca2a73484094baa6",
+        "size": 104880591
+      },
+      "output": {
+        "sha256": "4f2ed82127dab591ee32e1074e0b4c385a5096b10d41ed3131e88995c6d442f6",
+        "size": 104880591
+      },
+      "accepted_at": "2026-12-21T09:39:55.705323537Z"
+    },
+    {
+      "invitation_id": "11b0f1ef03f1336bf60e3e6e3a57a97669003ff5a0678bd83c3a6171aad7d23c",
+      "signature": "-----BEGIN PGP SIGNATURE-----\n\nwqsEABYIAF0Fgmso9EUJEHeqn0F+W4epNRQAAAAAABwAEHNhbHRAbm90YXRpb25z\nLm9wZW5wZ3Bqcy5vcmeHDAfdc5IXY/7oHWopWGRLFiEEYFUa8frxtpmR41rYd6qf\nQX5bh6kAACB+AQD9DBXli5KIV1lZmDP/aDfBVDVAPQATPlJCgvp08XneKwEAuz+A\ne0+488rYgnRRN4zJHbb6dvmYfEG2akZqPyJwcw0=\n-----END PGP SIGNATURE-----",
+      "circuit": "transfer_eddsa_ring_49_2",
+      "sequence": 3,
+      "contributor": "tilo",
+      "parent": {
+        "sha256": "005fdc76acee44d6f48810d74be9b3169595afe3814f133976aa97665aa46c0f",
+        "size": 105588399
+      },
+      "output": {
+        "sha256": "75ceef7bbb244f0c86e70377acbf1560a4a83b96116d860ba839bbf96ee55f05",
+        "size": 105588399
+      },
+      "accepted_at": "2026-12-21T09:41:25.14480924Z"
+    },
+    {
+      "invitation_id": "11b0f1ef03f1336bf60e3e6e3a57a97669003ff5a0678bd83c3a6171aad7d23c",
+      "signature": "-----BEGIN PGP SIGNATURE-----\n\nwqsEABYIAF0Fgmso8c4JEHeqn0F+W4epNRQAAAAAABwAEHNhbHRAbm90YXRpb25z\nLm9wZW5wZ3Bqcy5vcmdOWIuGJtLAkBvI5Fus72vVFiEEYFUa8frxtpmR41rYd6qf\nQX5bh6kAAGTUAP43yg81h4mMUrnmPqAJ7Y9EDYAScR0neIoUIhrEcvYKFgEApjuf\ntEqNPN+Y/DceVXF/nVM6jrc2vr/hDkSGefRyzQE=\n-----END PGP SIGNATURE-----",
+      "circuit": "transfer_eddsa_ring_4_16",
+      "sequence": 3,
+      "contributor": "tilo",
+      "parent": {
+        "sha256": "7375f03321f7d0376cde88e2f4854e8c38fb9ac3a147b2a70ebd20658f62098d",
+        "size": 15642383
+      },
+      "output": {
+        "sha256": "61d8db5f0866d1f359f178120b53ea8e31c7106387e2b95b86dae78b13accd1f",
+        "size": 15642383
+      },
+      "accepted_at": "2026-12-21T09:30:54.317282629Z"
+    },
+    {
+      "invitation_id": "11b0f1ef03f1336bf60e3e6e3a57a97669003ff5a0678bd83c3a6171aad7d23c",
+      "signature": "-----BEGIN PGP SIGNATURE-----\n\nwqsEABYIAF0Fgmso8YQJEHeqn0F+W4epNRQAAAAAABwAEHNhbHRAbm90YXRpb25z\nLm9wZW5wZ3Bqcy5vcmehrpfIilnvpiyo0bTJyahvFiEEYFUa8frxtpmR41rYd6qf\nQX5bh6kAALjmAQCf0B25aAJUeiXmtOW2KmzLH4T5DMAi+ERI0ImsCylm2QEAohlt\n29+amMyJMiQD//H0GZdoLfo1xGTBJmOUl+MVlAU=\n-----END PGP SIGNATURE-----",
+      "circuit": "transfer_eddsa_ring_4_2",
+      "sequence": 3,
+      "contributor": "tilo",
+      "parent": {
+        "sha256": "51cb821c561e57601a717db25ab88e939bbe4c5af4bca498a1ecbf13944779f0",
+        "size": 14704463
+      },
+      "output": {
+        "sha256": "f8a682ecfb728059356952fb0633d66109718151352d634f0e71400a5699a435",
+        "size": 14704463
+      },
+      "accepted_at": "2026-12-21T09:29:40.556811787Z"
+    },
+    {
+      "invitation_id": "11b0f1ef03f1336bf60e3e6e3a57a97669003ff5a0678bd83c3a6171aad7d23c",
+      "signature": "-----BEGIN PGP SIGNATURE-----\n\nwqsEABYIAF0Fgmso8ZIJEHeqn0F+W4epNRQAAAAAABwAEHNhbHRAbm90YXRpb25z\nLm9wZW5wZ3Bqcy5vcmcK6Ory0P+ptPyTYYdCEukoFiEEYFUa8frxtpmR41rYd6qf\nQX5bh6kAADjIAQDaYv46KG1fOFMHXhDj/Rnks4E5KqACarcopYen8iLV0wEAmvTa\nNi8WcIRGiMdCSxyg38rye1urJvureiJ/j9OBFwc=\n-----END PGP SIGNATURE-----",
+      "circuit": "transfer_eddsa_ring_4_4",
+      "sequence": 3,
+      "contributor": "tilo",
+      "parent": {
+        "sha256": "483b65f63827e45ffca4b2ad9cef2f13c3229f2ac9e466ed203582badaa24643",
+        "size": 14824847
+      },
+      "output": {
+        "sha256": "f607f4018c9a4f6b9e3e6e9246a5fe3b3c494521606d22a75b66eba35d78cc73",
+        "size": 14824847
+      },
+      "accepted_at": "2026-12-21T09:29:54.848739457Z"
+    },
+    {
+      "invitation_id": "11b0f1ef03f1336bf60e3e6e3a57a97669003ff5a0678bd83c3a6171aad7d23c",
+      "signature": "-----BEGIN PGP SIGNATURE-----\n\nwqsEABYIAF0Fgmso8aEJEHeqn0F+W4epNRQAAAAAABwAEHNhbHRAbm90YXRpb25z\nLm9wZW5wZ3Bqcy5vcmezx+WR8wLk/9FUVbfVs1sfFiEEYFUa8frxtpmR41rYd6qf\nQX5bh6kAADgIAP9V6oFS/3EbChLODZKOcx8iZo3DV1+0rLMVbDlENvGj9gEAjDV0\nV25LEEw+rhAz/2MBbnQWAF+ZBXtSVXQD/gzYogY=\n-----END PGP SIGNATURE-----",
+      "circuit": "transfer_eddsa_ring_4_8",
+      "sequence": 3,
+      "contributor": "tilo",
+      "parent": {
+        "sha256": "58bcbd23e40306866458f78adb70108189ea683825ce361644834f66a4d06407",
+        "size": 15105551
+      },
+      "output": {
+        "sha256": "bfef0139d6f6295deeeac2ffed87a0ab7f165c625ad2a9a1cf01c4afda71dcbc",
+        "size": 15105551
+      },
+      "accepted_at": "2026-12-21T09:30:09.210567922Z"
+    },
+    {
+      "invitation_id": "11b0f1ef03f1336bf60e3e6e3a57a97669003ff5a0678bd83c3a6171aad7d23c",
+      "signature": "-----BEGIN PGP SIGNATURE-----\n\nwqsEABYIAF0Fgmso8gUJEHeqn0F+W4epNRQAAAAAABwAEHNhbHRAbm90YXRpb25z\nLm9wZW5wZ3Bqcy5vcmcklWdHVe4sM5xL/IfsJlscFiEEYFUa8frxtpmR41rYd6qf\nQX5bh6kAAKSCAQCg8qbzHeYDEWY/j/0ciTix8gEXIMylhdCTwXhMo5sy0gEAq4y+\nQK9+cUBZzyC5JoiTcqyUBVkhqOw1TKdMG6lcGAY=\n-----END PGP SIGNATURE-----",
+      "circuit": "transfer_eddsa_ring_5_16",
+      "sequence": 3,
+      "contributor": "tilo",
+      "parent": {
+        "sha256": "0c054491d6ec5455e080746e2c11426d494cb6d3deccd5fadd821aec5d7d652c",
+        "size": 16369711
+      },
+      "output": {
+        "sha256": "8960365f71ca42c368f2108aa5f75795695e17ebbe2574539e92948fd04cf685",
+        "size": 16369711
+      },
+      "accepted_at": "2026-12-21T09:31:49.106003752Z"
+    },
+    {
+      "invitation_id": "11b0f1ef03f1336bf60e3e6e3a57a97669003ff5a0678bd83c3a6171aad7d23c",
+      "signature": "-----BEGIN PGP SIGNATURE-----\n\nwqsEABYIAF0Fgmso8bAJEHeqn0F+W4epNRQAAAAAABwAEHNhbHRAbm90YXRpb25z\nLm9wZW5wZ3Bqcy5vcmcoQ9zAGr55XZ7ScZFYDpMzFiEEYFUa8frxtpmR41rYd6qf\nQX5bh6kAAFPTAQDEsodPsAFgcMR24hqCwVokhlgJmyLvUt5J94noX9EZDwD+OjJY\nhCQZdksUzmUMztbr/+QFbg2S+FbKZnndE6xpqAY=\n-----END PGP SIGNATURE-----",
+      "circuit": "transfer_eddsa_ring_5_2",
+      "sequence": 3,
+      "contributor": "tilo",
+      "parent": {
+        "sha256": "1b985507cc27553c21be115af92371ac2fb8b03fc8221c39b1cc546af9ca20f7",
+        "size": 15428207
+      },
+      "output": {
+        "sha256": "30b46eab4089660e0f373db5579ed236d4c1039bfa69504c6243e7bef14c88e8",
+        "size": 15428207
+      },
+      "accepted_at": "2026-12-21T09:30:24.478831362Z"
+    },
+    {
+      "invitation_id": "11b0f1ef03f1336bf60e3e6e3a57a97669003ff5a0678bd83c3a6171aad7d23c",
+      "signature": "-----BEGIN PGP SIGNATURE-----\n\nwqsEABYIAF0Fgmso8b8JEHeqn0F+W4epNRQAAAAAABwAEHNhbHRAbm90YXRpb25z\nLm9wZW5wZ3Bqcy5vcmdwTm1UMlYqdpIuEPPDbfg/FiEEYFUa8frxtpmR41rYd6qf\nQX5bh6kAAL4DAPsGQQR7pHbXfpEHGu0CYhoS+FMGld8GQY8y6+UMSrMT2AD9Frjw\nfp6Q3SW2tja6PZK4twI2ZzIjKRzdGs44UG+P4AM=\n-----END PGP SIGNATURE-----",
+      "circuit": "transfer_eddsa_ring_5_4",
+      "sequence": 3,
+      "contributor": "tilo",
+      "parent": {
+        "sha256": "9c46540975539e652208140535667d70e7e2d19d2d6c09d2faff3676ed2e4603",
+        "size": 15549103
+      },
+      "output": {
+        "sha256": "f243b53c02a9e4ef9660cffbd9a379d67e465b020230705c69ccdda5601de7dc",
+        "size": 15549103
+      },
+      "accepted_at": "2026-12-21T09:30:39.315582009Z"
+    },
+    {
+      "invitation_id": "11b0f1ef03f1336bf60e3e6e3a57a97669003ff5a0678bd83c3a6171aad7d23c",
+      "signature": "-----BEGIN PGP SIGNATURE-----\n\nwqsEABYIAF0Fgmso8d0JEHeqn0F+W4epNRQAAAAAABwAEHNhbHRAbm90YXRpb25z\nLm9wZW5wZ3Bqcy5vcmduIEsQtcgOmG5GrGjoZm0EFiEEYFUa8frxtpmR41rYd6qf\nQX5bh6kAAJA2AP94DyLnHN99ghkP1/He3I6qKttjVZRmvfZPvf8HhLy0AgEA30dV\nSI0OQbotrATG4etVLPpAOvjdqf5VrdBf+za7FQM=\n-----END PGP SIGNATURE-----",
+      "circuit": "transfer_eddsa_ring_5_8",
+      "sequence": 3,
+      "contributor": "tilo",
+      "parent": {
+        "sha256": "01fdfbafe7a773d17bd45c4a5e743e9ede309e41b79b5217777c541c1720b70a",
+        "size": 15830831
+      },
+      "output": {
+        "sha256": "211ccf165cc6604a721c28694c3e96bed197ada536186b3945949f6e79e2541e",
+        "size": 15830831
+      },
+      "accepted_at": "2026-12-21T09:31:09.535603302Z"
+    },
+    {
+      "invitation_id": "11b0f1ef03f1336bf60e3e6e3a57a97669003ff5a0678bd83c3a6171aad7d23c",
+      "signature": "-----BEGIN PGP SIGNATURE-----\n\nwqsEABYIAF0Fgmso8egJEHeqn0F+W4epNRQAAAAAABwAEHNhbHRAbm90YXRpb25z\nLm9wZW5wZ3Bqcy5vcmeWkfbpsayqcotPQ+3yUx0hFiEEYFUa8frxtpmR41rYd6qf\nQX5bh6kAAKJXAQDUfEM46qSTy+X15tKjdzebhfX+713hXmUWhh1DzuhPSwEA20rV\nwxDmctc2NlA4P90QbbTNtUCE+QpNowO/0kUoGQ8=\n-----END PGP SIGNATURE-----",
+      "circuit": "transfer_eddsa_ring_6_2",
+      "sequence": 3,
+      "contributor": "tilo",
+      "parent": {
+        "sha256": "d1945317d47d7707207df370a69fae4339dae4458f3e9ec696fff60b555d7db5",
+        "size": 16134031
+      },
+      "output": {
+        "sha256": "fb120596952839d4ccee0e5ebcdd1ed3c88fe13694f9b1ab5337d11cdcdfe309",
+        "size": 16134031
+      },
+      "accepted_at": "2026-12-21T09:31:20.680251953Z"
+    },
+    {
+      "invitation_id": "11b0f1ef03f1336bf60e3e6e3a57a97669003ff5a0678bd83c3a6171aad7d23c",
+      "signature": "-----BEGIN PGP SIGNATURE-----\n\nwqsEABYIAF0Fgmso8fYJEHeqn0F+W4epNRQAAAAAABwAEHNhbHRAbm90YXRpb25z\nLm9wZW5wZ3Bqcy5vcmcEfrjwmCICdf7lKamiJj2CFiEEYFUa8frxtpmR41rYd6qf\nQX5bh6kAAO8AAPkBqe7UKoAfDOV38AR9k2eOKanX5/aTxOwPnHl1/zXlPAD/fv+3\nNEFab/ofgVT86O+lYpZXtiKvsRxL8PvfhQ3Q2g8=\n-----END PGP SIGNATURE-----",
+      "circuit": "transfer_eddsa_ring_6_4",
+      "sequence": 3,
+      "contributor": "tilo",
+      "parent": {
+        "sha256": "8b26df2bc369ab307caf192a8061735b9b22ff97185dd05a96d75462b67ffcbc",
+        "size": 16255439
+      },
+      "output": {
+        "sha256": "5f1cb4d217bf0e810f0b9848ff29a9079fdee380a816ea5599432a9ffebcdce7",
+        "size": 16255439
+      },
+      "accepted_at": "2026-12-21T09:31:34.736238564Z"
+    },
+    {
+      "invitation_id": "11b0f1ef03f1336bf60e3e6e3a57a97669003ff5a0678bd83c3a6171aad7d23c",
+      "signature": "-----BEGIN PGP SIGNATURE-----\n\nwqsEABYIAF0Fgmso8hAJEHeqn0F+W4epNRQAAAAAABwAEHNhbHRAbm90YXRpb25z\nLm9wZW5wZ3Bqcy5vcmeTBlr7MHVCExbSz3aP0lD3FiEEYFUa8frxtpmR41rYd6qf\nQX5bh6kAAMLRAQCfq+dkLXOPlmvgNbp9KwbjgdNStN91S99XdFgq3KAaDgEA+ZLG\naF4VECYOz1m1rZZXYw/K0mFBL9GICE5McDJ7WAg=\n-----END PGP SIGNATURE-----",
+      "circuit": "transfer_eddsa_ring_6_8",
+      "sequence": 3,
+      "contributor": "tilo",
+      "parent": {
+        "sha256": "b83046623980508bc38c77ad4447b788adfd6386b019cb694bb6679147bd6ea2",
+        "size": 16538191
+      },
+      "output": {
+        "sha256": "e2bee2eee498e5a36ef20ecd2f75b90629bdd4ea3eaa93f7e16afe699b1e2851",
+        "size": 16538191
+      },
+      "accepted_at": "2026-12-21T09:32:00.752216929Z"
+    },
+    {
+      "invitation_id": "11b0f1ef03f1336bf60e3e6e3a57a97669003ff5a0678bd83c3a6171aad7d23c",
+      "signature": "-----BEGIN PGP SIGNATURE-----\n\nwqsEABYIAF0Fgmso8lkJEHeqn0F+W4epNRQAAAAAABwAEHNhbHRAbm90YXRpb25z\nLm9wZW5wZ3Bqcy5vcmcEyPywn4Upq5wfjAAeBbXLFiEEYFUa8frxtpmR41rYd6qf\nQX5bh6kAACSjAQDLNj/Xy6wrwhX2hqoid/c12XvztNWVXH01GrzAzyhHmAEA5kyg\nSfbJoTYe2dDDxth4aJH86qui/2Tl92KHBuLrXAU=\n-----END PGP SIGNATURE-----",
+      "circuit": "transfer_eddsa_ring_8_16",
+      "sequence": 3,
+      "contributor": "tilo",
+      "parent": {
+        "sha256": "34daf37cb9e54ff0c1a691e7e3b36163214007dff91e6160fb2b534de41ec4a8",
+        "size": 26906511
+      },
+      "output": {
+        "sha256": "915cbb895c2bd83a166b537f76f51ffb958a5e129b585b79e6336ed2a1456106",
+        "size": 26906511
+      },
+      "accepted_at": "2026-12-21T09:33:13.526125917Z"
+    },
+    {
+      "invitation_id": "11b0f1ef03f1336bf60e3e6e3a57a97669003ff5a0678bd83c3a6171aad7d23c",
+      "signature": "-----BEGIN PGP SIGNATURE-----\n\nwqsEABYIAF0Fgmso8iAJEHeqn0F+W4epNRQAAAAAABwAEHNhbHRAbm90YXRpb25z\nLm9wZW5wZ3Bqcy5vcmfNPYMXKteP/tba+hYuUzn8FiEEYFUa8frxtpmR41rYd6qf\nQX5bh6kAAPEwAP48zWtC9QsqL1QjfgFLqGhN8listFzDIgMu66S4q4ZxwQEAyckY\nKkzV4CvmbTpamfTA2QNhzrkuxCkmmBxi2IVVmg0=\n-----END PGP SIGNATURE-----",
+      "circuit": "transfer_eddsa_ring_8_2",
+      "sequence": 3,
+      "contributor": "tilo",
+      "parent": {
+        "sha256": "73e21a707da5860f65d8132aad61e90be18cc27b0907580f4c673517afd9e5da",
+        "size": 17565647
+      },
+      "output": {
+        "sha256": "c4a7dfa4322c51ebbb1482c7af35e100b8ae3d8ce375da5294af438b89fe7b0b",
+        "size": 17565647
+      },
+      "accepted_at": "2026-12-21T09:32:16.991194381Z"
+    },
+    {
+      "invitation_id": "11b0f1ef03f1336bf60e3e6e3a57a97669003ff5a0678bd83c3a6171aad7d23c",
+      "signature": "-----BEGIN PGP SIGNATURE-----\n\nwqsEABYIAF0Fgmso8jMJEHeqn0F+W4epNRQAAAAAABwAEHNhbHRAbm90YXRpb25z\nLm9wZW5wZ3Bqcy5vcmd1tPtk4OlTAO7YmEVPLSAyFiEEYFUa8frxtpmR41rYd6qf\nQX5bh6kAAJObAP9LuHEL4kFGt+Fo7M8DJ8YAYgHvxU25JknYegzpBue5GQEApbLZ\nnYnVdRMZBEylvMARnSjRD7E3hIGbq/4E6NIgAA4=\n-----END PGP SIGNATURE-----",
+      "circuit": "transfer_eddsa_ring_8_4",
+      "sequence": 3,
+      "contributor": "tilo",
+      "parent": {
+        "sha256": "c0f64d58f22db3ca4db29ba8ed04e2422035a5954e1315cec17517e775cdc0a5",
+        "size": 17688079
+      },
+      "output": {
+        "sha256": "a7bb0e87b72cbcc38e45c642d8db5a72056d9bf74ec6d16c1a759a8959fbff47",
+        "size": 17688079
+      },
+      "accepted_at": "2026-12-21T09:32:35.107737536Z"
+    },
+    {
+      "invitation_id": "11b0f1ef03f1336bf60e3e6e3a57a97669003ff5a0678bd83c3a6171aad7d23c",
+      "signature": "-----BEGIN PGP SIGNATURE-----\n\nwqsEABYIAF0Fgmso8kIJEHeqn0F+W4epNRQAAAAAABwAEHNhbHRAbm90YXRpb25z\nLm9wZW5wZ3Bqcy5vcme9MH7Ze9q4eK9P6dvOMIYwFiEEYFUa8frxtpmR41rYd6qf\nQX5bh6kAACASAP4z5tOeYZq0EukuPGDmE/vh2ueEyJH3+BWPCQJOC/6ZjAEAnXlc\n3+sp8QXv860+7jxg6TdcoirwDxuZjyHLgx6P8ws=\n-----END PGP SIGNATURE-----",
+      "circuit": "transfer_eddsa_ring_8_8",
+      "sequence": 3,
+      "contributor": "tilo",
+      "parent": {
+        "sha256": "f2efd8726b79696fc40a40f156d933a9d6e23a076ddd8e624db2f21e12d32c16",
+        "size": 17972879
+      },
+      "output": {
+        "sha256": "220e2b3a2737734243b603441b0394a07f4f31b7b4d426ba9a7f11d62899d1c1",
+        "size": 17972879
+      },
+      "accepted_at": "2026-12-21T09:32:50.522787593Z"
+    },
+    {
+      "invitation_id": "11b0f1ef03f1336bf60e3e6e3a57a97669003ff5a0678bd83c3a6171aad7d23c",
+      "signature": "-----BEGIN PGP SIGNATURE-----\n\nwqsEABYIAF0Fgmso9ikJEHeqn0F+W4epNRQAAAAAABwAEHNhbHRAbm90YXRpb25z\nLm9wZW5wZ3Bqcy5vcmdpaFtvhh3V4FENZgpMkMOJFiEEYFUa8frxtpmR41rYd6qf\nQX5bh6kAANJuAP9FfqvKvD4JLtV+UbHykj+iplj1vYkrrbJ3XeJCe2UKrgD/cfLB\nOluYSyga8NlzMJ+EKO3b9yDsFRIUT1CDbG5ojw4=\n-----END PGP SIGNATURE-----",
+      "circuit": "transfer_ring_12_2",
+      "sequence": 3,
+      "contributor": "tilo",
+      "parent": {
+        "sha256": "9a1ddefe4b2b39fba5b3187d13311e6991a09f05ae8b5ed3ff45535354df3bb6",
+        "size": 25594603
+      },
+      "output": {
+        "sha256": "71fda8648ba968c13b6f07647161e1148247239da0e4723b6b7efa0f9b9118d8",
+        "size": 25594603
+      },
+      "accepted_at": "2026-12-21T09:49:29.246634101Z"
+    },
+    {
+      "invitation_id": "11b0f1ef03f1336bf60e3e6e3a57a97669003ff5a0678bd83c3a6171aad7d23c",
+      "signature": "-----BEGIN PGP SIGNATURE-----\n\nwqsEABYIAF0Fgmso9jsJEHeqn0F+W4epNRQAAAAAABwAEHNhbHRAbm90YXRpb25z\nLm9wZW5wZ3Bqcy5vcme3h2WWYXHWOiHpDWrRB+3cFiEEYFUa8frxtpmR41rYd6qf\nQX5bh6kAAKFmAQC++fknmf1XPbKv3njoybLdiX/jOTVAGKcsXgLzWgif7gD/fr4L\ngAomPqoyfk67s1wFcjtag8fOgF/q/7D+LAT54wc=\n-----END PGP SIGNATURE-----",
+      "circuit": "transfer_ring_12_4",
+      "sequence": 3,
+      "contributor": "tilo",
+      "parent": {
+        "sha256": "314ff968a4e80386414675dad2580d63f21a40b7596583ef2489b063cf910a77",
+        "size": 25718763
+      },
+      "output": {
+        "sha256": "2bca26e9975a8fa70823bd252a742552de1d941004f802effda8a0abfa75b238",
+        "size": 25718763
+      },
+      "accepted_at": "2026-12-21T09:49:47.610934549Z"
+    },
+    {
+      "invitation_id": "11b0f1ef03f1336bf60e3e6e3a57a97669003ff5a0678bd83c3a6171aad7d23c",
+      "signature": "-----BEGIN PGP SIGNATURE-----\n\nwqsEABYIAF0Fgmso9kgJEHeqn0F+W4epNRQAAAAAABwAEHNhbHRAbm90YXRpb25z\nLm9wZW5wZ3Bqcy5vcmeH9wV+wVWLUEcQUVwfm5SHFiEEYFUa8frxtpmR41rYd6qf\nQX5bh6kAAEaRAQDAwJ8ionUE8o/aR2GfiTTedJuUfZG5S3RcxCX38Apq0gEA1bfT\ngUN3+DgOEEmOfL4S47+93qXRlb40x6DUTm4rSQA=\n-----END PGP SIGNATURE-----",
+      "circuit": "transfer_ring_12_8",
+      "sequence": 3,
+      "contributor": "tilo",
+      "parent": {
+        "sha256": "1c582c4bcf792d7c80ca8933443ddbdf9f9110fc931a7dbb62aa89e21fcf98b1",
+        "size": 26007019
+      },
+      "output": {
+        "sha256": "ca6d37a1b8ce2b4469f4711a8e6b1db1ef0b031b925d2f6e2e941d44666c7487",
+        "size": 26007019
+      },
+      "accepted_at": "2026-12-21T09:50:00.678214592Z"
+    },
+    {
+      "invitation_id": "11b0f1ef03f1336bf60e3e6e3a57a97669003ff5a0678bd83c3a6171aad7d23c",
+      "signature": "-----BEGIN PGP SIGNATURE-----\n\nwqsEABYIAF0Fgmso9lwJEHeqn0F+W4epNRQAAAAAABwAEHNhbHRAbm90YXRpb25z\nLm9wZW5wZ3Bqcy5vcmfQDbGlZ0+Fyt+9svlR9WlvFiEEYFUa8frxtpmR41rYd6qf\nQX5bh6kAAKArAP9ootpBSClZz8zED2IdUJmqylCitJamdc7xIPqU4acEpwD/UYZO\nScKx6xQH9V8zcM4kd9MWiliqk5TuouXGujlaWgg=\n-----END PGP SIGNATURE-----",
+      "circuit": "transfer_ring_16_2",
+      "sequence": 3,
+      "contributor": "tilo",
+      "parent": {
+        "sha256": "87612933d1dd19346194c0e2e968b19f924ce03ff7b72540ce240ac154cadd1e",
+        "size": 28451947
+      },
+      "output": {
+        "sha256": "c72b2038cb2d1bf48124836307365dcf3dd1ed6a19190a1943c6f0ff31c92805",
+        "size": 28451947
+      },
+      "accepted_at": "2026-12-21T09:50:20.732183325Z"
+    },
+    {
+      "invitation_id": "11b0f1ef03f1336bf60e3e6e3a57a97669003ff5a0678bd83c3a6171aad7d23c",
+      "signature": "-----BEGIN PGP SIGNATURE-----\n\nwqsEABYIAF0Fgmso9moJEHeqn0F+W4epNRQAAAAAABwAEHNhbHRAbm90YXRpb25z\nLm9wZW5wZ3Bqcy5vcmf18CynYgmohcWEviMMKI9wFiEEYFUa8frxtpmR41rYd6qf\nQX5bh6kAAJm7AP9mNrBvnhOH6pNxS205wMK5LW8/gjbepZmtI98rQ+TCKgD9HRH4\ndXfFbNPBxBNnoVT+JjEMmZbY4UP4YTOplwXiUA0=\n-----END PGP SIGNATURE-----",
+      "circuit": "transfer_ring_16_4",
+      "sequence": 3,
+      "contributor": "tilo",
+      "parent": {
+        "sha256": "1d031912cd46dd6e4b4cc86fa0c5a0abe0cff252eae5e7d078b9f4785685c4a2",
+        "size": 28578155
+      },
+      "output": {
+        "sha256": "01852df49ef82135c79d9f78f69f1638a3f163b0f6cdc73e4d6bb6b4bef174c9",
+        "size": 28578155
+      },
+      "accepted_at": "2026-12-21T09:50:34.707365051Z"
+    },
+    {
+      "invitation_id": "11b0f1ef03f1336bf60e3e6e3a57a97669003ff5a0678bd83c3a6171aad7d23c",
+      "signature": "-----BEGIN PGP SIGNATURE-----\n\nwqsEABYIAF0Fgmso9noJEHeqn0F+W4epNRQAAAAAABwAEHNhbHRAbm90YXRpb25z\nLm9wZW5wZ3Bqcy5vcmdE0cDnUHPrMgn+cbPD6VhuFiEEYFUa8frxtpmR41rYd6qf\nQX5bh6kAAOg/AQCWV0RdBnWtNl8szwuPBQTgeXcdMe9wZz70ELhrbNxHUgD/YCIo\nBFqy39XHh4zNECyc8U1opMtYPdJkljc2kYbwDQ0=\n-----END PGP SIGNATURE-----",
+      "circuit": "transfer_ring_16_8",
+      "sequence": 3,
+      "contributor": "tilo",
+      "parent": {
+        "sha256": "b104927d90c2136f17d8ea8f6c4992a41356b2a7ec85a6b02d0762069409d294",
+        "size": 28870507
+      },
+      "output": {
+        "sha256": "aeb11d33e8786e8a43aefc771fd1bea55ba7d223d83a26db7ea6829c1718383c",
+        "size": 28870507
+      },
+      "accepted_at": "2026-12-21T09:50:50.337669541Z"
+    },
+    {
+      "invitation_id": "11b0f1ef03f1336bf60e3e6e3a57a97669003ff5a0678bd83c3a6171aad7d23c",
+      "signature": "-----BEGIN PGP SIGNATURE-----\n\nwqsEABYIAF0Fgmso9GAJEHeqn0F+W4epNRQAAAAAABwAEHNhbHRAbm90YXRpb25z\nLm9wZW5wZ3Bqcy5vcmcTSHJ3+n36LLRyaWxJyh/bFiEEYFUa8frxtpmR41rYd6qf\nQX5bh6kAAKBmAP9YVxzgTZEouXJDV1OSOecH9DTeyO96cwO4UA9meH4yrwD/Zion\nwHz5eq4Bx0gPA21vWj35rzNo2kGXK79f5XuBLg4=\n-----END PGP SIGNATURE-----",
+      "circuit": "transfer_ring_1_16",
+      "sequence": 3,
+      "contributor": "tilo",
+      "parent": {
+        "sha256": "687a338f827630dd9a156f7f268dedd8d106da042af5319192e6b8fec5c21765",
+        "size": 4000971
+      },
+      "output": {
+        "sha256": "ba3b3d440e69733a64f81dab39ae99229d113bab286618ce01b894bcfd7ac420",
+        "size": 4000971
+      },
+      "accepted_at": "2026-12-21T09:41:52.600296823Z"
+    },
+    {
+      "invitation_id": "11b0f1ef03f1336bf60e3e6e3a57a97669003ff5a0678bd83c3a6171aad7d23c",
+      "signature": "-----BEGIN PGP SIGNATURE-----\n\nwqsEABYIAF0Fgmso9EkJEHeqn0F+W4epNRQAAAAAABwAEHNhbHRAbm90YXRpb25z\nLm9wZW5wZ3Bqcy5vcmcHkyjpq7r8o3x9Ymo8kAfMFiEEYFUa8frxtpmR41rYd6qf\nQX5bh6kAANhLAP9L1ZOQPl4ahmfXSRky2Uc1Z0o0zib5y2SEZjfNGagFqAD/dMWS\n3uUBwW4qf5kcaBFKt5vJeOR4kWksQQp8g20+ZAw=\n-----END PGP SIGNATURE-----",
+      "circuit": "transfer_ring_1_2",
+      "sequence": 3,
+      "contributor": "tilo",
+      "parent": {
+        "sha256": "eb12239689a28771a3da924f42d8f2f977adf68344df2de603597c35074fbfd9",
+        "size": 2027467
+      },
+      "output": {
+        "sha256": "5a4e29f6e389663243208b6c1eb26a99b4037dae2ecbc3a2470da2863ca9a8c6",
+        "size": 2027467
+      },
+      "accepted_at": "2026-12-21T09:41:29.491433364Z"
+    },
+    {
+      "invitation_id": "11b0f1ef03f1336bf60e3e6e3a57a97669003ff5a0678bd83c3a6171aad7d23c",
+      "signature": "-----BEGIN PGP SIGNATURE-----\n\nwqsEABYIAF0Fgmso9E0JEHeqn0F+W4epNRQAAAAAABwAEHNhbHRAbm90YXRpb25z\nLm9wZW5wZ3Bqcy5vcmcyip0WMS19/QyA+UwL0133FiEEYFUa8frxtpmR41rYd6qf\nQX5bh6kAABYoAQDi0r4b/DM2DxjGiQ83irYtFofvbVmXnUrcwLK1C0Al5gD/ZY7S\nlxIvK6XZyFxoC8Fxrt6F6i6pd/18NxiFwTyUVAM=\n-----END PGP SIGNATURE-----",
+      "circuit": "transfer_ring_1_4",
+      "sequence": 3,
+      "contributor": "tilo",
+      "parent": {
+        "sha256": "dbaa1c805afe03418c49f76dd424d3448ac8f86bb9156462771f0f1249c30a69",
+        "size": 3194571
+      },
+      "output": {
+        "sha256": "4505d5d274266f676a894982da2963aab183a7383f9704ec572983480acb5bfc",
+        "size": 3194571
+      },
+      "accepted_at": "2026-12-21T09:41:33.656680874Z"
+    },
+    {
+      "invitation_id": "11b0f1ef03f1336bf60e3e6e3a57a97669003ff5a0678bd83c3a6171aad7d23c",
+      "signature": "-----BEGIN PGP SIGNATURE-----\n\nwqsEABYIAF0Fgmso9FEJEHeqn0F+W4epNRQAAAAAABwAEHNhbHRAbm90YXRpb25z\nLm9wZW5wZ3Bqcy5vcmfhVGop6/PsSH2cw5gJNqJbFiEEYFUa8frxtpmR41rYd6qf\nQX5bh6kAAPJJAQCXWPKh74eDplIa3opxF2NCVIsX/CBfcghDtlbFpmNSpgD/RFU+\nJNeXCrX5H2U3HRcyiZqK5Xg1rFM5gk98/DmHPww=\n-----END PGP SIGNATURE-----",
+      "circuit": "transfer_ring_1_8",
+      "sequence": 3,
+      "contributor": "tilo",
+      "parent": {
+        "sha256": "904ce0ec65503b2374e35f95a72508c1026f5d5bb9037105a699b4b61490f49f",
+        "size": 3471563
+      },
+      "output": {
+        "sha256": "c1f7a3e257fec8d3b17049063956c89a65f73b64f8716b81a175f53eb18ab929",
+        "size": 3471563
+      },
+      "accepted_at": "2026-12-21T09:41:37.880685794Z"
+    },
+    {
+      "invitation_id": "11b0f1ef03f1336bf60e3e6e3a57a97669003ff5a0678bd83c3a6171aad7d23c",
+      "signature": "-----BEGIN PGP SIGNATURE-----\n\nwqsEABYIAF0Fgmso9psJEHeqn0F+W4epNRQAAAAAABwAEHNhbHRAbm90YXRpb25z\nLm9wZW5wZ3Bqcy5vcmeibpnDgm2omKIiKPpB9QNXFiEEYFUa8frxtpmR41rYd6qf\nQX5bh6kAAH9DAQDFZwffqPDGgdCtGW7FtbdK0Jvd3+bWidvqVlVjQ5TngQD/bZs1\nJyFKdGpBUwWiRzSvKyhbQfHeLgIHKuvDW89sYwQ=\n-----END PGP SIGNATURE-----",
+      "circuit": "transfer_ring_24_2",
+      "sequence": 3,
+      "contributor": "tilo",
+      "parent": {
+        "sha256": "a184a2f831cf516ea4c8b8ef74609f3d21075b64a9965a54fc6fdc7258d21ddd",
+        "size": 50986859
+      },
+      "output": {
+        "sha256": "452a668d241210f0c9e025e4d0af84358e54701b77e23c8b562e2cfadad43842",
+        "size": 50986859
+      },
+      "accepted_at": "2026-12-21T09:51:23.894064694Z"
+    },
+    {
+      "invitation_id": "11b0f1ef03f1336bf60e3e6e3a57a97669003ff5a0678bd83c3a6171aad7d23c",
+      "signature": "-----BEGIN PGP SIGNATURE-----\n\nwqsEABYIAF0Fgmso9sYJEHeqn0F+W4epNRQAAAAAABwAEHNhbHRAbm90YXRpb25z\nLm9wZW5wZ3Bqcy5vcmduzy9iQXXp1nfyAS0wpm20FiEEYFUa8frxtpmR41rYd6qf\nQX5bh6kAAH+KAPwO3MmpceQPLIEhNHIkwZBqxceK+gvuAyCKQ4XagNoUSgEA4LTc\nDFGYCD4ql7xG1wPhJ209VZABRWJ41l9KGqtBCAo=\n-----END PGP SIGNATURE-----",
+      "circuit": "transfer_ring_24_4",
+      "sequence": 3,
+      "contributor": "tilo",
+      "parent": {
+        "sha256": "5c4f14005e8631c62ed15e27861fce931f14e3e2cc6ee1e2f3219dbaed40205f",
+        "size": 51117163
+      },
+      "output": {
+        "sha256": "c03f7329e3e31ea1257df046d1c76f7e37aa91dfb90ff247ea2666d48289bdb0",
+        "size": 51117163
+      },
+      "accepted_at": "2026-12-21T09:52:06.136303391Z"
+    },
+    {
+      "invitation_id": "11b0f1ef03f1336bf60e3e6e3a57a97669003ff5a0678bd83c3a6171aad7d23c",
+      "signature": "-----BEGIN PGP SIGNATURE-----\n\nwqsEABYIAF0Fgmso9IQJEHeqn0F+W4epNRQAAAAAABwAEHNhbHRAbm90YXRpb25z\nLm9wZW5wZ3Bqcy5vcmfVAH1v+BSuAkHcyHN+WHPwFiEEYFUa8frxtpmR41rYd6qf\nQX5bh6kAAJJsAP9yIRDbgcJKXD+B50531o+lWX6pyS017mzbCBe8jDZGkgD/QwuZ\nPEdWB2OSvU9TzmvgvVPc1ij1YqtPPehqk81uWAk=\n-----END PGP SIGNATURE-----",
+      "circuit": "transfer_ring_2_16",
+      "sequence": 3,
+      "contributor": "tilo",
+      "parent": {
+        "sha256": "9948c5c72bd60d709ec01aed47c1a1ea9b1bc98b717e10f964cd210dd49b9080",
+        "size": 6823467
+      },
+      "output": {
+        "sha256": "f48ec6fcf12a0b5da71060a76bd67a466bd62349a1f1473947883e7e8342cccb",
+        "size": 6823467
+      },
+      "accepted_at": "2026-12-21T09:42:28.166378242Z"
+    },
+    {
+      "invitation_id": "11b0f1ef03f1336bf60e3e6e3a57a97669003ff5a0678bd83c3a6171aad7d23c",
+      "signature": "-----BEGIN PGP SIGNATURE-----\n\nwqsEABYIAF0Fgmso9FYJEHeqn0F+W4epNRQAAAAAABwAEHNhbHRAbm90YXRpb25z\nLm9wZW5wZ3Bqcy5vcmeVA17WGBv2qnhfJO/CScS8FiEEYFUa8frxtpmR41rYd6qf\nQX5bh6kAAFmyAP9D6/M0QLHecT2MVGCpBgEP/oVVVPb6mTWAL9tFQU4GDAD9FEnD\nV7/03ZG1fVmAUU2BqJAXC5US7swgRAm3cRtz3Ao=\n-----END PGP SIGNATURE-----",
+      "circuit": "transfer_ring_2_2",
+      "sequence": 3,
+      "contributor": "tilo",
+      "parent": {
+        "sha256": "a2b2f4bb900118880c2f44180512afba775b4bfa25cdabbeee0d00e541e3e455",
+        "size": 3797803
+      },
+      "output": {
+        "sha256": "f4910db6b6d3e317e7ccd21239ea03286ea57e5378f9af8cbc9c0373df62755d",
+        "size": 3797803
+      },
+      "accepted_at": "2026-12-21T09:41:42.96811925Z"
+    },
+    {
+      "invitation_id": "11b0f1ef03f1336bf60e3e6e3a57a97669003ff5a0678bd83c3a6171aad7d23c",
+      "signature": "-----BEGIN PGP SIGNATURE-----\n\nwqsEABYIAF0Fgmso9FwJEHeqn0F+W4epNRQAAAAAABwAEHNhbHRAbm90YXRpb25z\nLm9wZW5wZ3Bqcy5vcmcfhQFTMhhZJ75C3v17acfHFiEEYFUa8frxtpmR41rYd6qf\nQX5bh6kAAPITAP9BF6iBjavjKtwpn6+MLYkEa3kArlREEQdgFf7C/PdJ8gEA4IHm\nmGnPc1eTOy+rjxH0SBIgkEvQmVUXJPtZKDI1dAI=\n-----END PGP SIGNATURE-----",
+      "circuit": "transfer_ring_2_4",
+      "sequence": 3,
+      "contributor": "tilo",
+      "parent": {
+        "sha256": "cc13bbee68d8443a7d585c7827db415afb6d6a878dd629f8dc574899683e3d99",
+        "size": 3916843
+      },
+      "output": {
+        "sha256": "4a79e3bf33cd6f1515ba4ee6b2086c2d62a291f5181a0458741caca89cd3d8ef",
+        "size": 3916843
+      },
+      "accepted_at": "2026-12-21T09:41:48.317377262Z"
+    },
+    {
+      "invitation_id": "11b0f1ef03f1336bf60e3e6e3a57a97669003ff5a0678bd83c3a6171aad7d23c",
+      "signature": "-----BEGIN PGP SIGNATURE-----\n\nwqsEABYIAF0Fgmso9HIJEHeqn0F+W4epNRQAAAAAABwAEHNhbHRAbm90YXRpb25z\nLm9wZW5wZ3Bqcy5vcmfeREaaMHEuugXLpDIw2vEZFiEEYFUa8frxtpmR41rYd6qf\nQX5bh6kAANaDAQCF33YrjDoIRbPxoYf4YSn3/NNvPrbAYkaCntnpoeEahgEAv9s2\nGFKgxwL6V84kiLlJp81Ap7swM8MsUb5keA6b1gg=\n-----END PGP SIGNATURE-----",
+      "circuit": "transfer_ring_2_8",
+      "sequence": 3,
+      "contributor": "tilo",
+      "parent": {
+        "sha256": "fe064703ec7a0bc32da48730b2dd681f33a0c909107480b812075c0435716749",
+        "size": 6292011
+      },
+      "output": {
+        "sha256": "5c20b6a3d81dd7769e3de3c0439837474c2b165aa9b776330297577c704fe8ba",
+        "size": 6292011
+      },
+      "accepted_at": "2026-12-21T09:42:10.929507452Z"
+    },
+    {
+      "invitation_id": "11b0f1ef03f1336bf60e3e6e3a57a97669003ff5a0678bd83c3a6171aad7d23c",
+      "signature": "-----BEGIN PGP SIGNATURE-----\n\nwqsEABYIAF0Fgmso9u0JEHeqn0F+W4epNRQAAAAAABwAEHNhbHRAbm90YXRpb25z\nLm9wZW5wZ3Bqcy5vcmegxeI580wJz421uMtbqNgfFiEEYFUa8frxtpmR41rYd6qf\nQX5bh6kAAIgSAQD6Xbaz2XE571Pqdw9SPXQ88vq6OErSmRtAjFopvOS2RgEA1BEo\nr6hKPxdJuWY7L8Up57jxVAtY8Vc77SuJdCmeRAk=\n-----END PGP SIGNATURE-----",
+      "circuit": "transfer_ring_32_2",
+      "sequence": 3,
+      "contributor": "tilo",
+      "parent": {
+        "sha256": "d486df19b18b22911c0d388d206fe9274f897b6c48c60e924e14f7604b595346",
+        "size": 56741867
+      },
+      "output": {
+        "sha256": "b7842cacdf73c2cfc4b58fcb0c1fed83aad20ce800659018ae205532c955b3b2",
+        "size": 56741867
+      },
+      "accepted_at": "2026-12-21T09:52:45.207767956Z"
+    },
+    {
+      "invitation_id": "11b0f1ef03f1336bf60e3e6e3a57a97669003ff5a0678bd83c3a6171aad7d23c",
+      "signature": "-----BEGIN PGP SIGNATURE-----\n\nwqsEABYIAF0Fgmso9HgJEHeqn0F+W4epNRQAAAAAABwAEHNhbHRAbm90YXRpb25z\nLm9wZW5wZ3Bqcy5vcmfHUHnPsBFTk4xZeYqSeBtCFiEEYFUa8frxtpmR41rYd6qf\nQX5bh6kAAMgsAPwJpsYbWp8dX2WAGgTf6RZykkbdvUpPZgyLVptrREiehwEAsV9k\nhcyLwLbCMVzsvFq05eztsBLeRRcYBYoV03u8yQY=\n-----END PGP SIGNATURE-----",
+      "circuit": "transfer_ring_3_2",
+      "sequence": 3,
+      "contributor": "tilo",
+      "parent": {
+        "sha256": "13315fc77f1e938ece7ce836c9a4f18267674d7381feed2c201c72d32b5ac8ec",
+        "size": 6598795
+      },
+      "output": {
+        "sha256": "1996d0ea8c6ccfc59332c6abccfad9e4b8aeb62699faef1965745ee641b59baf",
+        "size": 6598795
+      },
+      "accepted_at": "2026-12-21T09:42:16.685929354Z"
+    },
+    {
+      "invitation_id": "11b0f1ef03f1336bf60e3e6e3a57a97669003ff5a0678bd83c3a6171aad7d23c",
+      "signature": "-----BEGIN PGP SIGNATURE-----\n\nwqsEABYIAF0Fgmso9H4JEHeqn0F+W4epNRQAAAAAABwAEHNhbHRAbm90YXRpb25z\nLm9wZW5wZ3Bqcy5vcmdIjwgdIMp1JADtNHoRJ1pZFiEEYFUa8frxtpmR41rYd6qf\nQX5bh6kAAKZ9AQDf/P8nl21nEWis82CewwRzOyHT2rlwWvEO0GLPjsXQqgD9Gjxm\nB9hqKVno+LHZ10D3ScmIo15dVDWoSae2QaE0Ng4=\n-----END PGP SIGNATURE-----",
+      "circuit": "transfer_ring_3_4",
+      "sequence": 3,
+      "contributor": "tilo",
+      "parent": {
+        "sha256": "edbcee4741ef95fd1758073aea83372ba5542cf5f076edffddb2c45ca8c327ae",
+        "size": 6718347
+      },
+      "output": {
+        "sha256": "a085791734853ef739efb25d90f49a38702f677483583c990fac8d0ebb514834",
+        "size": 6718347
+      },
+      "accepted_at": "2026-12-21T09:42:22.417574535Z"
+    },
+    {
+      "invitation_id": "11b0f1ef03f1336bf60e3e6e3a57a97669003ff5a0678bd83c3a6171aad7d23c",
+      "signature": "-----BEGIN PGP SIGNATURE-----\n\nwqsEABYIAF0Fgmso9IoJEHeqn0F+W4epNRQAAAAAABwAEHNhbHRAbm90YXRpb25z\nLm9wZW5wZ3Bqcy5vcmc3mSvT3SOBuhs8MsS4xZJVFiEEYFUa8frxtpmR41rYd6qf\nQX5bh6kAAEwBAQD1zQP2jvqMHs+O9WePQP9LqcpwfOCwvalZcX7gwQPhYwEAmBGl\nWKZMdSRz3OxX3nyoPm863TWlms6RqxUyvS1/mAg=\n-----END PGP SIGNATURE-----",
+      "circuit": "transfer_ring_3_8",
+      "sequence": 3,
+      "contributor": "tilo",
+      "parent": {
+        "sha256": "c9ba7a15e7221e8f30b587a3cec93d5c88ecfe56717a9b79559c7b5aac3722da",
+        "size": 6997387
+      },
+      "output": {
+        "sha256": "30f2cd3884fed66ee18feeb9c570a12a85b261d6eaf1eb0a0185ccf60edf7740",
+        "size": 6997387
+      },
+      "accepted_at": "2026-12-21T09:42:34.074220365Z"
+    },
+    {
+      "invitation_id": "11b0f1ef03f1336bf60e3e6e3a57a97669003ff5a0678bd83c3a6171aad7d23c",
+      "signature": "-----BEGIN PGP SIGNATURE-----\n\nwqsEABYIAF0Fgmso9xYJEHeqn0F+W4epNRQAAAAAABwAEHNhbHRAbm90YXRpb25z\nLm9wZW5wZ3Bqcy5vcmcP6j0Zd41JzsGk2jxJuTXEFiEEYFUa8frxtpmR41rYd6qf\nQX5bh6kAAARVAP4h/Iqq0E8VyvMyB88A4OiwEM2We5XHRnIGiMbR5+cyqgD8CAUg\nWDNzYXusrPq3x2TFRyKaG+tBu+YpEIm8rCfNVAg=\n-----END PGP SIGNATURE-----",
+      "circuit": "transfer_ring_40_2",
+      "sequence": 3,
+      "contributor": "tilo",
+      "parent": {
+        "sha256": "70504ce76549a86c48a62de61e45b89e029da1ddf6e96131a216426d83d2f51c",
+        "size": 62399723
+      },
+      "output": {
+        "sha256": "5c8a11d2701bb102d3a798ed6b1209ad230416f7b03fcf7cb1fd92b18ac7656a",
+        "size": 62399723
+      },
+      "accepted_at": "2026-12-21T09:53:26.706046198Z"
+    },
+    {
+      "invitation_id": "11b0f1ef03f1336bf60e3e6e3a57a97669003ff5a0678bd83c3a6171aad7d23c",
+      "signature": "-----BEGIN PGP SIGNATURE-----\n\nwqsEABYIAF0Fgmso91gJEHeqn0F+W4epNRQAAAAAABwAEHNhbHRAbm90YXRpb25z\nLm9wZW5wZ3Bqcy5vcmea1WEaQ1g0fWWMZrTzVcAHFiEEYFUa8frxtpmR41rYd6qf\nQX5bh6kAADSyAP98BB2jXe5QG99A4TQYgy2CqGS8uvkS0TtXJiGXYZ4y6QD/ZEl5\nGj0KQboqTFXB+rsA7pJpUc4TVbPAJROlBhkyyQU=\n-----END PGP SIGNATURE-----",
+      "circuit": "transfer_ring_48_2",
+      "sequence": 3,
+      "contributor": "tilo",
+      "parent": {
+        "sha256": "fbd12681380ff109c6ae1765c7632fc0566d8da24893b739fecf8f870ff46ac4",
+        "size": 101655019
+      },
+      "output": {
+        "sha256": "eb7ce5da4717785892d628fce8fe63823ddc81f683f1fd7cdc85842e12faa573",
+        "size": 101655019
+      },
+      "accepted_at": "2026-12-21T09:54:32.16565695Z"
+    },
+    {
+      "invitation_id": "11b0f1ef03f1336bf60e3e6e3a57a97669003ff5a0678bd83c3a6171aad7d23c",
+      "signature": "-----BEGIN PGP SIGNATURE-----\n\nwqsEABYIAF0Fgmso96EJEHeqn0F+W4epNRQAAAAAABwAEHNhbHRAbm90YXRpb25z\nLm9wZW5wZ3Bqcy5vcmdyeb2ZpHYCX+bJukUJPmuEFiEEYFUa8frxtpmR41rYd6qf\nQX5bh6kAAAcjAQCSaim+vfOaSxcpeKi5PoH2QGjHQkMp1wzj7p0tbdl8YgEAop9d\nkGcKQ47M1VMOY8T92QwKcB8mhTOsW3h8Tk54mQw=\n-----END PGP SIGNATURE-----",
+      "circuit": "transfer_ring_49_2",
+      "sequence": 3,
+      "contributor": "tilo",
+      "parent": {
+        "sha256": "fc22d8af13eacb224513b5293d090befe7ff356ae62b94c34ead1fc7a7d1ecf9",
+        "size": 102362443
+      },
+      "output": {
+        "sha256": "29051b961112a3b67b129dabda7c3067487527bdf5c963775ce3604bfa55886f",
+        "size": 102362443
+      },
+      "accepted_at": "2026-12-21T09:55:45.802233434Z"
+    },
+    {
+      "invitation_id": "11b0f1ef03f1336bf60e3e6e3a57a97669003ff5a0678bd83c3a6171aad7d23c",
+      "signature": "-----BEGIN PGP SIGNATURE-----\n\nwqsEABYIAF0Fgmso9a0JEHeqn0F+W4epNRQAAAAAABwAEHNhbHRAbm90YXRpb25z\nLm9wZW5wZ3Bqcy5vcmcns3gpzirgqa+0ksWkduJSFiEEYFUa8frxtpmR41rYd6qf\nQX5bh6kAABk+AP9xlI75gUY9ppfiVQ38FkWdYTQzYOAvAR9hBIXtYoAqTAEAxBew\nOV1g4tg8xPyNDkeXJvK97Crz4K4/nKVC4fjxbQ0=\n-----END PGP SIGNATURE-----",
+      "circuit": "transfer_ring_4_16",
+      "sequence": 3,
+      "contributor": "tilo",
+      "parent": {
+        "sha256": "0ba4f84adce4c9919207a2e56fedf6b31e80e2d6524eea6ef8ab6d6926106061",
+        "size": 8238827
+      },
+      "output": {
+        "sha256": "ffe00cafca9ae49a41406d4ea8b949b142f294a511b37ad51e93775321623b65",
+        "size": 8238827
+      },
+      "accepted_at": "2026-12-21T09:47:25.07355212Z"
+    },
+    {
+      "invitation_id": "11b0f1ef03f1336bf60e3e6e3a57a97669003ff5a0678bd83c3a6171aad7d23c",
+      "signature": "-----BEGIN PGP SIGNATURE-----\n\nwqsEABYIAF0Fgmso9JAJEHeqn0F+W4epNRQAAAAAABwAEHNhbHRAbm90YXRpb25z\nLm9wZW5wZ3Bqcy5vcmfoNZROXMBEcKvqVye36LG5FiEEYFUa8frxtpmR41rYd6qf\nQX5bh6kAAJEtAP45kyj9nQHv8W5d8jDQ7WCuR7U4ltexL4x6pacpNRR9xgEAsZyl\nIj861nPXW0GVAEBnMajH99l9PFMLCzGCZqq4ZQ4=\n-----END PGP SIGNATURE-----",
+      "circuit": "transfer_ring_4_2",
+      "sequence": 3,
+      "contributor": "tilo",
+      "parent": {
+        "sha256": "387b69ea367c59df5e925aff534d1060ec8f31740afc87b7a11c403ceba09df4",
+        "size": 7303147
+      },
+      "output": {
+        "sha256": "735201b467ab861faeb1c07a1cbad565324154690bb8149a97e4919932ee7a99",
+        "size": 7303147
+      },
+      "accepted_at": "2026-12-21T09:42:40.02377002Z"
+    },
+    {
+      "invitation_id": "11b0f1ef03f1336bf60e3e6e3a57a97669003ff5a0678bd83c3a6171aad7d23c",
+      "signature": "-----BEGIN PGP SIGNATURE-----\n\nwqsEABYIAF0Fgmso9JYJEHeqn0F+W4epNRQAAAAAABwAEHNhbHRAbm90YXRpb25z\nLm9wZW5wZ3Bqcy5vcmfvZmvh6QQX3N5nugQ0omChFiEEYFUa8frxtpmR41rYd6qf\nQX5bh6kAAFYtAQDspz7ETOufzsaMaedfoHJlSRwLm5QSklxuOqY2PQYhfQD/bG5h\nRR1LXauvsogMdlVEAGz8eiQsrXxOF1Xi8M34fQI=\n-----END PGP SIGNATURE-----",
+      "circuit": "transfer_ring_4_4",
+      "sequence": 3,
+      "contributor": "tilo",
+      "parent": {
+        "sha256": "d85998486e908b3b67da36b71e2633227e8da8742495b054618e86671b14cda7",
+        "size": 7423211
+      },
+      "output": {
+        "sha256": "8916e2fb089f1857fc2a5149c01f80741d66d44a0bb30a6c025e8be0eeb264e0",
+        "size": 7423211
+      },
+      "accepted_at": "2026-12-21T09:42:46.250313283Z"
+    },
+    {
+      "invitation_id": "11b0f1ef03f1336bf60e3e6e3a57a97669003ff5a0678bd83c3a6171aad7d23c",
+      "signature": "-----BEGIN PGP SIGNATURE-----\n\nwqsEABYIAF0Fgmso9J0JEHeqn0F+W4epNRQAAAAAABwAEHNhbHRAbm90YXRpb25z\nLm9wZW5wZ3Bqcy5vcmeUILLooNHT0bs/iJu/Hi90FiEEYFUa8frxtpmR41rYd6qf\nQX5bh6kAAOEkAP0TNuM05o9j6KQ0Xx5HigKIz1LDZqqar/yjTjhl8T5J0gD+P2h7\n6WaDjjuZOaHl5NQ1qp+1bLtZ+fRJkanhl4R+UQc=\n-----END PGP SIGNATURE-----",
+      "circuit": "transfer_ring_4_8",
+      "sequence": 3,
+      "contributor": "tilo",
+      "parent": {
+        "sha256": "0634eff37f6d50ad40c2869a68066db18177f1caf0108ee20bcb1bf3c940fd94",
+        "size": 7703275
+      },
+      "output": {
+        "sha256": "1dc3cdbd83deb9bdbc50c0d1009a40f78e88941abd01cc29e6918e4f3f10896c",
+        "size": 7703275
+      },
+      "accepted_at": "2026-12-21T09:42:53.273026187Z"
+    },
+    {
+      "invitation_id": "11b0f1ef03f1336bf60e3e6e3a57a97669003ff5a0678bd83c3a6171aad7d23c",
+      "signature": "-----BEGIN PGP SIGNATURE-----\n\nwqsEABYIAF0Fgmso9doJEHeqn0F+W4epNRQAAAAAABwAEHNhbHRAbm90YXRpb25z\nLm9wZW5wZ3Bqcy5vcmfKNMorvlBt0Uu8QP3dTBY/FiEEYFUa8frxtpmR41rYd6qf\nQX5bh6kAALDzAQCIqLFc1MUffPXUxvi4WJkVXTlInMqXAdqI9KV2vfE3eAEAqhpJ\nwl60F8TuQgvfuTZqoiigKeqzgjfreQ5zJZy8cg4=\n-----END PGP SIGNATURE-----",
+      "circuit": "transfer_ring_5_16",
+      "sequence": 3,
+      "contributor": "tilo",
+      "parent": {
+        "sha256": "0c6929361cb9a33611e7e4f6ca4171530c649843cb228c4705202c3f486de4b7",
+        "size": 13160011
+      },
+      "output": {
+        "sha256": "916f0deaa3d048cec61c73484aabe2e8235253be25e03d8b68177538727fb9a2",
+        "size": 13160011
+      },
+      "accepted_at": "2026-12-21T09:48:10.382694981Z"
+    },
+    {
+      "invitation_id": "11b0f1ef03f1336bf60e3e6e3a57a97669003ff5a0678bd83c3a6171aad7d23c",
+      "signature": "-----BEGIN PGP SIGNATURE-----\n\nwqsEABYIAF0Fgmso9KQJEHeqn0F+W4epNRQAAAAAABwAEHNhbHRAbm90YXRpb25z\nLm9wZW5wZ3Bqcy5vcmdnh3zo9eDc8ZS56h9TNc+AFiEEYFUa8frxtpmR41rYd6qf\nQX5bh6kAAAamAPoDJJ7//LWEJU3nIRcdhHdHXV9OgjXHuyEmmksAqNWxBQEA+KAE\n7WmwSL7sSkwMtgqwzjgtD4gFPJofbqOg5RroswI=\n-----END PGP SIGNATURE-----",
+      "circuit": "transfer_ring_5_2",
+      "sequence": 3,
+      "contributor": "tilo",
+      "parent": {
+        "sha256": "e7a842b494685852814fc696cb20f2a7d66245d53cde06d3f7cec49d8249db5d",
+        "size": 8026443
+      },
+      "output": {
+        "sha256": "5fe1cd57b2ae86188c974ff8ac369bc73255ad79635274fc04e8f02cf637da14",
+        "size": 8026443
+      },
+      "accepted_at": "2026-12-21T09:43:00.112467776Z"
+    },
+    {
+      "invitation_id": "11b0f1ef03f1336bf60e3e6e3a57a97669003ff5a0678bd83c3a6171aad7d23c",
+      "signature": "-----BEGIN PGP SIGNATURE-----\n\nwqsEABYIAF0Fgmso9acJEHeqn0F+W4epNRQAAAAAABwAEHNhbHRAbm90YXRpb25z\nLm9wZW5wZ3Bqcy5vcmemv2a9Dcu6DwtA9L769l8eFiEEYFUa8frxtpmR41rYd6qf\nQX5bh6kAAKVfAP9wmeebGgYkMGmfViwK1ffZUi+BCDdF7TbMNfeBq53YCQEAlvSI\nwZpH0YjCd5uHDnIHRZzCOylLPjeamDGuF0qW9wo=\n-----END PGP SIGNATURE-----",
+      "circuit": "transfer_ring_5_4",
+      "sequence": 3,
+      "contributor": "tilo",
+      "parent": {
+        "sha256": "6e4f9237f9f92599d4b660b96f80442baf24317a361bc496632c1f4f4243a0df",
+        "size": 8147019
+      },
+      "output": {
+        "sha256": "9bb6b243d79bb2b68db4e4a85de0bb0bb786a1e33f68441e3896821540b5df8c",
+        "size": 8147019
+      },
+      "accepted_at": "2026-12-21T09:47:19.235123877Z"
+    },
+    {
+      "invitation_id": "11b0f1ef03f1336bf60e3e6e3a57a97669003ff5a0678bd83c3a6171aad7d23c",
+      "signature": "-----BEGIN PGP SIGNATURE-----\n\nwqsEABYIAF0Fgmso9bgJEHeqn0F+W4epNRQAAAAAABwAEHNhbHRAbm90YXRpb25z\nLm9wZW5wZ3Bqcy5vcmd0nJev2lrJ1V3/S3sxCheLFiEEYFUa8frxtpmR41rYd6qf\nQX5bh6kAAFF7AP4yKrKJtFOYpEY0OuI5Iz6LEgxwsacoBMCCvF05Iq4BYAEAkhx/\nswZ54TNeQVy0r5bEklXkntXgYU6yLcafo4a1FA0=\n-----END PGP SIGNATURE-----",
+      "circuit": "transfer_ring_5_8",
+      "sequence": 3,
+      "contributor": "tilo",
+      "parent": {
+        "sha256": "a4e87a954962eb626c008665ae017d64087009ef961a5e350f268d4984fe379d",
+        "size": 12622411
+      },
+      "output": {
+        "sha256": "a2f0daa0d1b55026acadc493dd614ae069b41336588bd147ef3b241be306f6f3",
+        "size": 12622411
+      },
+      "accepted_at": "2026-12-21T09:47:36.943744307Z"
+    },
+    {
+      "invitation_id": "11b0f1ef03f1336bf60e3e6e3a57a97669003ff5a0678bd83c3a6171aad7d23c",
+      "signature": "-----BEGIN PGP SIGNATURE-----\n\nwqsEABYIAF0Fgmso9cMJEHeqn0F+W4epNRQAAAAAABwAEHNhbHRAbm90YXRpb25z\nLm9wZW5wZ3Bqcy5vcmecNtATB+uNehGtF9AN5578FiEEYFUa8frxtpmR41rYd6qf\nQX5bh6kAAJ0uAQD+btnWbuqagkuICzKfMeLxhgEFg7dR5MAunskyNaNqCgD/Rob1\n0xQd4LYrWBiseFdXDlC5ADm/Vcr9qBXfL8nRXAE=\n-----END PGP SIGNATURE-----",
+      "circuit": "transfer_ring_6_2",
+      "sequence": 3,
+      "contributor": "tilo",
+      "parent": {
+        "sha256": "a1d51408b208b04b9e6bc57469c3149038d745534dce3d63c63baaf37e6c47a7",
+        "size": 12926123
+      },
+      "output": {
+        "sha256": "c27d8c14e58b6efaa2182ea4d7018b0bc97df7293f0e78cb3ff09f9a45499143",
+        "size": 12926123
+      },
+      "accepted_at": "2026-12-21T09:47:47.820232931Z"
+    },
+    {
+      "invitation_id": "11b0f1ef03f1336bf60e3e6e3a57a97669003ff5a0678bd83c3a6171aad7d23c",
+      "signature": "-----BEGIN PGP SIGNATURE-----\n\nwqsEABYIAF0Fgmso9c8JEHeqn0F+W4epNRQAAAAAABwAEHNhbHRAbm90YXRpb25z\nLm9wZW5wZ3Bqcy5vcmdbTee5NAo7JlP67gjni/bpFiEEYFUa8frxtpmR41rYd6qf\nQX5bh6kAABBqAQCplsbdNrdEOAxKV7O4bkCLqlenlEbxUxBePEdy85YW6AD9HbWE\noOYzXYVYuED8A+eKfTapvw1gRTFiUVSFnKgBHw0=\n-----END PGP SIGNATURE-----",
+      "circuit": "transfer_ring_6_4",
+      "sequence": 3,
+      "contributor": "tilo",
+      "parent": {
+        "sha256": "9965726c584a3daf6998f1c4534da6659016abb3917a13a64813531646aaaf6e",
+        "size": 13047211
+      },
+      "output": {
+        "sha256": "8995ef3790353b979842dda6109a91016e95a1b20df0817c8280109d33447cf5",
+        "size": 13047211
+      },
+      "accepted_at": "2026-12-21T09:47:59.304746746Z"
+    },
+    {
+      "invitation_id": "11b0f1ef03f1336bf60e3e6e3a57a97669003ff5a0678bd83c3a6171aad7d23c",
+      "signature": "-----BEGIN PGP SIGNATURE-----\n\nwqsEABYIAF0Fgmso9eQJEHeqn0F+W4epNRQAAAAAABwAEHNhbHRAbm90YXRpb25z\nLm9wZW5wZ3Bqcy5vcmd6lTeSGQBBPQcovmBkWtJPFiEEYFUa8frxtpmR41rYd6qf\nQX5bh6kAAHFhAQDN0So/lLxhNrgUMvtKLqwPdXdibUTupmkxRimY8LApqgEAyIgl\nhLEpHQCT16yC6FyIx7Ay4P9/t380XvNC0039ZQY=\n-----END PGP SIGNATURE-----",
+      "circuit": "transfer_ring_6_8",
+      "sequence": 3,
+      "contributor": "tilo",
+      "parent": {
+        "sha256": "69c03466b1e92ac03a794ada1368f2b0c3823aa0e9a16e5a782ebbbbf4a4a2c7",
+        "size": 13329323
+      },
+      "output": {
+        "sha256": "d6fe8cf8a38ae777ac84bcba9cd74ff2ae93b28e7cc81414a919ab0596945142",
+        "size": 13329323
+      },
+      "accepted_at": "2026-12-21T09:48:20.92440499Z"
+    },
+    {
+      "invitation_id": "11b0f1ef03f1336bf60e3e6e3a57a97669003ff5a0678bd83c3a6171aad7d23c",
+      "signature": "-----BEGIN PGP SIGNATURE-----\n\nwqoEABYIAF0Fgmso9hcJEHeqn0F+W4epNRQAAAAAABwAEHNhbHRAbm90YXRpb25z\nLm9wZW5wZ3Bqcy5vcmfUjYEnA+Cfs4Pc+l00wRFvFiEEYFUa8frxtpmR41rYd6qf\nQX5bh6kAAOIlAP466bUogr293wlTlV29GEkJSjIzEBB6muoBvTQm2fFWagD4mruH\nc1M81utadaM4+uBXHfl9+p837uQZtSTBqJD+CQ==\n-----END PGP SIGNATURE-----",
+      "circuit": "transfer_ring_8_16",
+      "sequence": 3,
+      "contributor": "tilo",
+      "parent": {
+        "sha256": "ac7363c1f51b797fb1f8e520d484771fa3becb80a498491a098e534003b909f0",
+        "size": 15306859
+      },
+      "output": {
+        "sha256": "8b58ec9adcbff1225f1589bd2d8f90ce64c389169855e92fbd3bdea65e1261b6",
+        "size": 15306859
+      },
+      "accepted_at": "2026-12-21T09:49:11.050285423Z"
+    },
+    {
+      "invitation_id": "11b0f1ef03f1336bf60e3e6e3a57a97669003ff5a0678bd83c3a6171aad7d23c",
+      "signature": "-----BEGIN PGP SIGNATURE-----\n\nwqsEABYIAF0Fgmso9fAJEHeqn0F+W4epNRQAAAAAABwAEHNhbHRAbm90YXRpb25z\nLm9wZW5wZ3Bqcy5vcmdmrwq9yfMGnWnxmtLDRVPyFiEEYFUa8frxtpmR41rYd6qf\nQX5bh6kAAAUKAPwKxtCi1DlHcpzwvjfjTiU+qbE4lXQAJu7khvbKyhm9TwEAtN0j\nyt8q2YWhSdbONTlrLJunEYMlpPEkRixP5b05IA0=\n-----END PGP SIGNATURE-----",
+      "circuit": "transfer_ring_8_2",
+      "sequence": 3,
+      "contributor": "tilo",
+      "parent": {
+        "sha256": "60b306843132a93df84937cc1b65a7d4b7d28ab75d5519ea6ce679c3b75f3e2e",
+        "size": 14356843
+      },
+      "output": {
+        "sha256": "8149f0437c7238b9c051b83bf17f8aab0d747281fb222d4d4131a5acbcc557de",
+        "size": 14356843
+      },
+      "accepted_at": "2026-12-21T09:48:32.248107187Z"
+    },
+    {
+      "invitation_id": "11b0f1ef03f1336bf60e3e6e3a57a97669003ff5a0678bd83c3a6171aad7d23c",
+      "signature": "-----BEGIN PGP SIGNATURE-----\n\nwqsEABYIAF0Fgmso9f8JEHeqn0F+W4epNRQAAAAAABwAEHNhbHRAbm90YXRpb25z\nLm9wZW5wZ3Bqcy5vcmeUkd13QN44ykm8rVTDSdYPFiEEYFUa8frxtpmR41rYd6qf\nQX5bh6kAAPn2AQCCtsTAeRLwr5IKenQghjF0sdJXAue8mI/bQQD/Igr7dwEA8iFU\nq2T0ksE7Wvezecte6l1F9Thbp5TPhUInQbRWhwI=\n-----END PGP SIGNATURE-----",
+      "circuit": "transfer_ring_8_4",
+      "sequence": 3,
+      "contributor": "tilo",
+      "parent": {
+        "sha256": "4c38e8eaf2668de28899f5a93bd035a539a95c628a3a748b66eb8407c9d902d3",
+        "size": 14478955
+      },
+      "output": {
+        "sha256": "9b9c132dd65c44afa21948d9f0957cb8aecc47b9911b41cc49977a91b434284c",
+        "size": 14478955
+      },
+      "accepted_at": "2026-12-21T09:48:47.67724317Z"
+    },
+    {
+      "invitation_id": "11b0f1ef03f1336bf60e3e6e3a57a97669003ff5a0678bd83c3a6171aad7d23c",
+      "signature": "-----BEGIN PGP SIGNATURE-----\n\nwqsEABYIAF0Fgmso9gsJEHeqn0F+W4epNRQAAAAAABwAEHNhbHRAbm90YXRpb25z\nLm9wZW5wZ3Bqcy5vcmf97jnQiOSxhflA/Kk69urrFiEEYFUa8frxtpmR41rYd6qf\nQX5bh6kAAOBvAQDugKhVDCk59Rd5XyCbWMViycPWnsEG3/2QUkdOOhWG+AD+P/gC\nNV+p4dvtwK0aiiiHY/89FW0Nj3w2tr23A/XcGw8=\n-----END PGP SIGNATURE-----",
+      "circuit": "transfer_ring_8_8",
+      "sequence": 3,
+      "contributor": "tilo",
+      "parent": {
+        "sha256": "1e44f24ff6469e356566f266affe9a82d7136b30d0134ca146a7d2e91aef6a94",
+        "size": 14763115
+      },
+      "output": {
+        "sha256": "20f59953eada50e3bdc22d88d2e9867991dbc420ee98847f62d03bfbad1fff4e",
+        "size": 14763115
+      },
+      "accepted_at": "2026-12-21T09:48:59.153872799Z"
+    },
+    {
+      "invitation_id": "11b0f1ef03f1336bf60e3e6e3a57a97669003ff5a0678bd83c3a6171aad7d23c",
+      "signature": "-----BEGIN PGP SIGNATURE-----\n\nwqsEABYIAF0Fgmso97QJEHeqn0F+W4epNRQAAAAAABwAEHNhbHRAbm90YXRpb25z\nLm9wZW5wZ3Bqcy5vcmf4eJbhsbo7sdXX3ilKPYkyFiEEYFUa8frxtpmR41rYd6qf\nQX5bh6kAAB1LAP9dKseJ9cozYSGMwCBaXtXOw5U1eTlnfxE5DMhYdixkZgEAky4q\nMbX1SiaqNTJOXj/UY6Eti9b4uC3MG/3sXyJ4eQI=\n-----END PGP SIGNATURE-----",
+      "circuit": "transfer_ring_authority_2_2",
+      "sequence": 3,
+      "contributor": "tilo",
+      "parent": {
+        "sha256": "f43b18a07e9258d8da6e705c152892ff3d47a1e5a9febfa3d06ed2c8a523a3f0",
+        "size": 3733131
+      },
+      "output": {
+        "sha256": "c0fbb0a788978d42b8583c520b0842e4870bb098674c2d6db5958098215f4912",
+        "size": 3733131
+      },
+      "accepted_at": "2026-12-21T09:56:04.629767241Z"
+    },
+    {
+      "invitation_id": "11b0f1ef03f1336bf60e3e6e3a57a97669003ff5a0678bd83c3a6171aad7d23c",
+      "signature": "-----BEGIN PGP SIGNATURE-----\n\nwqsEABYIAF0Fgmso97oJEHeqn0F+W4epNRQAAAAAABwAEHNhbHRAbm90YXRpb25z\nLm9wZW5wZ3Bqcy5vcmfTyj6WFuLh5uPEqs2wMWRuFiEEYFUa8frxtpmR41rYd6qf\nQX5bh6kAAA9XAP4kDIfI8X9HxGJ8uH1YOvAqNG4EGTWPvGdO18lB625u5QEA3zdy\nALJNUD3fXkGVhCiya+SGZb0/lG0e1DXmaTUNjAk=\n-----END PGP SIGNATURE-----",
+      "circuit": "transfer_ring_authority_4_4",
+      "sequence": 3,
+      "contributor": "tilo",
+      "parent": {
+        "sha256": "c9839e8c750a85e329d06890dc40fe7bacbde69c979a46fd7148c7184d612f45",
+        "size": 7320651
+      },
+      "output": {
+        "sha256": "d8c10bb48c499b9f3c17ecfceb7a3c40f7e854628707564505f8c8e783d89f25",
+        "size": 7320651
+      },
+      "accepted_at": "2026-12-21T09:56:10.980343674Z"
+    }
+  ]
+}

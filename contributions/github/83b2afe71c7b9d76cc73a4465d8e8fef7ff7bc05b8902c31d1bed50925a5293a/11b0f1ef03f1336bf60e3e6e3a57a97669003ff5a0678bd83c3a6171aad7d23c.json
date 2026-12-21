@@ -1,0 +1,18 @@
+{
+  "format": "spr-github-identity-v1",
+  "manifest": {
+    "sha256": "83b2afe71c7b9d76cc73a4465d8e8fef7ff7bc05b8902c31d1bed50925a5293a",
+    "size": 72212
+  },
+  "coordinator_key": {
+    "sha256": "a0b7c43bb0e7d5cd91dea6d7d893a67651a87a235c85adabf9d745f6ee931761",
+    "size": 477
+  },
+  "invitation_id": "11b0f1ef03f1336bf60e3e6e3a57a97669003ff5a0678bd83c3a6171aad7d23c",
+  "contributor": "tilo",
+  "receipts_sha256": "b2148ae1588196ea451232409de0add63f4f3ba52f64442311568c2bcaacc244",
+  "github_id": 169537807,
+  "github_login": "tilo-14",
+  "linked_at": "2026-12-21T09:59:21.479692555Z",
+  "signature": "-----BEGIN PGP SIGNATURE-----\n\nwqsEABYIAF0Fgmso+HkJEHeqn0F+W4epNRQAAAAAABwAEHNhbHRAbm90YXRpb25z\nLm9wZW5wZ3Bqcy5vcmffJD/wp9SqdVBMjcdyQwXLFiEEYFUa8frxtpmR41rYd6qf\nQX5bh6kAACy7AQD4YNjaX0BBq1jWkMpjg3V3M3A1bLGwwsodvvpC3zylcAEA3IZk\nl+758YqdDYjkMFfLJxSaMUlRYpAvN+zdlJDozQk=\n-----END PGP SIGNATURE-----"
+}
