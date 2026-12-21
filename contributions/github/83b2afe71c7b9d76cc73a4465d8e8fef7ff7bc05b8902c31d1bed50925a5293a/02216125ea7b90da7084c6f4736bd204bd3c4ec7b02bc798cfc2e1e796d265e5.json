@@ -1,0 +1,18 @@
+{
+  "format": "spr-github-identity-v1",
+  "manifest": {
+    "sha256": "83b2afe71c7b9d76cc73a4465d8e8fef7ff7bc05b8902c31d1bed50925a5293a",
+    "size": 72212
+  },
+  "coordinator_key": {
+    "sha256": "a0b7c43bb0e7d5cd91dea6d7d893a67651a87a235c85adabf9d745f6ee931761",
+    "size": 477
+  },
+  "invitation_id": "02216125ea7b90da7084c6f4736bd204bd3c4ec7b02bc798cfc2e1e796d265e5",
+  "contributor": "rob",
+  "receipts_sha256": "2d6637ac74c17ab4e7b413265352df5679a9595829ce3118150fed465f7f79c1",
+  "github_id": 315496314,
+  "github_login": "rgossettsol",
+  "linked_at": "2026-12-21T23:17:42.484158203Z",
+  "signature": "-----BEGIN PGP SIGNATURE-----\n\nwqsEABYIAF0Fgmsps5YJEHeqn0F+W4epNRQAAAAAABwAEHNhbHRAbm90YXRpb25z\nLm9wZW5wZ3Bqcy5vcmeCCl0jOwX7nbT+GcA978aHFiEEYFUa8frxtpmR41rYd6qf\nQX5bh6kAAPCIAQDFDz9kjUHV+/N5Kxf7m0c9TpSteMlpWNSbUR8yoFCy+QD9EIFf\n3bcyJaow+B0f3bZKRH/VHYgFD9OijPhPSXErrQ8=\n-----END PGP SIGNATURE-----"
+}
