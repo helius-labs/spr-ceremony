@@ -1,0 +1,18 @@
+{
+  "format": "spr-github-identity-v1",
+  "manifest": {
+    "sha256": "83b2afe71c7b9d76cc73a4465d8e8fef7ff7bc05b8902c31d1bed50925a5293a",
+    "size": 72212
+  },
+  "coordinator_key": {
+    "sha256": "a0b7c43bb0e7d5cd91dea6d7d893a67651a87a235c85adabf9d745f6ee931761",
+    "size": 477
+  },
+  "invitation_id": "309ea7a6134305fa5a7d39d441787c6a1dc223224d2d55b8f63401d9882ea39a",
+  "contributor": "cat",
+  "receipts_sha256": "84372477eaa736c2450b66c029a1d02020f4e3c6fd6b2e86a4cf4ceaa8239a73",
+  "github_id": 36869747,
+  "github_login": "catmcgee",
+  "linked_at": "2026-12-21T17:40:42.905098713Z",
+  "signature": "-----BEGIN PGP SIGNATURE-----\n\nwqsEABYIAF0FgmspZJoJEHeqn0F+W4epNRQAAAAAABwAEHNhbHRAbm90YXRpb25z\nLm9wZW5wZ3Bqcy5vcmf/PKoRf4NVZjWxQJzVSHEQFiEEYFUa8frxtpmR41rYd6qf\nQX5bh6kAAH94AP0Xt4W49xCpP43H+XZtuDBgHaY0b9MssskeOipi0bDMPwD+Pwyh\nij1E4ra79baceO1T0wIoZwqSJOKEj2VuXyj/zgE=\n-----END PGP SIGNATURE-----"
+}
